@@ -143,7 +143,8 @@
               overflow: hidden;
               transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
           }
-          .about-wrapper:hover .profile-pic {
+          .about-wrapper:hover .profile-pic,
+          .about-wrapper.touch-open .profile-pic {
               opacity: 1;
               visibility: visible;
               height: 50px;
@@ -176,7 +177,8 @@
               letter-spacing: 0.2px;
               word-spacing: normal;
           }
-          .about-wrapper:hover .about-text {
+          .about-wrapper:hover .about-text,
+          .about-wrapper.touch-open .about-text {
               opacity: 1;
               visibility: visible;
               height: auto;
@@ -189,7 +191,8 @@
               text-align-last: right;
               line-height: 1.8;
           }
-          .contact-wrapper:hover .contact-text {
+          .contact-wrapper:hover .contact-text,
+          .contact-wrapper.touch-open .contact-text {
               opacity: 1;
               visibility: visible;
               height: auto;
@@ -221,6 +224,7 @@
               margin: 0;
               padding: 0;
               line-height: 1.2;
+              cursor: default;
           }
           .contact-wrapper .main-link {
               cursor: default;
@@ -244,7 +248,8 @@
                   width: 40px;
                   height: 40px;
               }
-              .about-wrapper:hover .profile-pic {
+              .about-wrapper:hover .profile-pic,
+              .about-wrapper.touch-open .profile-pic {
                   height: 40px;
               }
               .nav-right .main-link,
@@ -334,7 +339,7 @@
                <div class="about-text" lang="en">
                     <span class="hidden-name">Fatma: </span> Fashion and textile designer with a background in traditional construction and draping. Working across hand drawing and 3D modelling with a concept-driven approach, interested in why a garment exists, not only how it looks. Occasionally, a cinephile.
                </div>
-               <a href="about.html" class="main-link">ABOUT</a>
+               <span class="main-link" id="aboutLink">ABOUT</span>
           </div>
           <div class="contact-wrapper">
                <div class="contact-text" lang="en">
@@ -342,7 +347,7 @@
                     <a href="https://instagram.com/fatmasuleymangl" target="_blank" rel="noopener noreferrer">@fatmasuleymangl</a><br>
                     <a href="https://www.linkedin.com/in/fatma-suleymanoglu-158768236/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                </div>
-               <span class="main-link">CONTACT</span>
+               <span class="main-link" id="contactLink">CONTACT</span>
           </div>
      </div>
 </section>
@@ -397,6 +402,10 @@
 
      const industryNav = document.querySelector('.nav-industry');
      const industryLink = industryNav.querySelector('a');
+     const aboutWrapper = document.querySelector('.about-wrapper');
+     const contactWrapper = document.querySelector('.contact-wrapper');
+     const aboutLink = document.getElementById('aboutLink');
+     const contactLink = document.getElementById('contactLink');
      const isTouch = () => window.matchMedia('(hover: none)').matches;
 
      industryLink.addEventListener('click', (e) => {
@@ -406,9 +415,27 @@
           }
      });
 
+     aboutLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          aboutWrapper.classList.toggle('touch-open');
+          contactWrapper.classList.remove('touch-open');
+     });
+
+     contactLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          contactWrapper.classList.toggle('touch-open');
+          aboutWrapper.classList.remove('touch-open');
+     });
+
      document.addEventListener('click', (e) => {
           if (!industryNav.contains(e.target)) {
                industryNav.classList.remove('touch-open');
+          }
+          if (!aboutWrapper.contains(e.target)) {
+               aboutWrapper.classList.remove('touch-open');
+          }
+          if (!contactWrapper.contains(e.target)) {
+               contactWrapper.classList.remove('touch-open');
           }
      });
 </script>

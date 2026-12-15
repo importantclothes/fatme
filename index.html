@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>IMPORTANT CLOTHES — VERY IMPORTANT AND TRULY UNMISSABLE. THEY ARE MAGNIFICENT.</title>
+     <meta name="description" content="Fashion and Textile Design portfolio — hand drawing and 3D garment modeling, concept-driven design rooted in traditional construction and draping.">
+     <meta property="og:title" content="IMPORTANT CLOTHES — VERY IMPORTANT AND TRULY UNMISSABLE. THEY ARE MAGNIFICENT.">
+     <meta property="og:description" content="Fashion and Textile Design portfolio — hand drawing and 3D garment modeling, concept-driven design rooted in traditional construction and draping.">
+     <meta property="og:image" content="assets/background.png">
+     <meta property="og:type" content="website">
+     <link rel="icon" type="image/png" href="assets/favicon.png">
+     <script type="module" src="https://unpkg.com/@google/model-viewer@4.3.1/dist/model-viewer.min.js"></script>
+     <style>
+          * {
+               box-sizing: border-box;
+               outline: none !important;
+               -webkit-tap-highlight-color: transparent;
+          }
+          body {
+              margin: 0;
+              height: 100vh;
+              background-image: url('assets/background.png');
+              background-size: cover;
+              background-position: center;
+              background-repeat: no-repeat;
+              background-attachment: fixed;
+              overflow: hidden;
+              font-family: Helvetica, Arial, sans-serif;
+              cursor: crosshair;
+              background-color: #000;
+          }
+          .main-stage {
+              position: relative;
+              width: 100vw;
+              height: 100vh;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              filter: saturate(1.4) contrast(1.1); 
+          }
+          model-viewer {
+              width: 100%;
+              height: 55vh;
+              background: transparent !important;
+              --poster-color: transparent;
+              border: none !important;
+              display: block;
+              margin: -10vh 0;
+          }
+          #jacket { z-index: 10; position: relative; }
+          #pant { z-index: 5; position: relative; }
+          #rose {
+              position: absolute;
+              top: -3vh;           
+              left: -1%;             
+              width: 100%;
+              height: 55vh;
+              z-index: 11;
+              pointer-events: none;
+              transform: scale(0.35); 
+              transform-origin: center;
+          }
+
+          .product-detail {
+              position: absolute;
+              color: #ff0000; 
+              font-size: 10px;
+              letter-spacing: 0.5px;
+              text-transform: lowercase;
+              pointer-events: none;
+              z-index: 15;
+              left: 55%;
+              text-shadow: 0 0 10px rgba(255,0,0,0.3);
+          }
+          .detail-jacket { top: 25vh; }
+          .detail-pant { bottom: 25vh; }
+
+          model-viewer::part(interaction-prompt),
+          model-viewer::part(default-progress-bar) {
+               display: none !important;
+          }
+
+          .nav { position: absolute; font-size: 11px; text-transform: uppercase; z-index: 100; color: #ff0000; }
+          .nav a { color: inherit; text-decoration: none; font-weight: bold; letter-spacing: 1.5px; transition: opacity 0.3s; }
+          
+          .nav-industry { top: 40px; left: 40px; }
+          .nav-logic { top: 50%; left: 40px; transform: translateY(-50%); }
+          .nav-visuals { bottom: 40px; left: 40px; }
+
+          .sub-nav {
+              list-style: none;
+              padding: 0;
+              margin: 12px 0 0 0;
+              text-transform: none; 
+              font-weight: normal;
+              font-size: 11px;
+              letter-spacing: 0.5px;
+              line-height: 1.8;
+              opacity: 0;
+              visibility: hidden;
+              transition: all 0.4s ease;
+              pointer-events: none;
+          }
+          .nav-industry:hover .sub-nav,
+          .nav-industry.touch-open .sub-nav { opacity: 1; visibility: visible; pointer-events: auto; }
+          .sub-nav li { margin-bottom: 6px; }
+          .sub-nav li a { font-weight: normal; opacity: 0.7; }
+          .sub-nav li a:hover { opacity: 1; border-bottom: 1px solid #ff0000; }
+
+          .nav-right { 
+              bottom: 40px; 
+              right: 40px; 
+              text-align: right; 
+              display: flex;
+              flex-direction: column;
+              align-items: flex-end;
+              gap: 4px;
+              margin: 0;
+              padding: 0;
+          }
+          .about-wrapper,
+          .contact-wrapper {
+              position: relative;
+              display: flex;
+              flex-direction: column;
+              align-items: flex-end;
+              margin: 0;
+              padding: 0;
+          }
+
+          .profile-pic {
+              width: 50px;
+              height: 50px;
+              object-fit: cover;
+              border: 2px solid #ff0000;
+              border-radius: 0;
+              display: block;
+              margin: 0;
+              opacity: 0;
+              visibility: hidden;
+              height: 0;
+              overflow: hidden;
+              transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+          }
+          .about-wrapper:hover .profile-pic {
+              opacity: 1;
+              visibility: visible;
+              height: 50px;
+              margin-bottom: 10px;
+              overflow: visible;
+          }
+
+          .about-text,
+          .contact-text {
+              width: 200px;
+              font-size: 12px;
+              line-height: 1.5;
+              text-transform: none;
+              font-weight: normal;
+              color: #ff0000;
+              margin: 0;
+              opacity: 0;
+              visibility: hidden;
+              height: 0;
+              overflow: hidden;
+              transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+              pointer-events: auto;
+              text-align: justify;
+              text-align-last: left;
+              hyphens: none;
+              -webkit-hyphens: none;
+              -ms-hyphens: none;
+              word-break: normal;
+              overflow-wrap: break-word;
+              letter-spacing: 0.2px;
+              word-spacing: normal;
+          }
+          .about-wrapper:hover .about-text {
+              opacity: 1;
+              visibility: visible;
+              height: auto;
+              overflow: visible;
+              margin-bottom: 10px;
+          }
+
+          .contact-text {
+              text-align: right;
+              text-align-last: right;
+              line-height: 1.8;
+          }
+          .contact-wrapper:hover .contact-text {
+              opacity: 1;
+              visibility: visible;
+              height: auto;
+              overflow: visible;
+              margin-bottom: 10px;
+          }
+
+          .contact-text a {
+              color: #ff0000;
+              text-decoration: none;
+              border-bottom: 1px dotted #ff0000;
+          }
+          .contact-text a:hover {
+              border-bottom: 1px solid #ff0000;
+          }
+
+          .about-text:hover,
+          .contact-text:hover {
+              text-decoration: underline;
+          }
+          
+          .nav-right .main-link,
+          .contact-wrapper .main-link {
+              font-size: 11px;
+              font-weight: bold;
+              letter-spacing: 1.5px;
+              text-transform: uppercase;
+              display: block;
+              margin: 0;
+              padding: 0;
+              line-height: 1.2;
+          }
+          .contact-wrapper .main-link {
+              cursor: default;
+          }
+
+          .hidden-name {
+              visibility: hidden;
+          }
+
+          @media (max-width: 600px) {
+              .nav-industry, .nav-logic, .nav-visuals { left: 20px; }
+              .nav-right { right: 20px; bottom: 20px; }
+              .nav-industry { top: 20px; }
+              .nav-visuals { bottom: 20px; }
+              .about-text,
+              .contact-text { 
+                  width: 170px;
+                  font-size: 11px; 
+              }
+              .profile-pic {
+                  width: 40px;
+                  height: 40px;
+              }
+              .about-wrapper:hover .profile-pic {
+                  height: 40px;
+              }
+              .nav-right .main-link,
+              .contact-wrapper .main-link {
+                  font-size: 10px;
+              }
+              .nav-right {
+                  gap: 3px;
+              }
+              model-viewer { height: 48vh; margin: -6vh 0; }
+              .product-detail { font-size: 9px; left: 50%; }
+          }
+
+          @media (max-height: 600px) {
+              model-viewer { height: 60vh; margin: -4vh 0; }
+          }
+     </style>
+</head>
+<body>
+<section class="main-stage">
+     
+     <div class="nav nav-industry">
+          <a href="industry.html">INDUSTRY</a>
+          <ul class="sub-nav">
+               <li><a href="industry/fendi.html">Fendi</a></li>
+               <li><a href="industry/sozzani.html">Fondazione Sozzani</a></li>
+               <li><a href="industry/calik.html">Çalık Denim</a></li>
+               <li><a href="industry/cardano.html">Cardano</a></li>
+               <li><a href="industry/vogue.html">Vogue</a></li>
+          </ul>
+     </div>
+     
+     <div class="nav nav-logic">
+          <a href="logic.html">GARMENT LOGIC</a>
+     </div>
+     
+     <div class="nav nav-visuals">
+          <a href="textiles.html">TEXTILES & VISUALS</a>
+     </div>
+
+     <div class="product-detail detail-jacket">jacket: half lined</div>
+     
+     <model-viewer
+          id="jacket"
+          src="https://raw.githubusercontent.com/importantclothes/jk/refs/heads/main/1.glb"
+          camera-controls
+          disable-zoom
+          auto-rotate
+          rotation-per-second="8deg"
+          camera-orbit="0deg 75deg 3.5m"
+          exposure="1.8" 
+          loading="eager"
+          interaction-prompt="none"
+          interpolation-decay="200">
+     </model-viewer>
+
+     <model-viewer
+          id="rose"
+          src="https://raw.githubusercontent.com/importantclothes/jk/refs/heads/main/3.glb"
+          auto-rotate
+          rotation-per-second="8deg"
+          camera-orbit="0deg 75deg 5.5m" 
+          exposure="2"
+          loading="eager"
+          interaction-prompt="none">
+     </model-viewer>
+
+     <div class="product-detail detail-pant">trousers: unlined</div>
+     
+     <model-viewer
+          id="pant"
+          src="https://raw.githubusercontent.com/importantclothes/jk/refs/heads/main/2.glb"
+          camera-controls
+          disable-zoom
+          auto-rotate
+          rotation-per-second="8deg"
+          camera-orbit="0deg 85deg 3.5m"
+          exposure="1.8"
+          loading="eager"
+          interaction-prompt="none"
+          interpolation-decay="200">
+     </model-viewer>
+
+     <div class="nav nav-right">
+          <div class="about-wrapper">
+               <img src="assets/pfp.jpg" alt="profile" class="profile-pic" width="50" height="50">
+               <div class="about-text" lang="en">
+                    <span class="hidden-name">Fatma: </span> Fashion and textile designer with a background in traditional construction and draping. Working across hand drawing and 3D modelling with a concept-driven approach, interested in why a garment exists, not only how it looks. Occasionally, a cinephile.
+               </div>
+               <a href="about.html" class="main-link">ABOUT</a>
+          </div>
+          <div class="contact-wrapper">
+               <div class="contact-text" lang="en">
+                    <a href="mailto:fatma.slymnglu@gmail.com">fatma.slymnglu@gmail.com</a><br>
+                    <a href="https://instagram.com/fatmasuleymangl" target="_blank" rel="noopener noreferrer">@fatmasuleymangl</a><br>
+                    <a href="https://www.linkedin.com/in/fatma-suleymanoglu-158768236/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+               </div>
+               <span class="main-link">CONTACT</span>
+          </div>
+     </div>
+</section>
+
+<script>
+     (function() {
+          const originalTitle = "IMPORTANT CLOTHES — VERY IMPORTANT AND TRULY UNMISSABLE. THEY ARE MAGNIFICENT.";
+          let animatedTitle = originalTitle;
+          setInterval(() => {
+               animatedTitle = animatedTitle.substring(1) + animatedTitle.substring(0, 1);
+               document.title = animatedTitle;
+          }, 250);
+     })();
+
+     const jacket = document.querySelector('#jacket');
+     const pant = document.querySelector('#pant');
+     const rose = document.querySelector('#rose');
+
+     const sync = (source, targets) => {
+          source.addEventListener('camera-change', (event) => {
+               if (event.detail.source === "user-interaction") {
+                    const orbit = source.getCameraOrbit();
+                    targets.forEach(target => {
+                         const targetRadius = target.getCameraOrbit().radius;
+                         target.cameraOrbit = `${orbit.theta}rad ${orbit.phi}rad ${targetRadius}m`;
+                    });
+               }
+          });
+     };
+
+     sync(jacket, [pant, rose]);
+     sync(pant, [jacket, rose]);
+
+     const handleZoomClick = () => {
+          const currentOrbit = jacket.getCameraOrbit();
+          let newRadius = currentOrbit.radius * 0.6;
+          if (newRadius < 0.05) newRadius = 0.05;
+          const targetOrbit = `${currentOrbit.theta}rad ${currentOrbit.phi}rad ${newRadius}m`;
+          jacket.cameraOrbit = targetOrbit;
+          pant.cameraOrbit = targetOrbit;
+          rose.cameraOrbit = `${currentOrbit.theta}rad ${currentOrbit.phi}rad ${newRadius * 1.57}m`;
+     };
+
+     jacket.addEventListener('click', handleZoomClick);
+     pant.addEventListener('click', handleZoomClick);
+
+     window.addEventListener('dblclick', () => {
+          jacket.cameraOrbit = `0deg 75deg 3.5m`;
+          pant.cameraOrbit = `0deg 85deg 3.5m`;
+          rose.cameraOrbit = `0deg 75deg 5.5m`;
+     });
+
+     const industryNav = document.querySelector('.nav-industry');
+     const industryLink = industryNav.querySelector('a');
+     const isTouch = () => window.matchMedia('(hover: none)').matches;
+
+     industryLink.addEventListener('click', (e) => {
+          if (isTouch() && !industryNav.classList.contains('touch-open')) {
+               e.preventDefault();
+               industryNav.classList.add('touch-open');
+          }
+     });
+
+     document.addEventListener('click', (e) => {
+          if (!industryNav.contains(e.target)) {
+               industryNav.classList.remove('touch-open');
+          }
+     });
+</script>
+</body>
+</html>

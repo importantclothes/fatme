@@ -358,7 +358,7 @@
               color: #fff;
           }
 
-          /* ===== SUB-SECTIONS (CONCEPTS, MATERIALS, ...) ===== */
+          /* ===== SUB-SECTIONS ===== */
           .sub-section {
               margin-bottom: 70px;
           }
@@ -406,6 +406,43 @@
               position: absolute;
               left: 0;
               color: #ff0000;
+          }
+
+          /* ===== READ MORE ===== */
+          .more-content {
+              max-height: 0;
+              overflow: hidden;
+              transition: max-height 0.6s ease;
+          }
+          .more-content.open {
+              max-height: 4000px;
+          }
+          .read-more-btn {
+              background: transparent;
+              border: none;
+              color: #ff0000;
+              font-family: inherit;
+              font-size: 11px;
+              font-weight: bold;
+              letter-spacing: 1.5px;
+              text-transform: uppercase;
+              cursor: pointer;
+              padding: 0;
+              margin-top: 8px;
+              display: inline-flex;
+              align-items: center;
+              gap: 6px;
+              transition: opacity 0.3s;
+          }
+          .read-more-btn:hover {
+              opacity: 0.7;
+          }
+          .read-more-btn .arrow {
+              display: inline-block;
+              transition: transform 0.3s;
+          }
+          .read-more-btn.open .arrow {
+              transform: rotate(180deg);
           }
 
           @media (max-width: 600px) {
@@ -569,17 +606,25 @@
                <h3 class="sub-title">Concepts &amp; Research</h3>
                <div class="sub-body">
                     <p>One of the definitive voices of early German Romanticism, Novalis, beautifully framed the concept of Die Blaue Blume (The Blue Flower) as the "acoustics of the soul." The narrative explores the manifestation of a longing for that which does not exist, seamlessly juxtaposing the unattainable against the attained, and tracing an eternal pursuit of enigmatic romanticism.</p>
-                    <p>The journey begins with Heinrich, a twenty-year-old youth captivated by a vision of a light-blue flower appearing in a dream. As the petals gently lean toward him, they reveal the delicate silhouette of a girl's face—filling him with an inexplicable, profound yearning. From that moment, reaching this elusive flower becomes his ultimate reality.</p>
-                    <p><strong>DESIGN INTENT: EXTRAORDINARY CLOTHING IN INNOVATIVE FABRICS</strong></p>
-                    <p>The core objective of this capsule is to dissect and unveil the inherent sense of romanticism woven into the blue depths of denim. By pairing romantic, fluid silhouettes with sudden, expressionist cuts and structural tears that mimic blooming petals, the collection establishes an abstract harmony between raw material and organic elements.</p>
-                    <p>Throughout the research phase, botanical studies focused entirely on rare blue flora in nature. Species were selected to directly reflect the conceptual emotionality of the garments:</p>
-                    <ul>
-                         <li><strong>Nigella &amp; Iris:</strong> Chosen for their complex, architectural geometry.</li>
-                         <li><strong>Baptisia Australis:</strong> Historically utilized for medicinal remedies and ancestral indigo dyeing techniques.</li>
-                         <li><strong>Himalayan Blue Poppy &amp; Hyacinth:</strong> Embodying rare, ethereal color depths.</li>
-                         <li><strong>Morning Glory &amp; Bluebell:</strong> Both serving as timeless symbols of immortal love within Victorian literature.</li>
-                    </ul>
-                    <p>These botanical forms, alongside their rich symbolic legacies, serve as the foundational blueprint for the collection's textures, surface treatments, and structural identity.</p>
+
+                    <div class="more-content" id="concepts-more">
+                         <p>The journey begins with Heinrich, a twenty-year-old youth captivated by a vision of a light-blue flower appearing in a dream. As the petals gently lean toward him, they reveal the delicate silhouette of a girl's face—filling him with an inexplicable, profound yearning. From that moment, reaching this elusive flower becomes his ultimate reality.</p>
+                         <p><strong>DESIGN INTENT: EXTRAORDINARY CLOTHING IN INNOVATIVE FABRICS</strong></p>
+                         <p>The core objective of this capsule is to dissect and unveil the inherent sense of romanticism woven into the blue depths of denim. By pairing romantic, fluid silhouettes with sudden, expressionist cuts and structural tears that mimic blooming petals, the collection establishes an abstract harmony between raw material and organic elements.</p>
+                         <p>Throughout the research phase, botanical studies focused entirely on rare blue flora in nature. Species were selected to directly reflect the conceptual emotionality of the garments:</p>
+                         <ul>
+                              <li><strong>Nigella &amp; Iris:</strong> Chosen for their complex, architectural geometry.</li>
+                              <li><strong>Baptisia Australis:</strong> Historically utilized for medicinal remedies and ancestral indigo dyeing techniques.</li>
+                              <li><strong>Himalayan Blue Poppy &amp; Hyacinth:</strong> Embodying rare, ethereal color depths.</li>
+                              <li><strong>Morning Glory &amp; Bluebell:</strong> Both serving as timeless symbols of immortal love within Victorian literature.</li>
+                         </ul>
+                         <p>These botanical forms, alongside their rich symbolic legacies, serve as the foundational blueprint for the collection's textures, surface treatments, and structural identity.</p>
+                    </div>
+
+                    <button class="read-more-btn" type="button" data-target="concepts-more">
+                         <span class="label">Read more</span>
+                         <span class="arrow">↓</span>
+                    </button>
                </div>
           </div>
 
@@ -744,6 +789,19 @@
      document.querySelectorAll('.back-button').forEach(btn => {
           btn.addEventListener('click', () => {
                window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+     });
+
+     /* ===== READ MORE ===== */
+     document.querySelectorAll('.read-more-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+               const targetId = btn.dataset.target;
+               const target = document.getElementById(targetId);
+               if (!target) return;
+               const isOpen = target.classList.toggle('open');
+               btn.classList.toggle('open', isOpen);
+               const label = btn.querySelector('.label');
+               if (label) label.textContent = isOpen ? 'Read less' : 'Read more';
           });
      });
 </script>

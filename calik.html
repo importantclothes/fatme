@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>FASHION | CALIK DENIM</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #ffffff;
+            color: #007ba7;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: hidden;
+            padding: 120px 40px;
+        }
+
+        /* --- Navigation & Title --- */
+        .back-nav {
+            position: fixed;
+            top: 40px;
+            left: 40px;
+            z-index: 1000;
+        }
+        .back-nav a {
+            color: #007ba7;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .project-title {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            text-align: right;
+            z-index: 1000;
+            pointer-events: none;
+        }
+        .project-title h1 {
+            font-size: 14px;
+            font-weight: normal;
+        }
+        .project-title p {
+            font-size: 10px;
+            opacity: 0.6;
+            margin-top: 5px;
+        }
+        .divider {
+            width: 40px;
+            height: 1px;
+            background-color: #007ba7;
+            float: right;
+            margin-bottom: 10px;
+        }
+        .divider+* {
+            clear: both;
+        }
+
+        /* --- Accordion --- */
+        .accordion-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .category-block {
+            width: 100%;
+        }
+
+        .category-item {
+            font-size: 14px;
+            cursor: pointer;
+            color: #ccc;
+            transition: color 0.2s ease, border-bottom 0.2s ease;
+            padding-bottom: 5px;
+            border-bottom: 1px solid transparent;
+            display: inline-block;
+            user-select: none;
+        }
+        .category-item:hover,
+        .category-block.active .category-item {
+            color: #007ba7;
+            border-bottom: 1px solid #007ba7;
+        }
+
+        .content-group {
+            display: none;
+            width: 100%;
+            margin-top: 20px;
+            margin-bottom: 30px;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Concept Layout --- */
+        .concept-layout {
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+            min-height: 200px;
+        }
+
+        .category-description {
+            font-size: 13px;
+            line-height: 1.6;
+            width: 564px;
+            max-width: 100%;
+            text-align: justify;
+        }
+        .category-description p {
+            margin-bottom: 16px;
+        }
+        .category-description p:last-child {
+            margin-bottom: 0;
+        }
+
+        .botanical-list {
+            list-style: none;
+            margin-top: 10px;
+            margin-bottom: 14px;
+        }
+        .botanical-list li {
+            margin-bottom: 6px;
+            line-height: 1.6;
+        }
+        .botanical-list strong {
+            font-weight: bold;
+        }
+
+        .design-intent-title {
+            display: block;
+            margin: 20px 0 10px 0;
+            font-weight: bold;
+            color: #007ba7;
+        }
+
+        /* hidden inline images — used as data source for floating images */
+        .concept-inline-word {
+            display: none;
+        }
+
+        /* floating images placed via JS */
+        .concept-float-img {
+            position: absolute;
+            height: 80px;
+            width: auto;
+            pointer-events: auto;
+            cursor: pointer;
+            transition: filter 0.3s ease, transform 0.2s;
+            filter: invert(86%) sepia(83%) saturate(1324%) hue-rotate(18deg) brightness(107%) contrast(101%);
+            margin: -30px 6px -30px 6px;
+        }
+        .concept-float-img.revealed {
+            filter: none;
+        }
+
+        /* --- Grids / Cards --- */
+        .thumb-card {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            cursor: pointer;
+            background-color: #f5f5f5;
+        }
+        .thumb-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.2s;
+            display: block;
+        }
+        .thumb-card:hover img {
+            opacity: 0.7;
+        }
+
+        .materials-grid,
+        .process-grid,
+        .development-grid,
+        .final-grid {
+            display: grid;
+            max-width: 564px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+        }
+        .materials-grid .thumb-card,
+        .process-grid .thumb-card,
+        .development-grid .thumb-card,
+        .final-grid .thumb-card {
+            aspect-ratio: 1 / 1;
+        }
+
+        .load-more-wrap {
+            max-width: 564px;
+            text-align: center;
+            margin-top: 16px;
+        }
+        .load-more-btn {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 12px;
+            letter-spacing: 1px;
+            background: none;
+            border: 1px solid #007ba7;
+            color: #007ba7;
+            padding: 8px 20px;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .load-more-btn:hover {
+            background-color: #007ba7;
+            color: #ffffff;
+        }
+
+        .single-img {
+            width: 100%;
+            max-width: 564px;
+            margin-top: 25px;
+            display: block;
+        }
+        .mid-text-img {
+            width: 100%;
+            max-width: 564px;
+            display: block;
+            object-fit: contain;
+            margin-top: 25px;
+            margin-bottom: 30px;
+        }
+
+        /* --- Lightbox --- */
+        .lightbox-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.92);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .lightbox-overlay img {
+            max-width: 95%;
+            max-height: 85vh;
+            object-fit: contain;
+            cursor: pointer;
+            transition: opacity 0.15s;
+        }
+
+        /* --- Magnifier Lens (clean, no border) --- */
+        #zoomLens {
+            position: fixed;
+            width: 160px;
+            height: 160px;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            background-repeat: no-repeat;
+            pointer-events: none;
+            display: none;
+            z-index: 3000;
+            background-color: #fff;
+            background-size: auto;
+            transition: none;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 1024px) {
+            body {
+                padding: 100px 24px 70px;
+            }
+            .back-nav {
+                top: 24px;
+                left: 24px;
+            }
+            .project-title {
+                bottom: 24px;
+                right: 24px;
+            }
+
+            .concept-float-img {
+                position: static !important;
+                display: inline-block !important;
+                height: 28px !important;
+                width: auto !important;
+                margin: 0 4px !important;
+                filter: none !important;
+                vertical-align: middle;
+                pointer-events: none;
+                cursor: default;
+            }
+            .category-description {
+                width: 100%;
+            }
+            .materials-grid,
+            .process-grid,
+            .development-grid,
+            .final-grid {
+                max-width: 100%;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 4px;
+            }
+            .load-more-wrap {
+                max-width: 100%;
+            }
+            .mid-text-img {
+                max-width: 100%;
+            }
+            #zoomLens {
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 80px 12px 60px;
+            }
+            .back-nav {
+                top: 16px;
+                left: 12px;
+            }
+            .back-nav a {
+                font-size: 11px;
+            }
+            .project-title {
+                bottom: 16px;
+                right: 12px;
+            }
+            .project-title h1 {
+                font-size: 12px;
+            }
+            .project-title p {
+                font-size: 9px;
+            }
+            .divider {
+                width: 28px;
+            }
+
+            .category-item {
+                font-size: 13px;
+            }
+            .category-description {
+                font-size: 12px;
+                line-height: 1.6;
+            }
+
+            .materials-grid,
+            .process-grid,
+            .development-grid,
+            .final-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3px;
+            }
+            .concept-float-img {
+                height: 22px !important;
+                margin: 0 2px !important;
+            }
+            .load-more-btn {
+                font-size: 11px;
+                padding: 6px 16px;
+            }
+            .lightbox-overlay {
+                padding: 10px;
+            }
+            .lightbox-overlay img {
+                max-width: 98%;
+                max-height: 80vh;
+            }
+            #zoomLens {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="back-nav"><a href="../index.html">← INDEX</a></nav>
+
+    <div class="accordion-container">
+
+        <!-- CONCEPTS & RESEARCH -->
+        <div class="category-block">
+            <div class="category-item" onclick="toggleContent('group1', this)">
+                
+                CONCEPTS & RESEARCH
+            </div>
+            <div id="group1" class="content-group">
+                <div class="concept-layout" id="conceptLayout">
+                    <div class="category-description">
+
+                        <!-- --- First paragraphs (no image) --- -->
+                        <p>
+                            One of the definitive voices of early German Romanticism, Novalis, beautifully framed the concept of
+                            <i>Die Blaue Blume</i>
+                            <img class="concept-inline-word" src="../assets/calik_assets/concept/2.gif" alt="Fragment 2" />
+                            (The Blue Flower) as the "acoustics of the soul." The narrative explores the
+                            manifestation of a longing for that which does not exist, seamlessly juxtaposing the unattainable
+                            against the attained, and tracing an eternal pursuit of enigmatic romanticism.
+                        </p>
+
+                        <p>
+                            The journey begins with Heinrich, a twenty-year-old youth captivated by a vision of a light-blue flower
+                            appearing in a dream. As the petals gently
+                            <img class="concept-inline-word" src="../assets/calik_assets/concept/4.jpg" alt="Fragment 4" />
+                            lean toward him, they reveal the delicate silhouette of a
+                            girl's face—filling him with an inexplicable, profound yearning. From that moment, reaching this elusive
+                            flower becomes his ultimate reality.
+                        </p>
+
+                  
+                        <span class="design-intent-title">DESIGN INTENT: EXTRAORDINARY CLOTHING IN INNOVATIVE FABRICS</span>
+
+                        <p>
+                            The core objective of this capsule is to dissect and unveil the inherent sense of romanticism woven into
+                            the blue depths of denim. By pairing romantic, fluid silhouettes with sudden, expressionist cuts
+                            <img class="concept-inline-word" src="../assets/calik_assets/concept/5.jpg" alt="Fragment 5" />
+                            and structural tears that mimic blooming petals, the collection establishes an abstract harmony between raw
+                            material and organic elements.
+                        </p>
+
+                        <p>
+                            Throughout the research phase, botanical studies focused entirely on rare blue flora in nature. Species
+                            were selected to directly reflect the conceptual emotionality
+                            <img class="concept-inline-word" src="../assets/calik_assets/concept/6.jpg" alt="Fragment 6" />
+                            of the garments:
+                        </p>
+
+                        <ul class="botanical-list">
+                            <li><strong>Nigella &amp; Iris:</strong> Chosen for their complex, architectural geometry.</li>
+                            <li><strong>Baptisia Australis:</strong> Historically utilized for medicinal remedies and ancestral indigo dyeing techniques.</li>
+                            <li><strong>Himalayan Blue Poppy &amp; Hyacinth:</strong> Embodying rare, ethereal color depths.</li>
+                            <li><strong>Morning Glory &amp; Bluebell:</strong> Both serving as timeless symbols of immortal love within Victorian literature.</li>
+                        </ul>
+
+                        <p>
+                            These botanical forms, alongside their rich symbolic legacies, serve as the foundational blueprint for
+                            the collection's textures, surface treatments, and structural identity.
+                            <img class="concept-inline-word" src="../assets/calik_assets/concept/7.jpg" alt="Fragment 7" />
+                            <img class="concept-inline-word" src="../assets/calik_assets/concept/8.jpg" alt="Fragment 8" />
+                        </p>
+                        <!-- kolajmostro.png with clean magnifier -->
+                        <img id="kolajMostro" src="../assets/calik_assets/concept/kolajmostro.png"
+                             alt="Kolaj Mostro"
+                             style="width:300%; max-width:564px; margin:10px 0 18px 0; display:block;" />
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- MATERIALS -->
+        <div class="category-block">
+            <div class="category-item" onclick="toggleContent('group2', this)">MATERIALS</div>
+            <div id="group2" class="content-group">
+                <div class="category-description">
+                    <p>
+                        In textile and fashion design, nature has always been an endless source of inspiration, influencing not only surface design but also form and silhouette. Denim was chosen as the primary material of the collection due to its strong connection with indigo tones and its adaptability to experimental surface treatments. Various washing and dyeing techniques were applied to reflect the textures, tonal transitions, and delicate surface qualities observed in flower petals.
+                    </p>
+                    <p>
+                        For the fabric and surface treatments, our goal was to bring a softer, more romantic perspective to denim. Denim is traditionally associated with strength and utility—its construction often reinforced with metal rivets and heavy stitching, emphasizing its raw, structured character. We wanted to reveal a more delicate side of the material.
+                    </p>
+                    <p>
+                        Through hand stitching, draping, bleaching, and dyeing techniques, we transformed the fabric into floral-inspired forms, allowing it to feel more fluid and expressive. Working with a range of blue tones, we aimed to bring out the quiet melancholy embedded in the color. In our fabric manipulations, we also drew inspiration from eighteenth-century textile techniques, reinterpreting them through a contemporary lens.
+                    </p>
+
+                    <p>
+                        Denim was chosen as the primary material for its intrinsic relationship with indigo and its raw, utilitarian character. While traditionally associated with durability and reinforced construction, this collection seeks to reveal the quieter, more romantic qualities embedded within the fabric.
+                    </p>
+                    <p>
+                        Through hand stitching, draping, bleaching, and dyeing techniques, denim gradually unfolds into floral forms. The surface treatments echo the tonal variations, textures, and delicate qualities of flower petals, while the full spectrum of blue explores the quiet melancholy carried within the color itself.
+                    </p>
+                    <p>
+                        The fabric manipulations draw inspiration from eighteenth-century textile techniques, reinterpreted through a contemporary approach to create a dialogue between historical craftsmanship and modern construction.
+                    </p>
+                </div>
+
+                <img class="mid-text-img" src="../assets/calik_assets/materials/11-1.jpg" alt="Materials Core Study" />
+
+                <div class="materials-grid">
+                    <div class="thumb-card" data-index="0" onclick="openLightboxMaterials(this)"><img src="../assets/calik_assets/materials/1.jpg" alt="material" /></div>
+                
+                    <div class="thumb-card" data-index="2" onclick="openLightboxMaterials(this)"><img src="../assets/calik_assets/materials/3.jpg" alt="material" /></div>
+                    <div class="thumb-card" data-index="3" onclick="openLightboxMaterials(this)"><img src="../assets/calik_assets/materials/4.jpg" alt="material" /></div>
+                    <div class="thumb-card" data-index="4" onclick="openLightboxMaterials(this)"><img src="../assets/calik_assets/materials/5.jpg" alt="material" /></div>
+                    <div class="thumb-card" data-index="5" onclick="openLightboxMaterials(this)"><img src="../assets/calik_assets/materials/6.jpg" alt="material" /></div>
+                    <div class="thumb-card" data-index="6" onclick="openLightboxMaterials(this)"><img src="../assets/calik_assets/materials/7.jpg" alt="material" /></div>
+                    <div class="thumb-card" data-index="7" onclick="openLightboxMaterials(this)"><img src="../assets/calik_assets/materials/8.jpg" alt="material" /></div>
+                    <div class="thumb-card" data-index="8" onclick="openLightboxMaterials(this)"><img src="../assets/calik_assets/materials/9.jpg" alt="material" /></div>
+                    <div class="thumb-card" data-index="9" onclick="openLightboxMaterials(this)"><img src="../assets/calik_assets/materials/10.jpg" alt="material" /></div>
+                    <div class="thumb-card" data-index="10" onclick="openLightboxMaterials(this)"><img src="../assets/calik_assets/materials/11.jpg" alt="material" /></div>
+                    <div class="thumb-card" data-index="11" onclick="openLightboxMaterials(this)"><img src="../assets/calik_assets/materials/12.jpg" alt="material" /></div>
+               
+                    <div class="thumb-card" data-index="14" onclick="openLightboxMaterials(this)"><img src="../assets/calik_assets/materials/15.jpg" alt="material" /></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROCESS -->
+        <div class="category-block">
+            <div class="category-item" onclick="toggleContent('group4', this)">PROCESS</div>
+            <div id="group4" class="content-group">
+                <div class="process-grid" id="processGrid">
+                    <div class="thumb-card" data-index="0" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/01-1.gif" alt="process" /></div>
+                    <div class="thumb-card" data-index="1" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/02-3.jpg" alt="process" /></div>
+                    <div class="thumb-card" data-index="2" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/03-8.jpg" alt="process" /></div>
+                    <div class="thumb-card" data-index="3" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/04-9.jpg" alt="process" /></div>
+                    <div class="thumb-card" data-index="4" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/05-5.jpg" alt="process" /></div>
+                    <div class="thumb-card" data-index="5" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/06-40.JPG" alt="process" /></div>
+                    <div class="thumb-card" data-index="6" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/07-2.png" alt="process" /></div>
+                    <div class="thumb-card" data-index="7" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/07-11.jpg" alt="process" /></div>
+                    <div class="thumb-card" data-index="8" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/08-44.JPG" alt="process" /></div>
+                    <div class="thumb-card" data-index="9" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/09-45.JPG" alt="process" /></div>
+                    <div class="thumb-card" data-index="10" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/00010-13.jpg" alt="process" /></div>
+                    <div class="thumb-card" data-index="11" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/013-3.png" alt="process" /></div>
+                    <div class="thumb-card" data-index="12" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/014-15.jpeg" alt="process" /></div>
+                    <div class="thumb-card" data-index="13" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/015-2-31.JPG" alt="process" /></div>
+                    <div class="thumb-card" data-index="14" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/015.jpg" alt="process" /></div>
+                    <div class="thumb-card" data-index="15" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/016-9*34.JPG" alt="process" /></div>
+                    <!-- hidden extras -->
+                    <div class="thumb-card process-extra" data-index="16" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/1 copy.png" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="17" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/1.jpg" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="18" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/1.png" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="19" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/2 copy.png" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="20" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/2.jpg" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="21" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/3 copy.png" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="22" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/4 copy.png" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="23" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/4.jpg" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="24" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/4.png" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="25" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/5.gif" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="26" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/5.png" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="27" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/6.gif" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="28" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/7.jpg" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="29" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/10.jpg" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="30" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/12.jpg" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="31" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/14.jpg" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="32" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/16.jpeg" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="33" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/17.jpg" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="34" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/18.jpg" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="35" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/19.jpg" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="36" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/20.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="37" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/21.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="38" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/22.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="39" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/23.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="40" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/24.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="41" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/25.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="42" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/26.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="43" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/27.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="44" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/28.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="45" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/29.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="46" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/30.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="47" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/32.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="48" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/33.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="49" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/35.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="50" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/36.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="51" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/37.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="52" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/38.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="53" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/39.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="54" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/41.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="55" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/42.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="56" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/43.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="57" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/46.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="58" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/47.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="59" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/48.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="60" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/49.JPG" alt="process" /></div>
+                    <div class="thumb-card process-extra" data-index="61" style="display:none;" onclick="openLightboxProcess(this)"><img src="../assets/calik_assets/process/50.png" alt="process" /></div>
+                </div>
+                <div class="load-more-wrap">
+                    <button class="load-more-btn" onclick="toggleProcessExtras()" id="processLoadMoreBtn">LOAD MORE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DEVELOPMENT -->
+        <div class="category-block">
+            <div class="category-item" onclick="toggleContent('group3', this)">DEVELOPMENT</div>
+            <div id="group3" class="content-group">
+                <div class="development-grid" id="developmentGrid">
+                    <!-- first 16 -->
+                    <div class="thumb-card" data-index="0" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/1.jpg" alt="development" /></div>
+                    <div class="thumb-card" data-index="1" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/2.jpg" alt="development" /></div>
+                    <div class="thumb-card" data-index="2" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/3.jpg" alt="development" /></div>
+                    <div class="thumb-card" data-index="3" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/4.jpg" alt="development" /></div>
+                    <div class="thumb-card" data-index="4" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/5.jpg" alt="development" /></div>
+                    <div class="thumb-card" data-index="5" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/6.jpg" alt="development" /></div>
+                    <div class="thumb-card" data-index="6" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/7.jpg" alt="development" /></div>
+                    <div class="thumb-card" data-index="7" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/8.jpg" alt="development" /></div>
+                    <div class="thumb-card" data-index="8" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/9.jpg" alt="development" /></div>
+                    <div class="thumb-card" data-index="9" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/10.png" alt="development" /></div>
+                    <div class="thumb-card" data-index="10" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/11.png" alt="development" /></div>
+                    <div class="thumb-card" data-index="11" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/12.png" alt="development" /></div>
+                    <div class="thumb-card" data-index="12" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/14.JPG" alt="development" /></div>
+                    <div class="thumb-card" data-index="13" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/15.JPG" alt="development" /></div>
+                    <div class="thumb-card" data-index="14" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/16.JPG" alt="development" /></div>
+                    <div class="thumb-card" data-index="15" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/17.JPG" alt="development" /></div>
+                    <!-- hidden extras -->
+                    <div class="thumb-card development-extra" data-index="16" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/18.jpg" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="17" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/ADFU0120.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="18" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/AKAZ8954.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="19" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/AOOT9982.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="20" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/APAX4712.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="21" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/BCNH8497.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="22" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/BIYE0583.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="23" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/CUVM8764.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="24" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/DACK8892.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="25" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/DNTV7863.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="26" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/EHJZ2058.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="27" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/FKWU4465.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="28" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/FTBA1316.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="29" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/FVMF6636.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="30" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/FXII6621.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="31" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/FYQW8854.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="32" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/FZCU3214.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="33" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/HGHF1394.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="34" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/HXVJ7640.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="35" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/IAYH8279.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="36" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/IIKB2340.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="37" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/IMG_0043.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="38" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/IMG_0046.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="39" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/IMG_0048.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="40" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/IMG_1365.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="41" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/IMG_1373.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="42" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/IMG_2925.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="43" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/IMG_2926.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="44" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/IMG_6184.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="45" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/IMG_7545.PNG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="46" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/IMG_7546.PNG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="47" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/IMG_7547.PNG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="48" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/IMG_8610.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="49" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/IMG_9276.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="50" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/IMG_9924.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="51" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/IMG_E7546.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="52" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/IWIX7192.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="53" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/JDBU5729.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="54" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/JEMZ6186.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="55" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/JZQE0406.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="56" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/KARA2020.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="57" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/LIQV5426.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="58" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/MLBB5488.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="59" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/NRET2496.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="60" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/NSVL8902.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="61" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/NTCB1434.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="62" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/OIWJ7310.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="63" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/OTFL8959.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="64" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/OTZS5718.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="65" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/PJMI5455.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="66" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/PJMM0977.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="67" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/PJOL4269.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="68" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/PQCC0976.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="69" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/PSND7825.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="70" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/QCON5360.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="71" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/QUEZ8803.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="72" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/RTWD0940.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="73" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/SEPL3003.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="74" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/SFTW2422.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="75" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/SGNQ6887.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="76" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/TIGB4125.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="77" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/TJNX6091.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="78" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/TPPQ3982.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="79" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/UFTD5533.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="80" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/UGMI0858.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="81" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/UJSX9559.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="82" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/UJUE6954.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="83" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/UPCC3311.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="84" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/UTER2732.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="85" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/UUCX3956.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="86" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/UXEM3601.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="87" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/VFJV6832.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="88" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/VJNY9052.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="89" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/VMXZ6543.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="90" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/VNKF6916.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="91" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/VPVI4030.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="92" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/VVXE5901.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="93" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/WDXX2584.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="94" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/WUIH5944.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="95" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/XMWZ6064.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="96" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/XOGB3767.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="97" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/XQSC3841.JPG" alt="development" /></div>
+                    <div class="thumb-card development-extra" data-index="98" style="display:none;" onclick="openLightboxDevelopment(this)"><img src="../assets/calik_assets/development/YHIK4473.JPG" alt="development" /></div>
+                </div>
+                <div class="load-more-wrap">
+                    <button class="load-more-btn" onclick="toggleDevelopmentExtras()" id="developmentLoadMoreBtn">LOAD MORE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FINAL OUTCOME -->
+        <div class="category-block">
+            <div class="category-item" onclick="toggleContent('group5', this)">FINAL OUTCOME</div>
+            <div id="group5" class="content-group">
+                <div class="final-grid">
+                    <div class="thumb-card" data-index="0" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/1.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="1" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/2.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="2" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/3.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="3" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/4.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="4" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/5.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="5" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/6.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="6" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/7.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="7" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/8.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="8" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/9.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="9" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/10.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="10" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/11.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="11" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/12.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="12" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/13.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="13" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/14.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="14" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/15.jpg" alt="final" /></div>
+                </div>
+
+                <div class="final-grid" style="margin-top: 40px;">
+                    <div class="thumb-card" data-index="15" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/19.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="16" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/20.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="17" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/21.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="18" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/22.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="19" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/23.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="20" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/24.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="21" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/25.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="22" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/26.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="23" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/27.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="24" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/28.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="25" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/29.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="26" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/30.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="27" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/31.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="28" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/32.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="29" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/33.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="30" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/34.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="31" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/35.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="32" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/36.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="33" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/37.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="34" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/38.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="35" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/39.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="36" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/40.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="37" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/41.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="38" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/42.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="39" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/43.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="40" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/44.jpg" alt="final" /></div>
+                    <div class="thumb-card" data-index="41" onclick="openLightboxFinal(this)"><img src="../assets/calik_assets/final/45.jpg" alt="final" /></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightboxOverlay" class="lightbox-overlay" onclick="closeLightbox()">
+        <img id="lightboxImg" src="" alt="Large Image" onclick="event.stopPropagation(); handleLightboxClick();" />
+    </div>
+
+    <div class="project-title">
+        <div class="divider"></div>
+        <div style="clear:both"></div>
+        <h1>CALIK DENIM</h1>
+        <p>DESIGN COLLABORATION: DENIM WEAR</p>
+    </div>
+
+    <script>
+        /* ── CONCEPT FLOATING IMAGES ── */
+        function placeConceptImages() {
+            var layout = document.getElementById('conceptLayout');
+            var imgs = layout.querySelectorAll('.concept-inline-word');
+            if (!layout || imgs.length === 0 || layout.querySelectorAll('.concept-float-img').length > 0) return;
+
+            var rightStart = 620;
+            var positions = [
+                { left: rightStart, top: 0 },
+                { left: rightStart + 100, top: 120 },
+                { left: rightStart + 20, top: 260 },
+                { left: rightStart + 130, top: 390 },
+                { left: rightStart + 50, top: 530 },
+                { left: rightStart + 150, top: 650 },
+                { left: rightStart, top: 780 },
+                { left: rightStart + 120, top: 880 },
+                { left: rightStart + 40, top: 980 },
+                { left: rightStart + 160, top: 1080 },
+                { left: rightStart + 10, top: 1180 },
+                { left: rightStart + 130, top: 1280 }
+            ];
+
+            imgs.forEach(function(img, i) {
+                var pos = positions[i] || { left: rightStart, top: i * 120 };
+                var clone = document.createElement('img');
+                clone.src = img.src;
+                clone.alt = img.alt || 'concept image';
+                clone.className = 'concept-float-img';
+                clone.style.left = pos.left + 'px';
+                clone.style.top = pos.top + 'px';
+
+                clone.addEventListener('mouseenter', function() {
+                    this.classList.toggle('revealed');
+                });
+                clone.addEventListener('touchstart', function(e) {
+                    e.preventDefault();
+                    this.classList.toggle('revealed');
+                });
+
+                layout.appendChild(clone);
+            });
+        }
+
+        /* ── ACCORDION ── */
+        function toggleContent(groupId, element) {
+            var target = document.getElementById(groupId);
+            var parentBlock = element.parentElement;
+            if (target) {
+                if (target.style.display === 'block') {
+                    target.style.display = 'none';
+                    parentBlock.classList.remove('active');
+                } else {
+                    target.style.display = 'block';
+                    parentBlock.classList.add('active');
+                    if (groupId === 'group1') {
+                        setTimeout(placeConceptImages, 50);
+                        setTimeout(initMagnifier, 100);
+                    }
+                }
+            }
+        }
+
+        /* ── TOGGLE PROCESS EXTRAS ── */
+        function toggleProcessExtras() {
+            var extras = document.querySelectorAll('#processGrid .process-extra');
+            var btn = document.getElementById('processLoadMoreBtn');
+            if (!extras.length || !btn) return;
+
+            var isHidden = extras[0].style.display === 'none';
+            if (isHidden) {
+                extras.forEach(function(el) { el.style.display = ''; });
+                btn.textContent = 'SHOW LESS';
+            } else {
+                extras.forEach(function(el) { el.style.display = 'none'; });
+                btn.textContent = 'LOAD MORE';
+            }
+        }
+
+        /* ── TOGGLE DEVELOPMENT EXTRAS ── */
+        function toggleDevelopmentExtras() {
+            var extras = document.querySelectorAll('#developmentGrid .development-extra');
+            var btn = document.getElementById('developmentLoadMoreBtn');
+            if (!extras.length || !btn) return;
+
+            var isHidden = extras[0].style.display === 'none';
+            if (isHidden) {
+                extras.forEach(function(el) { el.style.display = ''; });
+                btn.textContent = 'SHOW LESS';
+            } else {
+                extras.forEach(function(el) { el.style.display = 'none'; });
+                btn.textContent = 'LOAD MORE';
+            }
+        }
+
+        /* ── LIGHTBOX DATA ── */
+        var materialsImages = [
+            "../assets/calik_assets/materials/1.jpg",
+            "../assets/calik_assets/materials/2.jpg",
+            "../assets/calik_assets/materials/3.jpg",
+            "../assets/calik_assets/materials/4.jpg",
+            "../assets/calik_assets/materials/5.jpg",
+            "../assets/calik_assets/materials/6.jpg",
+            "../assets/calik_assets/materials/7.jpg",
+            "../assets/calik_assets/materials/8.jpg",
+            "../assets/calik_assets/materials/9.jpg",
+            "../assets/calik_assets/materials/10.jpg",
+            "../assets/calik_assets/materials/11.jpg",
+            "../assets/calik_assets/materials/12.jpg",
+            "../assets/calik_assets/materials/13.jpg",
+            "../assets/calik_assets/materials/14.jpg",
+            "../assets/calik_assets/materials/15.jpg"
+        ];
+
+        var processImages = [
+            "../assets/calik_assets/process/01-1.gif",
+            "../assets/calik_assets/process/02-3.jpg",
+            "../assets/calik_assets/process/03-8.jpg",
+            "../assets/calik_assets/process/04-9.jpg",
+            "../assets/calik_assets/process/05-5.jpg",
+            "../assets/calik_assets/process/06-40.JPG",
+            "../assets/calik_assets/process/07-2.png",
+            "../assets/calik_assets/process/07-11.jpg",
+            "../assets/calik_assets/process/08-44.JPG",
+            "../assets/calik_assets/process/09-45.JPG",
+            "../assets/calik_assets/process/00010-13.jpg",
+            "../assets/calik_assets/process/013-3.png",
+            "../assets/calik_assets/process/014-15.jpeg",
+            "../assets/calik_assets/process/015-2-31.JPG",
+            "../assets/calik_assets/process/015.jpg",
+            "../assets/calik_assets/process/016-9*34.JPG",
+            "../assets/calik_assets/process/1 copy.png",
+            "../assets/calik_assets/process/1.jpg",
+            "../assets/calik_assets/process/1.png",
+            "../assets/calik_assets/process/2 copy.png",
+            "../assets/calik_assets/process/2.jpg",
+            "../assets/calik_assets/process/3 copy.png",
+            "../assets/calik_assets/process/4 copy.png",
+            "../assets/calik_assets/process/4.jpg",
+            "../assets/calik_assets/process/4.png",
+            "../assets/calik_assets/process/5.gif",
+            "../assets/calik_assets/process/5.png",
+            "../assets/calik_assets/process/6.gif",
+            "../assets/calik_assets/process/7.jpg",
+            "../assets/calik_assets/process/10.jpg",
+            "../assets/calik_assets/process/12.jpg",
+            "../assets/calik_assets/process/14.jpg",
+            "../assets/calik_assets/process/16.jpeg",
+            "../assets/calik_assets/process/17.jpg",
+            "../assets/calik_assets/process/18.jpg",
+            "../assets/calik_assets/process/19.jpg",
+            "../assets/calik_assets/process/20.JPG",
+            "../assets/calik_assets/process/21.JPG",
+            "../assets/calik_assets/process/22.JPG",
+            "../assets/calik_assets/process/23.JPG",
+            "../assets/calik_assets/process/24.JPG",
+            "../assets/calik_assets/process/25.JPG",
+            "../assets/calik_assets/process/26.JPG",
+            "../assets/calik_assets/process/27.JPG",
+            "../assets/calik_assets/process/28.JPG",
+            "../assets/calik_assets/process/29.JPG",
+            "../assets/calik_assets/process/30.JPG",
+            "../assets/calik_assets/process/32.JPG",
+            "../assets/calik_assets/process/33.JPG",
+            "../assets/calik_assets/process/35.JPG",
+            "../assets/calik_assets/process/36.JPG",
+            "../assets/calik_assets/process/37.JPG",
+            "../assets/calik_assets/process/38.JPG",
+            "../assets/calik_assets/process/39.JPG",
+            "../assets/calik_assets/process/41.JPG",
+            "../assets/calik_assets/process/42.JPG",
+            "../assets/calik_assets/process/43.JPG",
+            "../assets/calik_assets/process/46.JPG",
+            "../assets/calik_assets/process/47.JPG",
+            "../assets/calik_assets/process/48.JPG",
+            "../assets/calik_assets/process/49.JPG",
+            "../assets/calik_assets/process/50.png"
+        ];
+
+        var developmentImages = [
+            "../assets/calik_assets/development/1.jpg",
+            "../assets/calik_assets/development/2.jpg",
+            "../assets/calik_assets/development/3.jpg",
+            "../assets/calik_assets/development/4.jpg",
+            "../assets/calik_assets/development/5.jpg",
+            "../assets/calik_assets/development/6.jpg",
+            "../assets/calik_assets/development/7.jpg",
+            "../assets/calik_assets/development/8.jpg",
+            "../assets/calik_assets/development/9.jpg",
+            "../assets/calik_assets/development/10.png",
+            "../assets/calik_assets/development/11.png",
+            "../assets/calik_assets/development/12.png",
+            "../assets/calik_assets/development/14.JPG",
+            "../assets/calik_assets/development/15.JPG",
+            "../assets/calik_assets/development/16.JPG",
+            "../assets/calik_assets/development/17.JPG",
+            "../assets/calik_assets/development/18.jpg",
+            "../assets/calik_assets/development/ADFU0120.JPG",
+            "../assets/calik_assets/development/AKAZ8954.JPG",
+            "../assets/calik_assets/development/AOOT9982.JPG",
+            "../assets/calik_assets/development/APAX4712.JPG",
+            "../assets/calik_assets/development/BCNH8497.JPG",
+            "../assets/calik_assets/development/BIYE0583.JPG",
+            "../assets/calik_assets/development/CUVM8764.JPG",
+            "../assets/calik_assets/development/DACK8892.JPG",
+            "../assets/calik_assets/development/DNTV7863.JPG",
+            "../assets/calik_assets/development/EHJZ2058.JPG",
+            "../assets/calik_assets/development/FKWU4465.JPG",
+            "../assets/calik_assets/development/FTBA1316.JPG",
+            "../assets/calik_assets/development/FVMF6636.JPG",
+            "../assets/calik_assets/development/FXII6621.JPG",
+            "../assets/calik_assets/development/FYQW8854.JPG",
+            "../assets/calik_assets/development/FZCU3214.JPG",
+            "../assets/calik_assets/development/HGHF1394.JPG",
+            "../assets/calik_assets/development/HXVJ7640.JPG",
+            "../assets/calik_assets/development/IAYH8279.JPG",
+            "../assets/calik_assets/development/IIKB2340.JPG",
+            "../assets/calik_assets/development/IMG_0043.JPG",
+            "../assets/calik_assets/development/IMG_0046.JPG",
+            "../assets/calik_assets/development/IMG_0048.JPG",
+            "../assets/calik_assets/development/IMG_1365.JPG",
+            "../assets/calik_assets/development/IMG_1373.JPG",
+            "../assets/calik_assets/development/IMG_2925.JPG",
+            "../assets/calik_assets/development/IMG_2926.JPG",
+            "../assets/calik_assets/development/IMG_6184.JPG",
+            "../assets/calik_assets/development/IMG_7545.PNG",
+            "../assets/calik_assets/development/IMG_7546.PNG",
+            "../assets/calik_assets/development/IMG_7547.PNG",
+            "../assets/calik_assets/development/IMG_8610.JPG",
+            "../assets/calik_assets/development/IMG_9276.JPG",
+            "../assets/calik_assets/development/IMG_9924.JPG",
+            "../assets/calik_assets/development/IMG_E7546.JPG",
+            "../assets/calik_assets/development/IWIX7192.JPG",
+            "../assets/calik_assets/development/JDBU5729.JPG",
+            "../assets/calik_assets/development/JEMZ6186.JPG",
+            "../assets/calik_assets/development/JZQE0406.JPG",
+            "../assets/calik_assets/development/KARA2020.JPG",
+            "../assets/calik_assets/development/LIQV5426.JPG",
+            "../assets/calik_assets/development/MLBB5488.JPG",
+            "../assets/calik_assets/development/NRET2496.JPG",
+            "../assets/calik_assets/development/NSVL8902.JPG",
+            "../assets/calik_assets/development/NTCB1434.JPG",
+            "../assets/calik_assets/development/OIWJ7310.JPG",
+            "../assets/calik_assets/development/OTFL8959.JPG",
+            "../assets/calik_assets/development/OTZS5718.JPG",
+            "../assets/calik_assets/development/PJMI5455.JPG",
+            "../assets/calik_assets/development/PJMM0977.JPG",
+            "../assets/calik_assets/development/PJOL4269.JPG",
+            "../assets/calik_assets/development/PQCC0976.JPG",
+            "../assets/calik_assets/development/PSND7825.JPG",
+            "../assets/calik_assets/development/QCON5360.JPG",
+            "../assets/calik_assets/development/QUEZ8803.JPG",
+            "../assets/calik_assets/development/RTWD0940.JPG",
+            "../assets/calik_assets/development/SEPL3003.JPG",
+            "../assets/calik_assets/development/SFTW2422.JPG",
+            "../assets/calik_assets/development/SGNQ6887.JPG",
+            "../assets/calik_assets/development/TIGB4125.JPG",
+            "../assets/calik_assets/development/TJNX6091.JPG",
+            "../assets/calik_assets/development/TPPQ3982.JPG",
+            "../assets/calik_assets/development/UFTD5533.JPG",
+            "../assets/calik_assets/development/UGMI0858.JPG",
+            "../assets/calik_assets/development/UJSX9559.JPG",
+            "../assets/calik_assets/development/UJUE6954.JPG",
+            "../assets/calik_assets/development/UPCC3311.JPG",
+            "../assets/calik_assets/development/UTER2732.JPG",
+            "../assets/calik_assets/development/UUCX3956.JPG",
+            "../assets/calik_assets/development/UXEM3601.JPG",
+            "../assets/calik_assets/development/VFJV6832.JPG",
+            "../assets/calik_assets/development/VJNY9052.JPG",
+            "../assets/calik_assets/development/VMXZ6543.JPG",
+            "../assets/calik_assets/development/VNKF6916.JPG",
+            "../assets/calik_assets/development/VPVI4030.JPG",
+            "../assets/calik_assets/development/VVXE5901.JPG",
+            "../assets/calik_assets/development/WDXX2584.JPG",
+            "../assets/calik_assets/development/WUIH5944.JPG",
+            "../assets/calik_assets/development/XMWZ6064.JPG",
+            "../assets/calik_assets/development/XOGB3767.JPG",
+            "../assets/calik_assets/development/XQSC3841.JPG",
+            "../assets/calik_assets/development/YHIK4473.JPG"
+        ];
+
+        var finalImages = [
+            "../assets/calik_assets/final/1.jpg",
+            "../assets/calik_assets/final/2.jpg",
+            "../assets/calik_assets/final/3.jpg",
+            "../assets/calik_assets/final/4.jpg",
+            "../assets/calik_assets/final/5.jpg",
+            "../assets/calik_assets/final/6.jpg",
+            "../assets/calik_assets/final/7.jpg",
+            "../assets/calik_assets/final/8.jpg",
+            "../assets/calik_assets/final/9.jpg",
+            "../assets/calik_assets/final/10.jpg",
+            "../assets/calik_assets/final/11.jpg",
+            "../assets/calik_assets/final/12.jpg",
+            "../assets/calik_assets/final/13.jpg",
+            "../assets/calik_assets/final/14.jpg",
+            "../assets/calik_assets/final/15.jpg",
+            "../assets/calik_assets/final/19.jpg",
+            "../assets/calik_assets/final/20.jpg",
+            "../assets/calik_assets/final/21.jpg",
+            "../assets/calik_assets/final/22.jpg",
+            "../assets/calik_assets/final/23.jpg",
+            "../assets/calik_assets/final/24.jpg",
+            "../assets/calik_assets/final/25.jpg",
+            "../assets/calik_assets/final/26.jpg",
+            "../assets/calik_assets/final/27.jpg",
+            "../assets/calik_assets/final/28.jpg",
+            "../assets/calik_assets/final/29.jpg",
+            "../assets/calik_assets/final/30.jpg",
+            "../assets/calik_assets/final/31.jpg",
+            "../assets/calik_assets/final/32.jpg",
+            "../assets/calik_assets/final/33.jpg",
+            "../assets/calik_assets/final/34.jpg",
+            "../assets/calik_assets/final/35.jpg",
+            "../assets/calik_assets/final/36.jpg",
+            "../assets/calik_assets/final/37.jpg",
+            "../assets/calik_assets/final/38.jpg",
+            "../assets/calik_assets/final/39.jpg",
+            "../assets/calik_assets/final/40.jpg",
+            "../assets/calik_assets/final/41.jpg",
+            "../assets/calik_assets/final/42.jpg",
+            "../assets/calik_assets/final/43.jpg",
+            "../assets/calik_assets/final/44.jpg",
+            "../assets/calik_assets/final/45.jpg"
+        ];
+
+        var currentImageIndex = 0;
+        var currentGalleryMode = '';
+        var isLightboxOpen = false;
+
+        function openLightboxMaterials(el) {
+            currentImageIndex = parseInt(el.getAttribute('data-index'), 10);
+            currentGalleryMode = 'materials';
+            setupLightbox(materialsImages[currentImageIndex]);
+        }
+
+        function openLightboxProcess(el) {
+            currentImageIndex = parseInt(el.getAttribute('data-index'), 10);
+            currentGalleryMode = 'process';
+            setupLightbox(processImages[currentImageIndex]);
+        }
+
+        function openLightboxDevelopment(el) {
+            currentImageIndex = parseInt(el.getAttribute('data-index'), 10);
+            currentGalleryMode = 'development';
+            setupLightbox(developmentImages[currentImageIndex]);
+        }
+
+        function openLightboxFinal(el) {
+            currentImageIndex = parseInt(el.getAttribute('data-index'), 10);
+            currentGalleryMode = 'final';
+            setupLightbox(finalImages[currentImageIndex]);
+        }
+
+        function setupLightbox(src) {
+            var overlay = document.getElementById('lightboxOverlay');
+            var img = document.getElementById('lightboxImg');
+            if (overlay && img) {
+                img.src = src;
+                overlay.style.display = 'flex';
+                isLightboxOpen = true;
+            }
+        }
+
+        function closeLightbox() {
+            var overlay = document.getElementById('lightboxOverlay');
+            if (overlay) {
+                overlay.style.display = 'none';
+                isLightboxOpen = false;
+                currentGalleryMode = '';
+            }
+        }
+
+        function handleLightboxClick() {
+            changeImage(1);
+        }
+
+        function changeImage(direction) {
+            var img = document.getElementById('lightboxImg');
+            if (!img) return;
+            var activeImages = currentGalleryMode === 'materials' ? materialsImages :
+                currentGalleryMode === 'development' ? developmentImages :
+                currentGalleryMode === 'final' ? finalImages : processImages;
+            currentImageIndex += direction;
+            if (currentImageIndex >= activeImages.length) currentImageIndex = 0;
+            else if (currentImageIndex < 0) currentImageIndex = activeImages.length - 1;
+            img.style.opacity = '0';
+            setTimeout(function() {
+                img.src = activeImages[currentImageIndex];
+                img.style.opacity = '1';
+            }, 120);
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (!isLightboxOpen) return;
+            if (e.key === 'ArrowRight') changeImage(1);
+            else if (e.key === 'ArrowLeft') changeImage(-1);
+            else if (e.key === 'Escape') closeLightbox();
+        });
+
+        /* ── CLEAN MAGNIFIER LENS (no border, center-focused) ── */
+        function initMagnifier() {
+            var img = document.getElementById('kolajMostro');
+            if (!img) return;
+
+            // Remove existing lens if any
+            var oldLens = document.getElementById('zoomLens');
+            if (oldLens) oldLens.remove();
+
+            var lens = document.createElement('div');
+            lens.id = 'zoomLens';
+            document.body.appendChild(lens);
+
+            var ZOOM = 3;
+            var lensSize = 160;
+
+            // Set initial lens styles (clean, no border)
+            lens.style.width = lensSize + 'px';
+            lens.style.height = lensSize + 'px';
+            lens.style.position = 'fixed';
+            lens.style.border = 'none';
+            lens.style.borderRadius = '0';
+            lens.style.boxShadow = 'none';
+            lens.style.pointerEvents = 'none';
+            lens.style.display = 'none';
+            lens.style.zIndex = '3000';
+            lens.style.backgroundColor = '#fff';
+            lens.style.backgroundRepeat = 'no-repeat';
+            lens.style.backgroundSize = 'auto';
+
+            function updateLens(e) {
+                var rect = img.getBoundingClientRect();
+                var x = e.clientX - rect.left;
+                var y = e.clientY - rect.top;
+
+                // Check if cursor is inside the image
+                if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+                    lens.style.display = 'none';
+                    return;
+                }
+
+                // Show lens
+                lens.style.display = 'block';
+
+                // Center lens on cursor
+                var half = lensSize / 2;
+                lens.style.left = (e.clientX - half) + 'px';
+                lens.style.top = (e.clientY - half) + 'px';
+
+                // Set background image
+                lens.style.backgroundImage = 'url(' + img.src + ')';
+
+                // Background size: displayed image size × zoom factor
+                var w = rect.width;
+                var h = rect.height;
+                lens.style.backgroundSize = (w * ZOOM) + 'px ' + (h * ZOOM) + 'px';
+
+                // Position background so the point under cursor is exactly at the center of the lens
+                var bgX = -(x * ZOOM - half);
+                var bgY = -(y * ZOOM - half);
+                lens.style.backgroundPosition = bgX + 'px ' + bgY + 'px';
+            }
+
+            function hideLens() {
+                lens.style.display = 'none';
+            }
+
+            // Attach events
+            img.addEventListener('mousemove', updateLens);
+            img.addEventListener('mouseleave', hideLens);
+
+            // Also hide on scroll if image leaves viewport
+            document.addEventListener('scroll', function() {
+                var rect = img.getBoundingClientRect();
+                if (rect.bottom < 0 || rect.top > window.innerHeight ||
+                    rect.right < 0 || rect.left > window.innerWidth) {
+                    hideLens();
+                }
+            });
+
+            // Responsive: update lens size on resize
+            window.addEventListener('resize', function() {
+                var newSize = 160;
+                if (window.innerWidth <= 600) newSize = 100;
+                else if (window.innerWidth <= 1024) newSize = 120;
+                lensSize = newSize;
+                lens.style.width = newSize + 'px';
+                lens.style.height = newSize + 'px';
+            });
+            // trigger once to set initial size
+            var resizeEvent = new Event('resize');
+            window.dispatchEvent(resizeEvent);
+        }
+
+        window.addEventListener('load', function() {
+            var group1 = document.getElementById('group1');
+            if (group1 && group1.style.display === 'block') {
+                setTimeout(placeConceptImages, 100);
+                setTimeout(initMagnifier, 150);
+            }
+            // Also try to init after a short delay in case image loads later
+            setTimeout(initMagnifier, 800);
+        });
+    </script>
+
+</body>
+</html>

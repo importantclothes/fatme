@@ -329,6 +329,8 @@
               font-family: 'IBM Plex Mono', 'ABC Diatype Mono', 'Courier New', Courier, monospace;
               font-weight: 300;
               font-style: normal;
+              overflow: hidden;
+              position: relative;
           }
           .project-section.white-bg .project-index {
               color: rgba(26, 43, 74, 0.08);
@@ -395,24 +397,42 @@
               color: #ffffff;
           }
 
-          /* ===== CONCEPT THUMBS (horizontal row above title) ===== */
+          /* ===== CONCEPT THUMBS — dağıtılmış, sayfa boyunca ===== */
           .concept-thumbs {
-              display: flex;
-              flex-wrap: wrap;
-              gap: 8px;
-              margin-bottom: 16px;
-              align-items: center;
+              position: absolute;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              pointer-events: none;
+              z-index: 0;
           }
           .concept-thumb {
+              position: absolute;
               height: 50px;
               width: auto;
-              display: block;
+              pointer-events: auto;
               cursor: pointer;
               filter: invert(86%) sepia(83%) saturate(1324%) hue-rotate(18deg) brightness(107%) contrast(101%);
               transition: filter 0.3s ease;
           }
-          .concept-thumb:hover {
+          .concept-thumb.revealed {
               filter: none;
+          }
+
+          .concept-thumb:nth-child(1) { top: 8%; left: 6%; }
+          .concept-thumb:nth-child(2) { top: 22%; right: 8%; }
+          .concept-thumb:nth-child(3) { top: 38%; left: 12%; }
+          .concept-thumb:nth-child(4) { top: 54%; right: 10%; }
+          .concept-thumb:nth-child(5) { top: 70%; left: 8%; }
+          .concept-thumb:nth-child(6) { top: 86%; right: 18%; }
+
+          /* İçerik görsellerin üstünde kalsın */
+          .project-section.white-bg .project-header,
+          .project-section.white-bg .project-content,
+          .project-section.white-bg .back-button {
+              position: relative;
+              z-index: 1;
           }
 
           /* ===== SUB-SECTIONS ===== */
@@ -560,8 +580,13 @@
               .project-section.white-bg .project-title { font-size: 12px; }
               .project-section.white-bg .project-subtitle { font-size: 10px; }
 
-              .concept-thumbs { gap: 6px; margin-bottom: 12px; }
-              .concept-thumb { height: 35px; }
+              .concept-thumb { height: 28px; }
+              .concept-thumb:nth-child(1) { top: 5%; left: 5%; }
+              .concept-thumb:nth-child(2) { top: 14%; right: 6%; }
+              .concept-thumb:nth-child(3) { top: 26%; left: 8%; }
+              .concept-thumb:nth-child(4) { top: 42%; right: 8%; }
+              .concept-thumb:nth-child(5) { top: 62%; left: 5%; }
+              .concept-thumb:nth-child(6) { top: 82%; right: 12%; }
 
               .sub-section { margin-bottom: 40px; }
               .sub-title { font-size: 11px; letter-spacing: 1.5px; margin-bottom: 12px; }
@@ -667,15 +692,17 @@
 
 <section class="project-section white-bg" id="project-1">
      <span class="project-index">01</span>
+     
+     <div class="concept-thumbs">
+          <img class="concept-thumb" src="2.gif" alt="Concept">
+          <img class="concept-thumb" src="4.jpg" alt="Concept">
+          <img class="concept-thumb" src="5.jpg" alt="Concept">
+          <img class="concept-thumb" src="6.jpg" alt="Concept">
+          <img class="concept-thumb" src="7.jpg" alt="Concept">
+          <img class="concept-thumb" src="8.jpg" alt="Concept">
+     </div>
+     
      <div class="project-header">
-          <div class="concept-thumbs">
-               <img class="concept-thumb" src="2.gif" alt="Concept">
-               <img class="concept-thumb" src="4.jpg" alt="Concept">
-               <img class="concept-thumb" src="5.jpg" alt="Concept">
-               <img class="concept-thumb" src="6.jpg" alt="Concept">
-               <img class="concept-thumb" src="7.jpg" alt="Concept">
-               <img class="concept-thumb" src="8.jpg" alt="Concept">
-          </div>
           <h2 class="project-title">Denim Design Collaboration — Çalık Denim (2017)</h2>
           <p class="project-subtitle">Extraordinary Garments with Innovative Fabrics</p>
      </div>
@@ -880,6 +907,13 @@
                btn.classList.toggle('open', isOpen);
                const label = btn.querySelector('.label');
                if (label) label.textContent = isOpen ? 'Read less' : 'Read more';
+          });
+     });
+
+     /* ===== CONCEPT THUMB HOVER TOGGLE ===== */
+     document.querySelectorAll('.concept-thumb').forEach(img => {
+          img.addEventListener('mouseenter', () => {
+               img.classList.toggle('revealed');
           });
      });
 </script>

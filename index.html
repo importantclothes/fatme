@@ -395,27 +395,6 @@
               color: #ffffff;
           }
 
-          /* ===== CONCEPT THUMBS — full width, spread ===== */
-          .concept-thumbs {
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
-              flex-wrap: wrap;
-              width: 100%;
-              margin-bottom: 16px;
-          }
-          .concept-thumb {
-              height: 50px;
-              width: auto;
-              display: block;
-              cursor: pointer;
-              filter: invert(86%) sepia(83%) saturate(1324%) hue-rotate(18deg) brightness(107%) contrast(101%);
-              transition: filter 0.3s ease;
-          }
-          .concept-thumb.revealed {
-              filter: none;
-          }
-
           /* ===== SUB-SECTIONS ===== */
           .sub-section {
               margin-bottom: 50px;
@@ -561,13 +540,6 @@
               .project-section.white-bg .project-title { font-size: 12px; }
               .project-section.white-bg .project-subtitle { font-size: 10px; }
 
-              .concept-thumbs { 
-                  justify-content: flex-start;
-                  gap: 6px;
-                  margin-bottom: 12px;
-              }
-              .concept-thumb { height: 35px; }
-
               .sub-section { margin-bottom: 40px; }
               .sub-title { font-size: 11px; letter-spacing: 1.5px; margin-bottom: 12px; }
               .sub-body { font-size: 12px; line-height: 1.75; }
@@ -662,7 +634,7 @@
           <div class="contact-wrapper">
                <div class="contact-text" lang="en">
                     <a href="mailto:fatma.slymnglu@gmail.com">fatma.slymnglu@gmail.com</a><br>
-                    <a href="https://instagram.com/fatmasuleymangl" target="_blank" rel="noopener noreferrer">@fatmasuleymangl</a><br>
+                    <a href="https://www.instagram.com/fatmesuleymanoglu" target="_blank" rel="noopener noreferrer">@fatmesuleymanoglu</a><br>
                     <a href="https://www.linkedin.com/in/fatma-suleymanoglu-158768236/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                </div>
                <span class="main-link" id="contactLink">CONTACT</span>
@@ -673,14 +645,6 @@
 <section class="project-section white-bg" id="project-1">
      <span class="project-index">01</span>
      <div class="project-header">
-          <div class="concept-thumbs">
-               <img class="concept-thumb" src="2.gif" alt="Concept">
-               <img class="concept-thumb" src="4.jpg" alt="Concept">
-               <img class="concept-thumb" src="5.jpg" alt="Concept">
-               <img class="concept-thumb" src="6.jpg" alt="Concept">
-               <img class="concept-thumb" src="7.jpg" alt="Concept">
-               <img class="concept-thumb" src="8.jpg" alt="Concept">
-          </div>
           <h2 class="project-title">Denim Design Collaboration — Çalık Denim (2017)</h2>
           <p class="project-subtitle">Extraordinary Garments with Innovative Fabrics</p>
      </div>
@@ -885,17 +849,6 @@
                btn.classList.toggle('open', isOpen);
                const label = btn.querySelector('.label');
                if (label) label.textContent = isOpen ? 'Read less' : 'Read more';
-          });
-     });
-
-     /* ===== CONCEPT THUMB HOVER TOGGLE ===== */
-     document.querySelectorAll('.concept-thumb').forEach(thumb => {
-          thumb.addEventListener('mouseenter', function() {
-               this.classList.toggle('revealed');
-          });
-          thumb.addEventListener('touchstart', function(e) {
-               e.preventDefault();
-               this.classList.toggle('revealed');
           });
      });
 </script>

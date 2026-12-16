@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
      <meta charset="UTF-8">
-     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
      <title>IMPORTANT CLOTHES — VERY IMPORTANT AND TRULY UNMISSABLE. THEY ARE MAGNIFICENT.</title>
      <meta name="description" content="Fashion and Textile Design portfolio — hand drawing and 3D garment modeling, concept-driven design rooted in traditional construction and draping.">
      <meta property="og:title" content="IMPORTANT CLOTHES — VERY IMPORTANT AND TRULY UNMISSABLE. THEY ARE MAGNIFICENT.">
@@ -240,13 +240,16 @@
 
           @media (max-width: 600px) {
               .nav-industry {
-                  top: 20px;
-                  bottom: 20px;
+                  top: calc(60px + env(safe-area-inset-top, 0px));
+                  bottom: calc(40px + env(safe-area-inset-bottom, 0px));
                   left: 20px;
                   max-width: 210px;
                   font-size: 9px;
               }
-              .nav-right { right: 20px; bottom: 20px; }
+              .nav-right { 
+                  right: 20px; 
+                  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+              }
               .collab-title { letter-spacing: 1px; }
               .about-text,
               .contact-text { 

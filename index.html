@@ -84,23 +84,28 @@
           .nav { position: absolute; font-size: 11px; text-transform: uppercase; z-index: 100; color: #ff0000; }
           .nav a { color: inherit; text-decoration: none; font-weight: bold; letter-spacing: 1.5px; transition: opacity 0.3s; }
           
-          .nav-industry { top: 40px; left: 40px; max-width: 260px; }
+          .nav-industry { top: 40px; left: 40px; max-width: 300px; }
           .nav-logic { top: 50%; left: 40px; transform: translateY(-50%); }
           .nav-visuals { bottom: 40px; left: 40px; }
 
-          .nav-industry .collab-title {
+          .collab-item {
+              margin-bottom: 14px;
+              line-height: 1.5;
+          }
+          .collab-item:last-child {
+              margin-bottom: 0;
+          }
+          .collab-title {
               font-weight: bold;
               letter-spacing: 1.5px;
               text-transform: uppercase;
-              line-height: 1.5;
               display: block;
           }
-          .nav-industry .collab-subtitle {
+          .collab-subtitle {
               font-weight: normal;
               letter-spacing: 0.5px;
               text-transform: none;
-              line-height: 1.5;
-              margin-top: 6px;
+              margin-top: 4px;
               display: block;
               opacity: 0.85;
           }
@@ -234,10 +239,10 @@
           @media (max-width: 600px) {
               .nav-industry, .nav-logic, .nav-visuals { left: 20px; }
               .nav-right { right: 20px; bottom: 20px; }
-              .nav-industry { top: 20px; max-width: 200px; }
+              .nav-industry { top: 20px; max-width: 210px; font-size: 9px; }
+              .collab-item { margin-bottom: 10px; }
+              .collab-title { letter-spacing: 1px; }
               .nav-visuals { bottom: 20px; }
-              .nav-industry .collab-title { font-size: 10px; }
-              .nav-industry .collab-subtitle { font-size: 10px; }
               .about-text,
               .contact-text { 
                   width: 170px;
@@ -271,18 +276,32 @@
 <section class="main-stage">
      
      <div class="nav nav-industry">
-          <span class="collab-title">Denim Design Collaboration — Çalık Denim (2017)</span>
-          <span class="collab-subtitle">Extraordinary Garments with Innovative Fabrics</span>
+          <div class="collab-item">
+               <span class="collab-title">Denim Design Collaboration — Çalık Denim (2017)</span>
+               <span class="collab-subtitle">Extraordinary Garments with Innovative Fabrics</span>
+          </div>
+          <div class="collab-item">
+               <span class="collab-title">Denim Art Project — Çalık Denim (2018)</span>
+               <span class="collab-subtitle">PERSONNÆ — Celebrating 30 Years with Denim Loves Art</span>
+          </div>
+          <div class="collab-item">
+               <span class="collab-title">Phygital Archive Project — Franca Sozzani’s Couture Archive (2022)</span>
+               <span class="collab-subtitle">Lablaco x NABA x Fondazione Sozzani</span>
+          </div>
+          <div class="collab-item">
+               <span class="collab-title">Menswear Collection (2021)</span>
+               <span class="collab-subtitle">A Candy-Colored Clown They Call the Sandman</span>
+          </div>
+          <div class="collab-item">
+               <span class="collab-title">ATHIB Woven Fabric Design Competition — Woven Fabric Collection (2016)</span>
+               <span class="collab-subtitle">1st Prize — “Skinless”</span>
+          </div>
+          <div class="collab-item">
+               <span class="collab-title">Fashion Collection (2022)</span>
+               <span class="collab-subtitle">Frozen Burritos: Remnants That Survived and Came into Being</span>
+          </div>
      </div>
      
-     <div class="nav nav-logic">
-          <a href="logic.html">GARMENT LOGIC</a>
-     </div>
-     
-     <div class="nav nav-visuals">
-          <a href="textiles.html">TEXTILES & VISUALS</a>
-     </div>
-
      <div class="product-detail detail-jacket">jacket: half lined</div>
      
      <model-viewer

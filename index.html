@@ -11,6 +11,9 @@
      <meta property="og:type" content="website">
      <script type="module" src="https://unpkg.com/@google/model-viewer@4.3.1/dist/model-viewer.min.js"></script>
      <style>
+          html {
+               scroll-behavior: smooth;
+          }
           * {
                box-sizing: border-box;
                outline: none !important;
@@ -18,13 +21,12 @@
           }
           body {
               margin: 0;
-              height: 100vh;
+              overflow-x: hidden;
               background-image: url('background.png');
               background-size: cover;
               background-position: center;
               background-repeat: no-repeat;
               background-attachment: fixed;
-              overflow: hidden;
               font-family: Helvetica, Arial, sans-serif;
               cursor: crosshair;
               background-color: #000;
@@ -33,6 +35,7 @@
               position: relative;
               width: 100vw;
               height: 100vh;
+              overflow: hidden;
               display: flex;
               flex-direction: column;
               align-items: center;
@@ -96,6 +99,11 @@
 
           .collab-item {
               line-height: 1.5;
+              cursor: pointer;
+              transition: opacity 0.3s;
+          }
+          .collab-item:hover {
+              opacity: 0.7;
           }
           .collab-title {
               font-weight: bold;
@@ -238,6 +246,81 @@
               visibility: hidden;
           }
 
+          /* ===== PROJECT SECTIONS ===== */
+          .project-section {
+              min-height: 100vh;
+              background: #000;
+              color: #ff0000;
+              padding: 60px 40px 40px 40px;
+              display: flex;
+              flex-direction: column;
+              position: relative;
+              border-top: 1px solid rgba(255, 0, 0, 0.2);
+          }
+          .project-index {
+              position: absolute;
+              top: 30px;
+              right: 40px;
+              font-size: 60px;
+              font-weight: bold;
+              opacity: 0.1;
+              letter-spacing: -3px;
+              line-height: 1;
+              pointer-events: none;
+              user-select: none;
+          }
+          .project-header {
+              border-bottom: 1px solid rgba(255, 0, 0, 0.3);
+              padding-bottom: 24px;
+              margin-bottom: 40px;
+          }
+          .project-title {
+              font-size: 16px;
+              font-weight: bold;
+              letter-spacing: 1.5px;
+              text-transform: uppercase;
+              margin: 0;
+              line-height: 1.5;
+          }
+          .project-subtitle {
+              font-size: 13px;
+              letter-spacing: 0.5px;
+              margin: 8px 0 0 0;
+              opacity: 0.85;
+          }
+          .project-content {
+              flex: 1;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+          }
+          .project-content:empty::before {
+              content: "— content coming soon —";
+              font-size: 10px;
+              letter-spacing: 2px;
+              text-transform: uppercase;
+              color: rgba(255, 0, 0, 0.25);
+          }
+          .back-button {
+              background: transparent;
+              border: 1px solid #ff0000;
+              color: #ff0000;
+              padding: 10px 20px;
+              font-family: inherit;
+              font-size: 11px;
+              font-weight: bold;
+              letter-spacing: 1.5px;
+              text-transform: uppercase;
+              cursor: pointer;
+              align-self: flex-start;
+              margin-top: 24px;
+              transition: all 0.3s;
+          }
+          .back-button:hover {
+              background: #ff0000;
+              color: #000;
+          }
+
           @media (max-width: 600px) {
               .nav-industry {
                   top: 130px;
@@ -273,6 +356,17 @@
               }
               model-viewer { height: 48vh; margin: -6vh 0; }
               .product-detail { font-size: 9px; left: 50%; }
+              
+              .project-section {
+                  padding: 40px 20px 30px 20px;
+              }
+              .project-index {
+                  top: 20px;
+                  right: 20px;
+                  font-size: 40px;
+              }
+              .project-title { font-size: 12px; }
+              .project-subtitle { font-size: 11px; }
           }
 
           @media (max-height: 600px) {
@@ -281,30 +375,30 @@
      </style>
 </head>
 <body>
-<section class="main-stage">
+<section class="main-stage" id="top">
      
      <div class="nav nav-industry">
-          <div class="collab-item">
+          <div class="collab-item" data-target="project-1">
                <span class="collab-title">Denim Design Collaboration — Çalık Denim (2017)</span>
                <span class="collab-subtitle">Extraordinary Garments with Innovative Fabrics</span>
           </div>
-          <div class="collab-item">
+          <div class="collab-item" data-target="project-2">
                <span class="collab-title">Denim Art Project — Çalık Denim (2018)</span>
                <span class="collab-subtitle">PERSONNÆ — Celebrating 30 Years with Denim Loves Art</span>
           </div>
-          <div class="collab-item">
+          <div class="collab-item" data-target="project-3">
                <span class="collab-title">Phygital Archive Project — Franca Sozzani’s Couture Archive (2022)</span>
                <span class="collab-subtitle">Lablaco x NABA x Fondazione Sozzani</span>
           </div>
-          <div class="collab-item">
+          <div class="collab-item" data-target="project-4">
                <span class="collab-title">Menswear Collection (2021)</span>
                <span class="collab-subtitle">A Candy-Colored Clown They Call the Sandman</span>
           </div>
-          <div class="collab-item">
+          <div class="collab-item" data-target="project-5">
                <span class="collab-title">ATHIB Woven Fabric Design Competition — Woven Fabric Collection (2016)</span>
                <span class="collab-subtitle">1st Prize — “Skinless”</span>
           </div>
-          <div class="collab-item">
+          <div class="collab-item" data-target="project-6">
                <span class="collab-title">Fashion Collection (2022)</span>
                <span class="collab-subtitle">Frozen Burritos: Remnants That Survived and Came into Being</span>
           </div>
@@ -370,6 +464,66 @@
                <span class="main-link" id="contactLink">CONTACT</span>
           </div>
      </div>
+</section>
+
+<section class="project-section" id="project-1">
+     <span class="project-index">01</span>
+     <div class="project-header">
+          <h2 class="project-title">Denim Design Collaboration — Çalık Denim (2017)</h2>
+          <p class="project-subtitle">Extraordinary Garments with Innovative Fabrics</p>
+     </div>
+     <div class="project-content"></div>
+     <button class="back-button" type="button">↑ Back</button>
+</section>
+
+<section class="project-section" id="project-2">
+     <span class="project-index">02</span>
+     <div class="project-header">
+          <h2 class="project-title">Denim Art Project — Çalık Denim (2018)</h2>
+          <p class="project-subtitle">PERSONNÆ — Celebrating 30 Years with Denim Loves Art</p>
+     </div>
+     <div class="project-content"></div>
+     <button class="back-button" type="button">↑ Back</button>
+</section>
+
+<section class="project-section" id="project-3">
+     <span class="project-index">03</span>
+     <div class="project-header">
+          <h2 class="project-title">Phygital Archive Project — Franca Sozzani’s Couture Archive (2022)</h2>
+          <p class="project-subtitle">Lablaco x NABA x Fondazione Sozzani</p>
+     </div>
+     <div class="project-content"></div>
+     <button class="back-button" type="button">↑ Back</button>
+</section>
+
+<section class="project-section" id="project-4">
+     <span class="project-index">04</span>
+     <div class="project-header">
+          <h2 class="project-title">Menswear Collection (2021)</h2>
+          <p class="project-subtitle">A Candy-Colored Clown They Call the Sandman</p>
+     </div>
+     <div class="project-content"></div>
+     <button class="back-button" type="button">↑ Back</button>
+</section>
+
+<section class="project-section" id="project-5">
+     <span class="project-index">05</span>
+     <div class="project-header">
+          <h2 class="project-title">ATHIB Woven Fabric Design Competition — Woven Fabric Collection (2016)</h2>
+          <p class="project-subtitle">1st Prize — “Skinless”</p>
+     </div>
+     <div class="project-content"></div>
+     <button class="back-button" type="button">↑ Back</button>
+</section>
+
+<section class="project-section" id="project-6">
+     <span class="project-index">06</span>
+     <div class="project-header">
+          <h2 class="project-title">Fashion Collection (2022)</h2>
+          <p class="project-subtitle">Frozen Burritos: Remnants That Survived and Came into Being</p>
+     </div>
+     <div class="project-content"></div>
+     <button class="back-button" type="button">↑ Back</button>
 </section>
 
 <script>
@@ -444,6 +598,24 @@
           if (!contactWrapper.contains(e.target)) {
                contactWrapper.classList.remove('touch-open');
           }
+     });
+
+     /* ===== YENİ: Proje başlığına tıklayınca ilgili bölüme kaydır ===== */
+     document.querySelectorAll('.collab-item').forEach(item => {
+          item.addEventListener('click', () => {
+               const targetId = item.dataset.target;
+               const target = document.getElementById(targetId);
+               if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+               }
+          });
+     });
+
+     /* ===== YENİ: Geri dön butonları sayfanın en üstüne kaydırır ===== */
+     document.querySelectorAll('.back-button').forEach(btn => {
+          btn.addEventListener('click', () => {
+               window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
      });
 </script>
 </body>

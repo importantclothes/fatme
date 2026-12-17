@@ -452,16 +452,52 @@
               color: #3d5a80;
           }
 
-          /* ===== MATERIALS IMAGE ===== */
-          .sub-body .material-img {
+          /* ===== FABRIC TABLE ===== */
+          .fabric-table-wrap {
               width: 100%;
-              max-width: 100%;
-              height: auto;
-              display: block;
-              margin: 0;
-              -webkit-user-drag: none;
-              -webkit-user-select: none;
-              user-select: none;
+              overflow-x: auto;
+              margin: 4px 0 0 0;
+              -webkit-overflow-scrolling: touch;
+          }
+          .fabric-table {
+              width: 100%;
+              min-width: 860px;
+              border-collapse: collapse;
+              font-family: 'IBM Plex Mono', 'ABC Diatype Mono', 'Courier New', Courier, monospace;
+              font-size: 10px;
+              font-weight: 400;
+              letter-spacing: 0.3px;
+              color: #3d5a80;
+              text-align: left;
+          }
+          .fabric-table thead th {
+              font-weight: 600;
+              color: #0f1e3d;
+              text-transform: uppercase;
+              letter-spacing: 1px;
+              padding: 10px 12px 10px 0;
+              border-bottom: 1px solid rgba(26, 43, 74, 0.35);
+              white-space: nowrap;
+              vertical-align: bottom;
+              font-size: 10px;
+          }
+          .fabric-table tbody td {
+              padding: 10px 12px 10px 0;
+              border-bottom: 1px solid rgba(26, 43, 74, 0.1);
+              vertical-align: top;
+              font-size: 10px;
+              line-height: 1.5;
+          }
+          .fabric-table tbody tr:hover td {
+              background: rgba(26, 43, 74, 0.04);
+          }
+          .fabric-table tbody td:first-child {
+              font-weight: 600;
+              color: #0f1e3d;
+              white-space: nowrap;
+          }
+          .fabric-table tbody td:nth-child(4) {
+              min-width: 200px;
           }
 
           /* ===== READ MORE ===== */
@@ -502,7 +538,7 @@
               transform: rotate(180deg);
           }
 
-          /* ===== GÖRSEL KORUMA — sağ tık/sürükleme caydırıcı ===== */
+          /* ===== GÖRSEL KORUMA ===== */
           img, model-viewer {
               -webkit-user-drag: none;
               -webkit-user-select: none;
@@ -565,6 +601,13 @@
               .sub-section { margin-bottom: 40px; }
               .sub-title { font-size: 11px; letter-spacing: 1.5px; margin-bottom: 12px; }
               .sub-body { font-size: 12px; line-height: 1.75; }
+
+              .fabric-table {
+                  min-width: 760px;
+                  font-size: 9px;
+              }
+              .fabric-table thead th { font-size: 9px; padding: 8px 10px 8px 0; }
+              .fabric-table tbody td { font-size: 9px; padding: 8px 10px 8px 0; }
           }
 
           @media (max-height: 600px) {
@@ -701,7 +744,141 @@
           <div class="sub-section">
                <h3 class="sub-title">Materials</h3>
                <div class="sub-body">
-                    <img src="11-1.jpg" alt="Materials Core Study" class="material-img">
+                    <p>Fabric selection for the capsule — a spectrum of denims, coatings and fluid blends chosen to carry the tonal and tactile logic of the blue flower.</p>
+                    <div class="fabric-table-wrap">
+                         <table class="fabric-table">
+                              <thead>
+                                   <tr>
+                                        <th>Material</th>
+                                        <th>Material Short Description</th>
+                                        <th>Stretch Type</th>
+                                        <th>Composition</th>
+                                        <th>Finished Fabric Color</th>
+                                        <th>Oz/yd²</th>
+                                        <th>Weave</th>
+                                   </tr>
+                              </thead>
+                              <tbody>
+                                   <tr>
+                                        <td>30103G</td>
+                                        <td>DELUXE GOLD COATED YELLOW</td>
+                                        <td>WRPSTRETCH</td>
+                                        <td>POLYESTER - COTTON - T400 - EASTANE</td>
+                                        <td>GOLD COATED YELLOW</td>
+                                        <td>9,5</td>
+                                        <td>FANCY</td>
+                                   </tr>
+                                   <tr>
+                                        <td>30107G</td>
+                                        <td>DELUXE GOLD COATED BEIGE</td>
+                                        <td>WRPSTRETCH</td>
+                                        <td>POLYESTER - COTTON - T400 - EASTANE</td>
+                                        <td>GOLD COATED BEIGE</td>
+                                        <td>9,5</td>
+                                        <td>FANCY</td>
+                                   </tr>
+                                   <tr>
+                                        <td>30108G</td>
+                                        <td>SHANNON PFD</td>
+                                        <td>WRPSTRETCH</td>
+                                        <td>VISCON - COTTON - POLYESTER - EASTANE</td>
+                                        <td>RTD</td>
+                                        <td>9,5</td>
+                                        <td>4/1 SATIN 3 FLOAT</td>
+                                   </tr>
+                                   <tr>
+                                        <td>30109G</td>
+                                        <td>LUCIE PFD</td>
+                                        <td>WRPSTRETCH</td>
+                                        <td>VISCON - COTTON - POLYESTER - EASTANE</td>
+                                        <td>RTD</td>
+                                        <td>11,25</td>
+                                        <td>SATIN</td>
+                                   </tr>
+                                   <tr>
+                                        <td>30110G</td>
+                                        <td>ELIZA PFD</td>
+                                        <td>WRPSTRETCH</td>
+                                        <td>VISCON - COTTON - POLYESTER - EASTANE</td>
+                                        <td>RTD</td>
+                                        <td>9</td>
+                                        <td>3/1 Z</td>
+                                   </tr>
+                                   <tr>
+                                        <td>70293D</td>
+                                        <td>GLEEN HOLIDAY BLUE</td>
+                                        <td>RIGID</td>
+                                        <td>COTTON</td>
+                                        <td>HOLIDAY BLUE</td>
+                                        <td>12</td>
+                                        <td>3/1 Z</td>
+                                   </tr>
+                                   <tr>
+                                        <td>70803D</td>
+                                        <td>DAISY FLYJEAN HUNTER BLUE</td>
+                                        <td>PWRSTRETCH</td>
+                                        <td>COTTON - POLYESTER - EASTANE</td>
+                                        <td>HUNTER BLUE</td>
+                                        <td>6,5</td>
+                                        <td>3/1 Z</td>
+                                   </tr>
+                                   <tr>
+                                        <td>70871D</td>
+                                        <td>ALBERTINE FLY JEAN LIBER BLUE</td>
+                                        <td>SPRSTRETCH</td>
+                                        <td>COTTON - POLYESTER - EASTANE</td>
+                                        <td>LIBER BLUE</td>
+                                        <td>7</td>
+                                        <td>3/1 Z</td>
+                                   </tr>
+                                   <tr>
+                                        <td>70899D</td>
+                                        <td>LACE FLY JEAN TWILIGHT BLACK</td>
+                                        <td>SPRSTRETCH</td>
+                                        <td>COTTON - POLYESTER - EASTANE</td>
+                                        <td>BLACK</td>
+                                        <td>7,75</td>
+                                        <td>3/1 Z</td>
+                                   </tr>
+                                   <tr>
+                                        <td>D7113R947</td>
+                                        <td>THOMAS NESTA BLUE</td>
+                                        <td>SPRSTRETCH</td>
+                                        <td>COTTON - T400 - EASTANE</td>
+                                        <td>NESTA BLUE</td>
+                                        <td>9</td>
+                                        <td>FANCY</td>
+                                   </tr>
+                                   <tr>
+                                        <td>D7297R112</td>
+                                        <td>WAVY CARBONATED BLUE</td>
+                                        <td>RIGID</td>
+                                        <td>COTTON</td>
+                                        <td>CARBONATED BLUE</td>
+                                        <td>9</td>
+                                        <td>FANCY</td>
+                                   </tr>
+                                   <tr>
+                                        <td>D7302R1847</td>
+                                        <td>TREVOR BLUE OXYGENE</td>
+                                        <td>RIGID</td>
+                                        <td>COTTON</td>
+                                        <td>BLUE</td>
+                                        <td>12</td>
+                                        <td>3/1 Z</td>
+                                   </tr>
+                                   <tr>
+                                        <td>D7464R394</td>
+                                        <td>ASHLEY STROMBLUE</td>
+                                        <td>RIGID</td>
+                                        <td>COTTON</td>
+                                        <td>STROMBLUE</td>
+                                        <td>5</td>
+                                        <td>FANCY</td>
+                                   </tr>
+                              </tbody>
+                         </table>
+                    </div>
                </div>
           </div>
 
@@ -879,13 +1056,11 @@
 
 <script>
 (function() {
-     /* Sağ tık menüsünü kapat */
      document.addEventListener('contextmenu', function(e) {
           e.preventDefault();
           return false;
      });
 
-     /* Görsel sürüklemeyi engelle */
      document.addEventListener('dragstart', function(e) {
           if (e.target.tagName === 'IMG') {
                e.preventDefault();
@@ -893,7 +1068,6 @@
           }
      });
 
-     /* Klavye kısayollarını engelle */
      document.addEventListener('keydown', function(e) {
           if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
                e.preventDefault();

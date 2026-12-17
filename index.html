@@ -490,6 +490,16 @@
               transform: rotate(180deg);
           }
 
+          /* ===== GÖRSEL KORUMA — sağ tık/sürükleme caydırıcı ===== */
+          img, model-viewer {
+              -webkit-user-drag: none;
+              -webkit-user-select: none;
+              -moz-user-select: none;
+              -ms-user-select: none;
+              user-select: none;
+              -webkit-touch-callout: none;
+          }
+
           @media (max-width: 600px) {
               .nav-industry {
                   top: 130px;
@@ -851,6 +861,48 @@
                if (label) label.textContent = isOpen ? 'Read less' : 'Read more';
           });
      });
+</script>
+
+<script>
+(function() {
+     /* Sağ tık menüsünü kapat */
+     document.addEventListener('contextmenu', function(e) {
+          e.preventDefault();
+          return false;
+     });
+
+     /* Görsel sürüklemeyi engelle */
+     document.addEventListener('dragstart', function(e) {
+          if (e.target.tagName === 'IMG') {
+               e.preventDefault();
+               return false;
+          }
+     });
+
+     /* Klavye kısayollarını engelle */
+     document.addEventListener('keydown', function(e) {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+               e.preventDefault();
+               return false;
+          }
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'u') {
+               e.preventDefault();
+               return false;
+          }
+          if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'i') {
+               e.preventDefault();
+               return false;
+          }
+          if (e.key === 'F12') {
+               e.preventDefault();
+               return false;
+          }
+          if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'c') {
+               e.preventDefault();
+               return false;
+          }
+     });
+})();
 </script>
 </body>
 </html>

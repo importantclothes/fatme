@@ -452,6 +452,27 @@
               color: #3d5a80;
           }
 
+          /* ===== MATERIAL GALLERY ===== */
+          .material-gallery {
+              display: grid;
+              grid-template-columns: repeat(5, 1fr);
+              gap: 6px;
+              width: 100%;
+              margin: 24px 0 24px 0;
+          }
+          .material-thumb {
+              width: 100%;
+              aspect-ratio: 1 / 1;
+              object-fit: cover;
+              cursor: pointer;
+              display: block;
+              transition: opacity 0.2s ease;
+              background: rgba(26, 43, 74, 0.05);
+          }
+          .material-thumb:hover {
+              opacity: 0.75;
+          }
+
           /* ===== FABRIC TABLE — compact ===== */
           .fabric-table-wrap {
               width: 100%;
@@ -497,6 +518,50 @@
               white-space: nowrap;
           }
 
+          /* ===== LIGHTBOX ===== */
+          .lightbox-overlay {
+              display: none;
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100vw;
+              height: 100vh;
+              background: rgba(255, 255, 255, 0.97);
+              z-index: 5000;
+              justify-content: center;
+              align-items: center;
+              padding: 40px 20px;
+              cursor: zoom-out;
+          }
+          .lightbox-overlay.active {
+              display: flex;
+          }
+          .lightbox-overlay img {
+              max-width: 95%;
+              max-height: 90vh;
+              object-fit: contain;
+              display: block;
+              cursor: zoom-out;
+          }
+          .lightbox-close {
+              position: absolute;
+              top: 20px;
+              right: 24px;
+              background: transparent;
+              border: none;
+              color: #1a2b4a;
+              font-family: 'IBM Plex Mono', 'ABC Diatype Mono', 'Courier New', Courier, monospace;
+              font-size: 28px;
+              line-height: 1;
+              cursor: pointer;
+              padding: 8px;
+              z-index: 5001;
+              transition: color 0.2s;
+          }
+          .lightbox-close:hover {
+              color: #ff0000;
+          }
+
           /* ===== READ MORE ===== */
           .more-content {
               max-height: 0;
@@ -504,7 +569,7 @@
               transition: max-height 0.6s ease;
           }
           .more-content.open {
-              max-height: 6000px;
+              max-height: 8000px;
           }
           .read-more-btn {
               background: transparent;
@@ -598,6 +663,11 @@
               .sub-section { margin-bottom: 40px; }
               .sub-title { font-size: 11px; letter-spacing: 1.5px; margin-bottom: 12px; }
               .sub-body { font-size: 12px; line-height: 1.75; }
+
+              .material-gallery {
+                  grid-template-columns: repeat(4, 1fr);
+                  gap: 4px;
+              }
 
               .fabric-table {
                   min-width: 560px;
@@ -749,6 +819,24 @@
                          <p>Denim was chosen as the primary material for its intrinsic relationship with indigo and its raw, utilitarian character. While traditionally associated with durability and reinforced construction, this collection seeks to reveal the quieter, more romantic qualities embedded within the fabric.</p>
                          <p>Through hand stitching, draping, bleaching, and dyeing techniques, denim gradually unfolds into floral forms. The surface treatments echo the tonal variations, textures, and delicate qualities of flower petals, while the full spectrum of blue explores the quiet melancholy carried within the color itself.</p>
                          <p>The fabric manipulations draw inspiration from eighteenth-century textile techniques, reinterpreted through a contemporary approach to create a dialogue between historical craftsmanship and modern construction.</p>
+
+                         <div class="material-gallery">
+                              <img class="material-thumb" src="1.jpg" alt="Material 1">
+                              <img class="material-thumb" src="2.jpg" alt="Material 2">
+                              <img class="material-thumb" src="3.jpg" alt="Material 3">
+                              <img class="material-thumb" src="5.jpg" alt="Material 5">
+                              <img class="material-thumb" src="6.jpg" alt="Material 6">
+                              <img class="material-thumb" src="7.jpg" alt="Material 7">
+                              <img class="material-thumb" src="8.jpg" alt="Material 8">
+                              <img class="material-thumb" src="9.jpg" alt="Material 9">
+                              <img class="material-thumb" src="10.jpg" alt="Material 10">
+                              <img class="material-thumb" src="11.jpg" alt="Material 11">
+                              <img class="material-thumb" src="12.jpg" alt="Material 12">
+                              <img class="material-thumb" src="13.jpg" alt="Material 13">
+                              <img class="material-thumb" src="14.jpg" alt="Material 14">
+                              <img class="material-thumb" src="15.jpg" alt="Material 15">
+                              <img class="material-thumb" src="16.jpg" alt="Material 16">
+                         </div>
 
                          <div class="fabric-table-wrap">
                               <table class="fabric-table">
@@ -962,6 +1050,12 @@
      <button class="back-button" type="button">↑ Back</button>
 </section>
 
+<!-- MATERIAL LIGHTBOX -->
+<div id="materialLightbox" class="lightbox-overlay">
+     <button class="lightbox-close" type="button" aria-label="Close">×</button>
+     <img id="materialLightboxImg" src="" alt="Material">
+</div>
+
 <script>
      (function() {
           const originalTitle = "IMPORTANT CLOTHES — VERY IMPORTANT AND TRULY UNMISSABLE. THEY ARE MAGNIFICENT.";
@@ -1099,6 +1193,44 @@
           if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'c') {
                e.preventDefault();
                return false;
+          }
+     });
+})();
+</script>
+
+<script>
+(function() {
+     const overlay = document.getElementById('materialLightbox');
+     const lightboxImg = document.getElementById('materialLightboxImg');
+     const closeBtn = overlay.querySelector('.lightbox-close');
+
+     document.querySelectorAll('.material-thumb').forEach(thumb => {
+          thumb.addEventListener('click', () => {
+               lightboxImg.src = thumb.src;
+               lightboxImg.alt = thumb.alt;
+               overlay.classList.add('active');
+          });
+     });
+
+     function closeLightbox() {
+          overlay.classList.remove('active');
+          lightboxImg.src = '';
+     }
+
+     overlay.addEventListener('click', (e) => {
+          if (e.target === overlay || e.target === lightboxImg) {
+               closeLightbox();
+          }
+     });
+
+     closeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          closeLightbox();
+     });
+
+     document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && overlay.classList.contains('active')) {
+               closeLightbox();
           }
      });
 })();

@@ -406,28 +406,27 @@
               color: #ffffff;
           }
 
-          /* ===== PROJECT-6 COLLECTION HERO — COVER → CONTAIN ON HOVER ===== */
+          /* ===== PROJECT-6 COLLECTION HERO — MAX-HEIGHT REVEAL ON HOVER ===== */
           #project-6 {
               padding: 0 0 40px 0;
           }
           #project-6 .collection-hero {
               width: 100%;
-              height: 500px;
+              max-height: 500px;
               overflow: hidden;
               background: #000;
               margin: 0;
               position: relative;
+              transition: max-height 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+          }
+          #project-6 .collection-hero:hover {
+              max-height: 5000px;
           }
           #project-6 .collection-hero img {
               width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center;
+              height: auto;
               display: block;
               cursor: default;
-          }
-          #project-6 .collection-hero:hover img {
-              object-fit: contain;
           }
           #project-6 .back-button {
               margin-left: 40px;
@@ -710,7 +709,7 @@
                   padding: 0 0 30px 0;
               }
               #project-6 .collection-hero {
-                  height: 300px;
+                  max-height: 300px;
               }
               #project-6 .back-button {
                   margin-left: 20px;

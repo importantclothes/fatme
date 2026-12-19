@@ -452,16 +452,116 @@
               color: #3d5a80;
           }
 
-          /* ===== MATERIALS IMAGE ===== */
-          .sub-body .material-img {
+          /* ===== MATERIAL GALLERY — single row, taller ===== */
+          .material-gallery {
+              display: flex;
+              flex-wrap: nowrap;
+              gap: 3px;
               width: 100%;
-              max-width: 100%;
-              height: auto;
+              margin: 24px 0;
+              overflow: hidden;
+          }
+          .material-thumb {
+              flex: 1 1 0;
+              min-width: 0;
+              height: 170px;
+              object-fit: cover;
+              cursor: pointer;
               display: block;
-              margin: 0;
-              -webkit-user-drag: none;
-              -webkit-user-select: none;
-              user-select: none;
+              transition: opacity 0.2s ease;
+              background: rgba(26, 43, 74, 0.05);
+          }
+          .material-thumb:hover {
+              opacity: 0.75;
+          }
+
+          /* ===== FABRIC TABLE — compact ===== */
+          .fabric-table-wrap {
+              width: 100%;
+              overflow-x: auto;
+              margin: 24px 0 0 0;
+              -webkit-overflow-scrolling: touch;
+          }
+          .fabric-table {
+              width: 100%;
+              min-width: 640px;
+              border-collapse: collapse;
+              font-family: 'IBM Plex Mono', 'ABC Diatype Mono', 'Courier New', Courier, monospace;
+              font-size: 8px;
+              font-weight: 400;
+              letter-spacing: 0.2px;
+              color: #3d5a80;
+              text-align: left;
+          }
+          .fabric-table thead th {
+              font-weight: 600;
+              color: #0f1e3d;
+              text-transform: uppercase;
+              letter-spacing: 0.6px;
+              padding: 5px 6px 5px 0;
+              border-bottom: 1px solid rgba(26, 43, 74, 0.35);
+              white-space: nowrap;
+              vertical-align: bottom;
+              font-size: 8px;
+          }
+          .fabric-table tbody td {
+              padding: 4px 6px 4px 0;
+              border-bottom: 1px solid rgba(26, 43, 74, 0.08);
+              vertical-align: top;
+              font-size: 8px;
+              line-height: 1.3;
+          }
+          .fabric-table tbody tr:hover td {
+              background: rgba(26, 43, 74, 0.04);
+          }
+          .fabric-table tbody td:first-child {
+              font-weight: 600;
+              color: #0f1e3d;
+              white-space: nowrap;
+          }
+
+          /* ===== LIGHTBOX ===== */
+          .lightbox-overlay {
+              display: none;
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100vw;
+              height: 100vh;
+              background: rgba(255, 255, 255, 0.97);
+              z-index: 5000;
+              justify-content: center;
+              align-items: center;
+              padding: 40px 20px;
+              cursor: zoom-out;
+          }
+          .lightbox-overlay.active {
+              display: flex;
+          }
+          .lightbox-overlay img {
+              max-width: 95%;
+              max-height: 90vh;
+              object-fit: contain;
+              display: block;
+              cursor: zoom-out;
+          }
+          .lightbox-close {
+              position: absolute;
+              top: 20px;
+              right: 24px;
+              background: transparent;
+              border: none;
+              color: #1a2b4a;
+              font-family: 'IBM Plex Mono', 'ABC Diatype Mono', 'Courier New', Courier, monospace;
+              font-size: 28px;
+              line-height: 1;
+              cursor: pointer;
+              padding: 8px;
+              z-index: 5001;
+              transition: color 0.2s;
+          }
+          .lightbox-close:hover {
+              color: #ff0000;
           }
 
           /* ===== READ MORE ===== */
@@ -471,7 +571,7 @@
               transition: max-height 0.6s ease;
           }
           .more-content.open {
-              max-height: 4000px;
+              max-height: 6000px;
           }
           .read-more-btn {
               background: transparent;
@@ -489,10 +589,10 @@
               display: inline-flex;
               align-items: center;
               gap: 6px;
-              transition: opacity 0.3s;
+              transition: opacity 0.3s, color 0.3s;
           }
           .read-more-btn:hover {
-              opacity: 0.6;
+              color: #ff0000;
           }
           .read-more-btn .arrow {
               display: inline-block;
@@ -502,7 +602,7 @@
               transform: rotate(180deg);
           }
 
-          /* ===== GÖRSEL KORUMA — sağ tık/sürükleme caydırıcı ===== */
+          /* ===== GÖRSEL KORUMA ===== */
           img, model-viewer {
               -webkit-user-drag: none;
               -webkit-user-select: none;
@@ -565,6 +665,21 @@
               .sub-section { margin-bottom: 40px; }
               .sub-title { font-size: 11px; letter-spacing: 1.5px; margin-bottom: 12px; }
               .sub-body { font-size: 12px; line-height: 1.75; }
+
+              .material-gallery {
+                  gap: 2px;
+                  margin: 16px 0;
+              }
+              .material-thumb {
+                  height: 100px;
+              }
+
+              .fabric-table {
+                  min-width: 560px;
+                  font-size: 7px;
+              }
+              .fabric-table thead th { font-size: 7px; padding: 4px 5px 4px 0; }
+              .fabric-table tbody td { font-size: 7px; padding: 3px 5px 3px 0; }
           }
 
           @media (max-height: 600px) {
@@ -701,7 +816,173 @@
           <div class="sub-section">
                <h3 class="sub-title">Materials</h3>
                <div class="sub-body">
-                    <img src="11-1.jpg" alt="Materials Core Study" class="material-img">
+                    <p>In textile and fashion design, nature has always been an endless source of inspiration, influencing not only surface design but also form and silhouette. Denim was chosen as the primary material of the collection due to its strong connection with indigo tones and its adaptability to experimental surface treatments. Various washing and dyeing techniques were applied to reflect the textures, tonal transitions, and delicate surface qualities observed in flower petals.</p>
+
+                    <button class="read-more-btn" type="button" data-target="materials-more">
+                         <span class="label">Read more</span>
+                         <span class="arrow">↓</span>
+                    </button>
+
+                    <div class="more-content" id="materials-more">
+                         <p>For the fabric and surface treatments, our goal was to bring a softer, more romantic perspective to denim. Denim is traditionally associated with strength and utility—its construction often reinforced with metal rivets and heavy stitching, emphasizing its raw, structured character. We wanted to reveal a more delicate side of the material.</p>
+                         <p>Through hand stitching, draping, bleaching, and dyeing techniques, we transformed the fabric into floral-inspired forms, allowing it to feel more fluid and expressive. Working with a range of blue tones, we aimed to bring out the quiet melancholy embedded in the color. In our fabric manipulations, we also drew inspiration from eighteenth-century textile techniques, reinterpreting them through a contemporary lens.</p>
+                         <p>Denim was chosen as the primary material for its intrinsic relationship with indigo and its raw, utilitarian character. While traditionally associated with durability and reinforced construction, this collection seeks to reveal the quieter, more romantic qualities embedded within the fabric.</p>
+                         <p>Through hand stitching, draping, bleaching, and dyeing techniques, denim gradually unfolds into floral forms. The surface treatments echo the tonal variations, textures, and delicate qualities of flower petals, while the full spectrum of blue explores the quiet melancholy carried within the color itself.</p>
+                         <p>The fabric manipulations draw inspiration from eighteenth-century textile techniques, reinterpreted through a contemporary approach to create a dialogue between historical craftsmanship and modern construction.</p>
+
+                         <div class="fabric-table-wrap">
+                              <table class="fabric-table">
+                                   <thead>
+                                        <tr>
+                                             <th>Material</th>
+                                             <th>Material Short Description</th>
+                                             <th>Stretch Type</th>
+                                             <th>Composition</th>
+                                             <th>Finished Fabric Color</th>
+                                             <th>Oz/yd²</th>
+                                             <th>Weave</th>
+                                        </tr>
+                                   </thead>
+                                   <tbody>
+                                        <tr>
+                                             <td>30103G</td>
+                                             <td>DELUXE GOLD COATED YELLOW</td>
+                                             <td>WRPSTRETCH</td>
+                                             <td>POLYESTER - COTTON - T400 - EASTANE</td>
+                                             <td>GOLD COATED YELLOW</td>
+                                             <td>9,5</td>
+                                             <td>FANCY</td>
+                                        </tr>
+                                        <tr>
+                                             <td>30107G</td>
+                                             <td>DELUXE GOLD COATED BEIGE</td>
+                                             <td>WRPSTRETCH</td>
+                                             <td>POLYESTER - COTTON - T400 - EASTANE</td>
+                                             <td>GOLD COATED BEIGE</td>
+                                             <td>9,5</td>
+                                             <td>FANCY</td>
+                                        </tr>
+                                        <tr>
+                                             <td>30108G</td>
+                                             <td>SHANNON PFD</td>
+                                             <td>WRPSTRETCH</td>
+                                             <td>VISCON - COTTON - POLYESTER - EASTANE</td>
+                                             <td>RTD</td>
+                                             <td>9,5</td>
+                                             <td>4/1 SATIN 3 FLOAT</td>
+                                        </tr>
+                                        <tr>
+                                             <td>30109G</td>
+                                             <td>LUCIE PFD</td>
+                                             <td>WRPSTRETCH</td>
+                                             <td>VISCON - COTTON - POLYESTER - EASTANE</td>
+                                             <td>RTD</td>
+                                             <td>11,25</td>
+                                             <td>SATIN</td>
+                                        </tr>
+                                        <tr>
+                                             <td>30110G</td>
+                                             <td>ELIZA PFD</td>
+                                             <td>WRPSTRETCH</td>
+                                             <td>VISCON - COTTON - POLYESTER - EASTANE</td>
+                                             <td>RTD</td>
+                                             <td>9</td>
+                                             <td>3/1 Z</td>
+                                        </tr>
+                                        <tr>
+                                             <td>70293D</td>
+                                             <td>GLEEN HOLIDAY BLUE</td>
+                                             <td>RIGID</td>
+                                             <td>COTTON</td>
+                                             <td>HOLIDAY BLUE</td>
+                                             <td>12</td>
+                                             <td>3/1 Z</td>
+                                        </tr>
+                                        <tr>
+                                             <td>70803D</td>
+                                             <td>DAISY FLYJEAN HUNTER BLUE</td>
+                                             <td>PWRSTRETCH</td>
+                                             <td>COTTON - POLYESTER - EASTANE</td>
+                                             <td>HUNTER BLUE</td>
+                                             <td>6,5</td>
+                                             <td>3/1 Z</td>
+                                        </tr>
+                                        <tr>
+                                             <td>70871D</td>
+                                             <td>ALBERTINE FLY JEAN LIBER BLUE</td>
+                                             <td>SPRSTRETCH</td>
+                                             <td>COTTON - POLYESTER - EASTANE</td>
+                                             <td>LIBER BLUE</td>
+                                             <td>7</td>
+                                             <td>3/1 Z</td>
+                                        </tr>
+                                        <tr>
+                                             <td>70899D</td>
+                                             <td>LACE FLY JEAN TWILIGHT BLACK</td>
+                                             <td>SPRSTRETCH</td>
+                                             <td>COTTON - POLYESTER - EASTANE</td>
+                                             <td>BLACK</td>
+                                             <td>7,75</td>
+                                             <td>3/1 Z</td>
+                                        </tr>
+                                        <tr>
+                                             <td>D7113R947</td>
+                                             <td>THOMAS NESTA BLUE</td>
+                                             <td>SPRSTRETCH</td>
+                                             <td>COTTON - T400 - EASTANE</td>
+                                             <td>NESTA BLUE</td>
+                                             <td>9</td>
+                                             <td>FANCY</td>
+                                        </tr>
+                                        <tr>
+                                             <td>D7297R112</td>
+                                             <td>WAVY CARBONATED BLUE</td>
+                                             <td>RIGID</td>
+                                             <td>COTTON</td>
+                                             <td>CARBONATED BLUE</td>
+                                             <td>9</td>
+                                             <td>FANCY</td>
+                                        </tr>
+                                        <tr>
+                                             <td>D7302R1847</td>
+                                             <td>TREVOR BLUE OXYGENE</td>
+                                             <td>RIGID</td>
+                                             <td>COTTON</td>
+                                             <td>BLUE</td>
+                                             <td>12</td>
+                                             <td>3/1 Z</td>
+                                        </tr>
+                                        <tr>
+                                             <td>D7464R394</td>
+                                             <td>ASHLEY STROMBLUE</td>
+                                             <td>RIGID</td>
+                                             <td>COTTON</td>
+                                             <td>STROMBLUE</td>
+                                             <td>5</td>
+                                             <td>FANCY</td>
+                                        </tr>
+                                   </tbody>
+                              </table>
+                         </div>
+                    </div>
+
+                    <div class="material-gallery">
+                         <img class="material-thumb" src="1.jpg" alt="Material 1">
+                         <img class="material-thumb" src="2.jpg" alt="Material 2">
+                         <img class="material-thumb" src="3.jpg" alt="Material 3">
+                         <img class="material-thumb" src="5.jpg" alt="Material 5">
+                         <img class="material-thumb" src="6.jpg" alt="Material 6">
+                         <img class="material-thumb" src="7.jpg" alt="Material 7">
+                         <img class="material-thumb" src="8.jpg" alt="Material 8">
+                         <img class="material-thumb" src="9.jpg" alt="Material 9">
+                         <img class="material-thumb" src="10.jpg" alt="Material 10">
+                         <img class="material-thumb" src="11.jpg" alt="Material 11">
+                         <img class="material-thumb" src="12.jpg" alt="Material 12">
+                         <img class="material-thumb" src="13.jpg" alt="Material 13">
+                         <img class="material-thumb" src="14.jpg" alt="Material 14">
+                         <img class="material-thumb" src="15.jpg" alt="Material 15">
+                         <img class="material-thumb" src="16.jpg" alt="Material 16">
+                    </div>
                </div>
           </div>
 
@@ -773,6 +1054,12 @@
      <div class="project-content"></div>
      <button class="back-button" type="button">↑ Back</button>
 </section>
+
+<!-- MATERIAL LIGHTBOX -->
+<div id="materialLightbox" class="lightbox-overlay">
+     <button class="lightbox-close" type="button" aria-label="Close">×</button>
+     <img id="materialLightboxImg" src="" alt="Material">
+</div>
 
 <script>
      (function() {
@@ -879,13 +1166,11 @@
 
 <script>
 (function() {
-     /* Sağ tık menüsünü kapat */
      document.addEventListener('contextmenu', function(e) {
           e.preventDefault();
           return false;
      });
 
-     /* Görsel sürüklemeyi engelle */
      document.addEventListener('dragstart', function(e) {
           if (e.target.tagName === 'IMG') {
                e.preventDefault();
@@ -893,7 +1178,6 @@
           }
      });
 
-     /* Klavye kısayollarını engelle */
      document.addEventListener('keydown', function(e) {
           if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
                e.preventDefault();
@@ -914,6 +1198,44 @@
           if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'c') {
                e.preventDefault();
                return false;
+          }
+     });
+})();
+</script>
+
+<script>
+(function() {
+     const overlay = document.getElementById('materialLightbox');
+     const lightboxImg = document.getElementById('materialLightboxImg');
+     const closeBtn = overlay.querySelector('.lightbox-close');
+
+     document.querySelectorAll('.material-thumb').forEach(thumb => {
+          thumb.addEventListener('click', () => {
+               lightboxImg.src = thumb.src;
+               lightboxImg.alt = thumb.alt;
+               overlay.classList.add('active');
+          });
+     });
+
+     function closeLightbox() {
+          overlay.classList.remove('active');
+          lightboxImg.src = '';
+     }
+
+     overlay.addEventListener('click', (e) => {
+          if (e.target === overlay || e.target === lightboxImg) {
+               closeLightbox();
+          }
+     });
+
+     closeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          closeLightbox();
+     });
+
+     document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && overlay.classList.contains('active')) {
+               closeLightbox();
           }
      });
 })();

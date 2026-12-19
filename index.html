@@ -249,15 +249,25 @@
               visibility: hidden;
           }
 
-          /* ===== PROJECT SECTIONS ===== */
+          /* ===== PROJECT SECTIONS — FULLSCREEN OVERLAY, HIDDEN BY DEFAULT ===== */
           .project-section {
-              min-height: 100vh;
+              display: none;
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100vw;
+              height: 100vh;
+              overflow-y: auto;
+              overflow-x: hidden;
               background: #000;
               color: #ff0000;
               padding: 60px 40px 40px 40px;
-              display: flex;
               flex-direction: column;
-              position: relative;
+              z-index: 500;
+              -webkit-overflow-scrolling: touch;
+          }
+          .project-section.active {
+              display: flex;
           }
           .project-index {
               position: absolute;
@@ -316,6 +326,7 @@
               align-self: flex-start;
               margin-top: 24px;
               transition: all 0.3s;
+              flex-shrink: 0;
           }
           .back-button:hover {
               background: #ff0000;
@@ -395,7 +406,7 @@
               color: #ffffff;
           }
 
-          /* ===== PROJECT-6 COLLECTION HERO — FULL IMAGE, ZOOM ON HOVER ===== */
+          /* ===== PROJECT-6 COLLECTION HERO ===== */
           #project-6 {
               padding: 0 0 40px 0;
           }
@@ -410,6 +421,7 @@
               display: flex;
               align-items: center;
               justify-content: center;
+              flex-shrink: 0;
           }
           #project-6 .collection-hero img {
               max-width: 100%;
@@ -495,7 +507,7 @@
               color: #3d5a80;
           }
 
-          /* ===== MATERIAL GALLERY — single row, taller ===== */
+          /* ===== MATERIAL GALLERY ===== */
           .material-gallery {
               display: flex;
               flex-wrap: nowrap;
@@ -518,7 +530,7 @@
               opacity: 0.75;
           }
 
-          /* ===== FABRIC TABLE — compact ===== */
+          /* ===== FABRIC TABLE ===== */
           .fabric-table-wrap {
               width: 100%;
               overflow-x: auto;
@@ -1189,22 +1201,76 @@
           }
      });
 
+     /* ===== PROJELERİ AÇ / KAPAT ===== */
+     function closeAllProjects() {
+          document.querySelectorAll('.project-section').forEach(p => {
+               p.classList.remove('active');
+               p.scrollTop = 0;
+          });
+     }
+
      document.querySelectorAll('.collab-item').forEach(item => {
           item.addEventListener('click', () => {
                const targetId = item.dataset.target;
                const target = document.getElementById(targetId);
-               if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+               if (!target) return;
+               closeAllProjects();
+               target.classList.add('active');
+               target.scrollTop = 0;
+
+               /* Wheel ile yukarı scroll algılama (bir kere eklenir) */
+               if (!target.dataset.wheelBound) {
+                    target.dataset.wheelBound = '1';
+                    target.addEventListener('wheel', (e) => {
+                         if (!target.classList.contains('active')) return;
+                         if (target.scrollTop <= 0 && e.deltaY < 0) {
+                              target.classList.remove('active');
+                              target.scrollTop = 0;
+                         }
+                    }, { passive: true });
+               }
+
+               /* Touch swipe down algılama (mobil) */
+               if (!target.dataset.touchBound) {
+                    target.dataset.touchBound = '1';
+                    let touchStartY = 0;
+                    target.addEventListener('touchstart', (e) => {
+                         if (e.touches.length === 1) {
+                              touchStartY = e.touches[0].clientY;
+                         }
+                    }, { passive: true });
+                    target.addEventListener('touchmove', (e) => {
+                         if (!target.classList.contains('active')) return;
+                         if (e.touches.length !== 1) return;
+                         const deltaY = e.touches[0].clientY - touchStartY;
+                         if (target.scrollTop <= 0 && deltaY > 80) {
+                              target.classList.remove('active');
+                              target.scrollTop = 0;
+                              touchStartY = 0;
+                         }
+                    }, { passive: true });
                }
           });
      });
 
      document.querySelectorAll('.back-button').forEach(btn => {
           btn.addEventListener('click', () => {
-               window.scrollTo({ top: 0, behavior: 'smooth' });
+               const section = btn.closest('.project-section');
+               if (section) {
+                    section.classList.remove('active');
+                    section.scrollTop = 0;
+               }
           });
      });
 
+     /* ESC ile kapat */
+     document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+               closeAllProjects();
+          }
+     });
+
+     /* Read more */
      document.querySelectorAll('.read-more-btn').forEach(btn => {
           btn.addEventListener('click', () => {
                const targetId = btn.dataset.target;

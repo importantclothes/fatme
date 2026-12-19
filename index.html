@@ -395,7 +395,7 @@
               color: #ffffff;
           }
 
-          /* ===== PROJECT-6 COLLECTION HERO — ZOOM ON HOVER ===== */
+          /* ===== PROJECT-6 COLLECTION HERO — FULL IMAGE, ZOOM ON HOVER ===== */
           #project-6 {
               padding: 0 0 40px 0;
           }
@@ -407,12 +407,16 @@
               cursor: zoom-in;
               margin: 0;
               position: relative;
+              display: flex;
+              align-items: center;
+              justify-content: center;
           }
           #project-6 .collection-hero img {
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center;
+              max-width: 100%;
+              max-height: 100%;
+              width: auto;
+              height: auto;
+              object-fit: contain;
               display: block;
               transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
               transform-origin: center center;

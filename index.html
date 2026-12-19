@@ -395,7 +395,7 @@
               color: #ffffff;
           }
 
-          /* ===== PROJECT-6 COLLECTION HERO ===== */
+          /* ===== PROJECT-6 COLLECTION HERO — ZOOM ON HOVER ===== */
           #project-6 {
               padding: 0 0 40px 0;
           }
@@ -406,6 +406,7 @@
               background: #000;
               cursor: zoom-in;
               margin: 0;
+              position: relative;
           }
           #project-6 .collection-hero img {
               width: 100%;
@@ -413,13 +414,15 @@
               object-fit: cover;
               object-position: center;
               display: block;
-              transition: object-fit 0.4s ease;
+              transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+              transform-origin: center center;
+              will-change: transform;
+          }
+          #project-6 .collection-hero:hover img {
+              transform: scale(1.35);
           }
           #project-6 .collection-hero:hover {
               cursor: zoom-out;
-          }
-          #project-6 .collection-hero:hover img {
-              object-fit: contain;
           }
           #project-6 .back-button {
               margin-left: 40px;
@@ -703,6 +706,9 @@
               }
               #project-6 .collection-hero {
                   height: 300px;
+              }
+              #project-6 .collection-hero:hover img {
+                  transform: scale(1.25);
               }
               #project-6 .back-button {
                   margin-left: 20px;

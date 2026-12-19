@@ -329,8 +329,6 @@
               font-family: 'IBM Plex Mono', 'ABC Diatype Mono', 'Courier New', Courier, monospace;
               font-weight: 300;
               font-style: normal;
-              overflow: hidden;
-              position: relative;
           }
           .project-section.white-bg .project-index {
               color: rgba(26, 43, 74, 0.08);
@@ -397,77 +395,6 @@
               color: #ffffff;
           }
 
-          /* ===== CONCEPT THUMBS — dağıtılmış, sayfa boyunca ===== */
-          .concept-thumbs {
-              position: absolute;
-              top: 0;
-              left: 0;
-              width: 100%;
-              height: 100%;
-              pointer-events: none;
-              z-index: 0;
-          }
-          .concept-thumb {
-              position: absolute;
-              height: 50px;
-              width: auto;
-              pointer-events: auto;
-              cursor: pointer;
-              filter: invert(86%) sepia(83%) saturate(1324%) hue-rotate(18deg) brightness(107%) contrast(101%);
-              transition: filter 0.3s ease;
-          }
-          .concept-thumb.revealed {
-              filter: none;
-          }
-
-          .concept-thumb:nth-child(1) { top: 8%; left: 6%; }
-          .concept-thumb:nth-child(2) { top: 22%; right: 8%; }
-          .concept-thumb:nth-child(3) { top: 38%; left: 12%; }
-          .concept-thumb:nth-child(4) { top: 54%; right: 10%; }
-          .concept-thumb:nth-child(5) { top: 70%; left: 8%; }
-          .concept-thumb:nth-child(6) { top: 86%; right: 18%; }
-
-          .project-section.white-bg .project-header,
-          .project-section.white-bg .project-content,
-          .project-section.white-bg .back-button {
-              position: relative;
-              z-index: 1;
-          }
-
-          /* ===== HERO IMAGE (project-6) — tam genişlik bant, hover'da açılır ===== */
-          #project-6 {
-              padding: 60px 0 40px 0;
-              min-height: auto;
-          }
-          #project-6 .project-content {
-              display: block;
-              flex: none;
-              align-items: initial;
-              justify-content: initial;
-          }
-          #project-6 .back-button {
-              margin-left: 40px;
-          }
-          .hero-img-wrap {
-              width: 100%;
-              height: 500px;
-              overflow: hidden;
-              cursor: zoom-in;
-              background: #000;
-          }
-          .hero-img {
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              display: block;
-          }
-          .hero-img-wrap:hover {
-              height: auto;
-          }
-          .hero-img-wrap:hover .hero-img {
-              height: auto;
-          }
-
           /* ===== SUB-SECTIONS ===== */
           .sub-section {
               margin-bottom: 50px;
@@ -523,6 +450,15 @@
               position: absolute;
               left: 0;
               color: #3d5a80;
+          }
+
+          /* ===== STYLE IMAGE ===== */
+          .style-img {
+              display: block;
+              width: 100%;
+              max-width: 100%;
+              height: auto;
+              margin-top: 24px;
           }
 
           /* ===== READ MORE ===== */
@@ -613,27 +549,11 @@
               .project-section.white-bg .project-title { font-size: 12px; }
               .project-section.white-bg .project-subtitle { font-size: 10px; }
 
-              .concept-thumb { height: 28px; }
-              .concept-thumb:nth-child(1) { top: 5%; left: 5%; }
-              .concept-thumb:nth-child(2) { top: 14%; right: 6%; }
-              .concept-thumb:nth-child(3) { top: 26%; left: 8%; }
-              .concept-thumb:nth-child(4) { top: 42%; right: 8%; }
-              .concept-thumb:nth-child(5) { top: 62%; left: 5%; }
-              .concept-thumb:nth-child(6) { top: 82%; right: 12%; }
-
-              #project-6 {
-                  padding: 40px 0 30px 0;
-              }
-              #project-6 .back-button {
-                  margin-left: 20px;
-              }
-              .hero-img-wrap {
-                  height: 300px;
-              }
-
               .sub-section { margin-bottom: 40px; }
               .sub-title { font-size: 11px; letter-spacing: 1.5px; margin-bottom: 12px; }
               .sub-body { font-size: 12px; line-height: 1.75; }
+
+              .style-img { margin-top: 16px; }
           }
 
           @media (max-height: 600px) {
@@ -725,7 +645,7 @@
           <div class="contact-wrapper">
                <div class="contact-text" lang="en">
                     <a href="mailto:fatma.slymnglu@gmail.com">fatma.slymnglu@gmail.com</a><br>
-                    <a href="https://instagram.com/fatmasuleymangl" target="_blank" rel="noopener noreferrer">@fatmasuleymangl</a><br>
+                    <a href="https://www.instagram.com/fatmesuleymanoglu" target="_blank" rel="noopener noreferrer">@fatmesuleymanoglu</a><br>
                     <a href="https://www.linkedin.com/in/fatma-suleymanoglu-158768236/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                </div>
                <span class="main-link" id="contactLink">CONTACT</span>
@@ -735,16 +655,6 @@
 
 <section class="project-section white-bg" id="project-1">
      <span class="project-index">01</span>
-     
-     <div class="concept-thumbs">
-          <img class="concept-thumb" src="2.gif" alt="Concept">
-          <img class="concept-thumb" src="4.jpg" alt="Concept">
-          <img class="concept-thumb" src="5.jpg" alt="Concept">
-          <img class="concept-thumb" src="6.jpg" alt="Concept">
-          <img class="concept-thumb" src="7.jpg" alt="Concept">
-          <img class="concept-thumb" src="8.jpg" alt="Concept">
-     </div>
-     
      <div class="project-header">
           <h2 class="project-title">Denim Design Collaboration — Çalık Denim (2017)</h2>
           <p class="project-subtitle">Extraordinary Garments with Innovative Fabrics</p>
@@ -774,6 +684,8 @@
                          <span class="label">Read more</span>
                          <span class="arrow">↓</span>
                     </button>
+
+                    <img class="style-img" src="style.png" alt="Style">
                </div>
           </div>
 
@@ -843,11 +755,11 @@
 
 <section class="project-section" id="project-6">
      <span class="project-index">06</span>
-     <div class="project-content">
-          <div class="hero-img-wrap">
-               <img class="hero-img" src="b1.jpg" alt="Frozen Burritos">
-          </div>
+     <div class="project-header">
+          <h2 class="project-title">Fashion Collection (2022)</h2>
+          <p class="project-subtitle">Frozen Burritos: Remnants That Survived and Came into Being</p>
      </div>
+     <div class="project-content"></div>
      <button class="back-button" type="button">↑ Back</button>
 </section>
 
@@ -950,13 +862,6 @@
                btn.classList.toggle('open', isOpen);
                const label = btn.querySelector('.label');
                if (label) label.textContent = isOpen ? 'Read less' : 'Read more';
-          });
-     });
-
-     /* ===== CONCEPT THUMB HOVER TOGGLE ===== */
-     document.querySelectorAll('.concept-thumb').forEach(img => {
-          img.addEventListener('mouseenter', () => {
-               img.classList.toggle('revealed');
           });
      });
 </script>

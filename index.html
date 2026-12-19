@@ -333,7 +333,7 @@
               color: #000;
           }
 
-          /* ===== WHITE PROJECT SECTION (BLUE MONO) ===== */
+          /* ===== WHITE PROJECT SECTION ===== */
           .project-section.white-bg {
               background: #ffffff;
               color: #1a2b4a;
@@ -406,7 +406,7 @@
               color: #ffffff;
           }
 
-          /* ===== PROJECT-6 COLLECTION HERO — FULL WIDTH, 500px, COVER + ZOOM ===== */
+          /* ===== PROJECT-6 COLLECTION HERO — COVER → CONTAIN ON HOVER ===== */
           #project-6 {
               padding: 0 0 40px 0;
           }
@@ -425,12 +425,9 @@
               object-fit: cover;
               object-position: center;
               display: block;
-              transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
-              transform-origin: center center;
-              will-change: transform;
           }
           #project-6 .collection-hero:hover img {
-              transform: scale(1.35);
+              object-fit: contain;
           }
           #project-6 .collection-hero:hover {
               cursor: zoom-out;
@@ -717,9 +714,6 @@
               }
               #project-6 .collection-hero {
                   height: 300px;
-              }
-              #project-6 .collection-hero:hover img {
-                  transform: scale(1.25);
               }
               #project-6 .back-button {
                   margin-left: 20px;

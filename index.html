@@ -452,13 +452,16 @@
               color: #3d5a80;
           }
 
-          /* ===== STYLE IMAGE ===== */
-          .style-img {
-              display: block;
+          /* ===== MATERIALS IMAGE ===== */
+          .sub-body .material-img {
               width: 100%;
               max-width: 100%;
               height: auto;
-              margin-top: 24px;
+              display: block;
+              margin: 0;
+              -webkit-user-drag: none;
+              -webkit-user-select: none;
+              user-select: none;
           }
 
           /* ===== READ MORE ===== */
@@ -497,6 +500,16 @@
           }
           .read-more-btn.open .arrow {
               transform: rotate(180deg);
+          }
+
+          /* ===== GÖRSEL KORUMA — sağ tık/sürükleme caydırıcı ===== */
+          img, model-viewer {
+              -webkit-user-drag: none;
+              -webkit-user-select: none;
+              -moz-user-select: none;
+              -ms-user-select: none;
+              user-select: none;
+              -webkit-touch-callout: none;
           }
 
           @media (max-width: 600px) {
@@ -552,8 +565,6 @@
               .sub-section { margin-bottom: 40px; }
               .sub-title { font-size: 11px; letter-spacing: 1.5px; margin-bottom: 12px; }
               .sub-body { font-size: 12px; line-height: 1.75; }
-
-              .style-img { margin-top: 16px; }
           }
 
           @media (max-height: 600px) {
@@ -684,14 +695,14 @@
                          <span class="label">Read more</span>
                          <span class="arrow">↓</span>
                     </button>
-
-                    <img class="style-img" src="style.png" alt="Style">
                </div>
           </div>
 
           <div class="sub-section">
                <h3 class="sub-title">Materials</h3>
-               <div class="sub-body"></div>
+               <div class="sub-body">
+                    <img src="11-1.jpg" alt="Materials Core Study" class="material-img">
+               </div>
           </div>
 
           <div class="sub-section">
@@ -864,6 +875,48 @@
                if (label) label.textContent = isOpen ? 'Read less' : 'Read more';
           });
      });
+</script>
+
+<script>
+(function() {
+     /* Sağ tık menüsünü kapat */
+     document.addEventListener('contextmenu', function(e) {
+          e.preventDefault();
+          return false;
+     });
+
+     /* Görsel sürüklemeyi engelle */
+     document.addEventListener('dragstart', function(e) {
+          if (e.target.tagName === 'IMG') {
+               e.preventDefault();
+               return false;
+          }
+     });
+
+     /* Klavye kısayollarını engelle */
+     document.addEventListener('keydown', function(e) {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+               e.preventDefault();
+               return false;
+          }
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'u') {
+               e.preventDefault();
+               return false;
+          }
+          if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'i') {
+               e.preventDefault();
+               return false;
+          }
+          if (e.key === 'F12') {
+               e.preventDefault();
+               return false;
+          }
+          if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'c') {
+               e.preventDefault();
+               return false;
+          }
+     });
+})();
 </script>
 </body>
 </html>

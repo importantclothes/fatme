@@ -434,45 +434,38 @@
               z-index: 1;
           }
 
-          /* ===== HERO IMAGE (project-6) ===== */
-          .hero-img {
+          /* ===== HERO IMAGE (project-6) — tam genişlik bant, hover'da açılır ===== */
+          #project-6 {
+              padding: 60px 0 40px 0;
+              min-height: auto;
+          }
+          #project-6 .project-content {
+              display: block;
+              flex: none;
+              align-items: initial;
+              justify-content: initial;
+          }
+          #project-6 .back-button {
+              margin-left: 40px;
+          }
+          .hero-img-wrap {
+              width: 100%;
               height: 500px;
-              width: auto;
-              max-width: 100%;
-              display: block;
+              overflow: hidden;
               cursor: zoom-in;
-              transition: opacity 0.3s ease;
+              background: #000;
           }
-          .hero-img:hover {
-              opacity: 0.85;
-          }
-
-          /* ===== FULL IMAGE PREVIEW (hover) ===== */
-          .image-preview {
-              display: none;
-              position: fixed;
-              top: 0;
-              left: 0;
-              width: 100vw;
-              height: 100vh;
-              background: rgba(0, 0, 0, 0.95);
-              z-index: 5000;
-              justify-content: center;
-              align-items: center;
-              padding: 20px;
-              pointer-events: none;
-              opacity: 0;
-              transition: opacity 0.25s ease;
-          }
-          .image-preview.active {
-              display: flex;
-              opacity: 1;
-          }
-          .image-preview img {
-              max-width: 95%;
-              max-height: 95vh;
-              object-fit: contain;
+          .hero-img {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
               display: block;
+          }
+          .hero-img-wrap:hover {
+              height: auto;
+          }
+          .hero-img-wrap:hover .hero-img {
+              height: auto;
           }
 
           /* ===== SUB-SECTIONS ===== */
@@ -628,7 +621,15 @@
               .concept-thumb:nth-child(5) { top: 62%; left: 5%; }
               .concept-thumb:nth-child(6) { top: 82%; right: 12%; }
 
-              .hero-img { height: 300px; }
+              #project-6 {
+                  padding: 40px 0 30px 0;
+              }
+              #project-6 .back-button {
+                  margin-left: 20px;
+              }
+              .hero-img-wrap {
+                  height: 300px;
+              }
 
               .sub-section { margin-bottom: 40px; }
               .sub-title { font-size: 11px; letter-spacing: 1.5px; margin-bottom: 12px; }
@@ -842,20 +843,13 @@
 
 <section class="project-section" id="project-6">
      <span class="project-index">06</span>
-     <div class="project-header">
-          <h2 class="project-title">Fashion Collection (2022)</h2>
-          <p class="project-subtitle">Frozen Burritos: Remnants That Survived and Came into Being</p>
-     </div>
      <div class="project-content">
-          <img class="hero-img" src="b1.jpg" alt="Frozen Burritos">
+          <div class="hero-img-wrap">
+               <img class="hero-img" src="b1.jpg" alt="Frozen Burritos">
+          </div>
      </div>
      <button class="back-button" type="button">↑ Back</button>
 </section>
-
-<!-- Full image preview (hover) -->
-<div id="imagePreview" class="image-preview">
-     <img id="imagePreviewImg" src="" alt="Preview">
-</div>
 
 <script>
      (function() {
@@ -965,21 +959,6 @@
                img.classList.toggle('revealed');
           });
      });
-
-     /* ===== HERO IMAGE HOVER PREVIEW ===== */
-     const heroImg = document.querySelector('.hero-img');
-     const preview = document.getElementById('imagePreview');
-     const previewImg = document.getElementById('imagePreviewImg');
-
-     if (heroImg && preview && previewImg) {
-          heroImg.addEventListener('mouseenter', () => {
-               previewImg.src = heroImg.src;
-               preview.classList.add('active');
-          });
-          heroImg.addEventListener('mouseleave', () => {
-               preview.classList.remove('active');
-          });
-     }
 </script>
 </body>
 </html>

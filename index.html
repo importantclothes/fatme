@@ -461,7 +461,7 @@
               object-fit: cover;
               object-position: center;
               display: block;
-              cursor: pointer;            /* tıklanabilir olduğunu gösterir */
+              cursor: pointer;
           }
 
           #project-6 .back-button {
@@ -612,7 +612,7 @@
               justify-content: center;
               align-items: center;
               padding: 40px 20px;
-              cursor: zoom-out;
+              cursor: default;              /* büyüteç kaldırıldı */
           }
           .lightbox-overlay.active {
               display: flex;
@@ -622,7 +622,7 @@
               max-height: 90vh;
               object-fit: contain;
               display: block;
-              cursor: zoom-out;
+              cursor: default;              /* büyüteç kaldırıldı */
           }
           .lightbox-close {
               position: absolute;
@@ -1164,7 +1164,7 @@
      <button class="back-button" type="button">↑ Back</button>
 </section>
 
-<!-- MATERIAL LIGHTBOX (b3, b4, b6, b7 için de kullanılır) -->
+<!-- LIGHTBOX -->
 <div id="materialLightbox" class="lightbox-overlay">
      <button class="lightbox-close" type="button" aria-label="Close">×</button>
      <img id="materialLightboxImg" src="" alt="Material">
@@ -1395,18 +1395,26 @@
      const lightboxImg = document.getElementById('materialLightboxImg');
      const closeBtn = overlay.querySelector('.lightbox-close');
 
-     /* Mevcut material-thumb (1.jpg - 16.jpg) */
+     /* collection-row görselleri: b3, b4, b6, b7 */
+     const collectionImages = Array.from(
+          document.querySelectorAll('#project-6 .collection-row .collection-hero img')
+     );
+     let currentCollectionIndex = -1;
+
+     /* Material gallery (1.jpg - 16.jpg) — sadece kapatma */
      document.querySelectorAll('.material-thumb').forEach(thumb => {
           thumb.addEventListener('click', () => {
+               currentCollectionIndex = -1;
                lightboxImg.src = thumb.src;
                lightboxImg.alt = thumb.alt;
                overlay.classList.add('active');
           });
      });
 
-     /* b3, b4, b6, b7 — tıklayınca tam ekran aç */
-     document.querySelectorAll('#project-6 .collection-row .collection-hero img').forEach(img => {
+     /* b3, b4, b6, b7 — aç + navigasyon */
+     collectionImages.forEach((img, index) => {
           img.addEventListener('click', () => {
+               currentCollectionIndex = index;
                lightboxImg.src = img.src;
                lightboxImg.alt = img.alt;
                overlay.classList.add('active');
@@ -1416,10 +1424,39 @@
      function closeLightbox() {
           overlay.classList.remove('active');
           lightboxImg.src = '';
+          currentCollectionIndex = -1;
+     }
+
+     function showCollectionImage(index) {
+          currentCollectionIndex = index;
+          lightboxImg.src = collectionImages[index].src;
+          lightboxImg.alt = collectionImages[index].alt;
      }
 
      overlay.addEventListener('click', (e) => {
-          if (e.target === overlay || e.target === lightboxImg) {
+          /* Kapat butonuna basıldıysa dokunma */
+          if (e.target === closeBtn) return;
+
+          if (currentCollectionIndex >= 0) {
+               /* Collection mode — sol/sağ/orta navigasyon */
+               const rect = overlay.getBoundingClientRect();
+               const x = e.clientX - rect.left;
+               const third = rect.width / 3;
+
+               if (x < third) {
+                    /* Sol bölge: önceki */
+                    const prev = (currentCollectionIndex - 1 + collectionImages.length) % collectionImages.length;
+                    showCollectionImage(prev);
+               } else if (x > rect.width * 2 / 3) {
+                    /* Sağ bölge: sonraki */
+                    const next = (currentCollectionIndex + 1) % collectionImages.length;
+                    showCollectionImage(next);
+               } else {
+                    /* Orta bölge: kapat */
+                    closeLightbox();
+               }
+          } else {
+               /* Material mode — sadece kapat */
                closeLightbox();
           }
      });
@@ -1430,8 +1467,24 @@
      });
 
      document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && overlay.classList.contains('active')) {
+          if (!overlay.classList.contains('active')) return;
+
+          if (e.key === 'Escape') {
                closeLightbox();
+               return;
+          }
+
+          /* Collection mode ise klavye navigasyonu */
+          if (currentCollectionIndex >= 0) {
+               if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    const prev = (currentCollectionIndex - 1 + collectionImages.length) % collectionImages.length;
+                    showCollectionImage(prev);
+               } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    const next = (currentCollectionIndex + 1) % collectionImages.length;
+                    showCollectionImage(next);
+               }
           }
      });
 })();

@@ -461,7 +461,7 @@
               object-fit: cover;
               object-position: center;
               display: block;
-              cursor: default;
+              cursor: pointer;            /* tıklanabilir olduğunu gösterir */
           }
 
           #project-6 .back-button {
@@ -1164,7 +1164,7 @@
      <button class="back-button" type="button">↑ Back</button>
 </section>
 
-<!-- MATERIAL LIGHTBOX -->
+<!-- MATERIAL LIGHTBOX (b3, b4, b6, b7 için de kullanılır) -->
 <div id="materialLightbox" class="lightbox-overlay">
      <button class="lightbox-close" type="button" aria-label="Close">×</button>
      <img id="materialLightboxImg" src="" alt="Material">
@@ -1395,10 +1395,20 @@
      const lightboxImg = document.getElementById('materialLightboxImg');
      const closeBtn = overlay.querySelector('.lightbox-close');
 
+     /* Mevcut material-thumb (1.jpg - 16.jpg) */
      document.querySelectorAll('.material-thumb').forEach(thumb => {
           thumb.addEventListener('click', () => {
                lightboxImg.src = thumb.src;
                lightboxImg.alt = thumb.alt;
+               overlay.classList.add('active');
+          });
+     });
+
+     /* b3, b4, b6, b7 — tıklayınca tam ekran aç */
+     document.querySelectorAll('#project-6 .collection-row .collection-hero img').forEach(img => {
+          img.addEventListener('click', () => {
+               lightboxImg.src = img.src;
+               lightboxImg.alt = img.alt;
                overlay.classList.add('active');
           });
      });

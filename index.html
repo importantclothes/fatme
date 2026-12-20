@@ -432,7 +432,7 @@
               cursor: default;
           }
 
-          /* Yan yana satır — b3|b4, b6|b7 */
+          /* Yan yana satır */
           #project-6 .collection-row {
               display: flex;
               width: 100%;
@@ -612,7 +612,7 @@
               justify-content: center;
               align-items: center;
               padding: 40px 20px;
-              cursor: default;              /* büyüteç kaldırıldı */
+              cursor: default;
           }
           .lightbox-overlay.active {
               display: flex;
@@ -622,7 +622,7 @@
               max-height: 90vh;
               object-fit: contain;
               display: block;
-              cursor: default;              /* büyüteç kaldırıldı */
+              cursor: default;
           }
           .lightbox-close {
               position: absolute;
@@ -1161,6 +1161,30 @@
                <img src="b7.jpg" alt="Clothing Collection 7">
           </div>
      </div>
+     <div class="collection-row">
+          <div class="collection-hero">
+               <img src="b9.jpg" alt="Clothing Collection 9">
+          </div>
+          <div class="collection-hero">
+               <img src="b8.jpg" alt="Clothing Collection 8">
+          </div>
+     </div>
+     <div class="collection-row">
+          <div class="collection-hero">
+               <img src="b10.jpg" alt="Clothing Collection 10">
+          </div>
+          <div class="collection-hero">
+               <img src="b11.jpg" alt="Clothing Collection 11">
+          </div>
+     </div>
+     <div class="collection-row">
+          <div class="collection-hero">
+               <img src="b12.jpg" alt="Clothing Collection 12">
+          </div>
+          <div class="collection-hero">
+               <img src="b13.jpg" alt="Clothing Collection 13">
+          </div>
+     </div>
      <button class="back-button" type="button">↑ Back</button>
 </section>
 
@@ -1395,13 +1419,11 @@
      const lightboxImg = document.getElementById('materialLightboxImg');
      const closeBtn = overlay.querySelector('.lightbox-close');
 
-     /* collection-row görselleri: b3, b4, b6, b7 */
      const collectionImages = Array.from(
           document.querySelectorAll('#project-6 .collection-row .collection-hero img')
      );
      let currentCollectionIndex = -1;
 
-     /* Material gallery (1.jpg - 16.jpg) — sadece kapatma */
      document.querySelectorAll('.material-thumb').forEach(thumb => {
           thumb.addEventListener('click', () => {
                currentCollectionIndex = -1;
@@ -1411,7 +1433,6 @@
           });
      });
 
-     /* b3, b4, b6, b7 — aç + navigasyon */
      collectionImages.forEach((img, index) => {
           img.addEventListener('click', () => {
                currentCollectionIndex = index;
@@ -1434,29 +1455,23 @@
      }
 
      overlay.addEventListener('click', (e) => {
-          /* Kapat butonuna basıldıysa dokunma */
           if (e.target === closeBtn) return;
 
           if (currentCollectionIndex >= 0) {
-               /* Collection mode — sol/sağ/orta navigasyon */
                const rect = overlay.getBoundingClientRect();
                const x = e.clientX - rect.left;
                const third = rect.width / 3;
 
                if (x < third) {
-                    /* Sol bölge: önceki */
                     const prev = (currentCollectionIndex - 1 + collectionImages.length) % collectionImages.length;
                     showCollectionImage(prev);
                } else if (x > rect.width * 2 / 3) {
-                    /* Sağ bölge: sonraki */
                     const next = (currentCollectionIndex + 1) % collectionImages.length;
                     showCollectionImage(next);
                } else {
-                    /* Orta bölge: kapat */
                     closeLightbox();
                }
           } else {
-               /* Material mode — sadece kapat */
                closeLightbox();
           }
      });
@@ -1474,7 +1489,6 @@
                return;
           }
 
-          /* Collection mode ise klavye navigasyonu */
           if (currentCollectionIndex >= 0) {
                if (e.key === 'ArrowLeft') {
                     e.preventDefault();

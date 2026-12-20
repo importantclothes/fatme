@@ -408,24 +408,54 @@
               color: #ffffff;
           }
 
-          /* ===== PROJECT-6 COLLECTION HERO — TÜMÜ 500px KIRP + HOVER'DA AÇ ===== */
+          /* ===== PROJECT-6 COLLECTION HERO ===== */
           #project-6 {
               padding: 0 0 40px 0;
           }
 
-          #project-6 .collection-hero {
+          /* b1 hero-crop — 500px kırpma + hover'da açılma */
+          #project-6 .collection-hero.hero-crop {
               width: 100%;
               height: 500px;
               overflow: hidden;
-              margin: 0 0 20px 0;
               background: #000;
-              flex-shrink: 0;
+              margin: 0 0 20px 0;
               transition: height 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+              flex-shrink: 0;
           }
-          #project-6 .collection-hero:last-of-type {
+          #project-6 .collection-hero.hero-crop img {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center;
+              display: block;
+              cursor: default;
+          }
+
+          /* Yan yana satır — b3|b4, b6|b7 */
+          #project-6 .collection-row {
+              display: flex;
+              width: 100%;
+              height: 500px;
+              margin: 0 0 20px 0;
+              gap: 10px;
+              flex-shrink: 0;
+          }
+          #project-6 .collection-row:last-of-type {
               margin-bottom: 0;
           }
-          #project-6 .collection-hero img {
+          #project-6 .collection-row .collection-hero {
+              flex: 1;
+              height: 100%;
+              overflow: hidden;
+              background: #000;
+              transition: flex 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+              min-width: 0;
+          }
+          #project-6 .collection-row .collection-hero:hover {
+              flex: 2.5;
+          }
+          #project-6 .collection-row .collection-hero img {
               width: 100%;
               height: 100%;
               object-fit: cover;
@@ -714,8 +744,13 @@
               #project-6 {
                   padding: 0 0 30px 0;
               }
-              #project-6 .collection-hero {
+              #project-6 .collection-hero.hero-crop {
                   height: 300px;
+                  margin-bottom: 12px;
+              }
+              #project-6 .collection-row {
+                  height: 250px;
+                  gap: 6px;
                   margin-bottom: 12px;
               }
               #project-6 .back-button {
@@ -1107,23 +1142,24 @@
 
 <section class="project-section" id="project-6">
      <span class="project-index">06</span>
-     <div class="collection-hero">
+     <div class="collection-hero hero-crop">
           <img src="b1.jpg" alt="Clothing Collection 1">
      </div>
-     <div class="collection-hero">
-          <img src="b7.jpg" alt="Clothing Collection 7">
+     <div class="collection-row">
+          <div class="collection-hero">
+               <img src="b3.jpg" alt="Clothing Collection 3">
+          </div>
+          <div class="collection-hero">
+               <img src="b4.jpg" alt="Clothing Collection 4">
+          </div>
      </div>
-     <div class="collection-hero">
-          <img src="b6.jpg" alt="Clothing Collection 6">
-     </div>
-     <div class="collection-hero">
-          <img src="b5.jpg" alt="Clothing Collection 5">
-     </div>
-     <div class="collection-hero">
-          <img src="b4.jpg" alt="Clothing Collection 4">
-     </div>
-     <div class="collection-hero">
-          <img src="b3.jpg" alt="Clothing Collection 3">
+     <div class="collection-row">
+          <div class="collection-hero">
+               <img src="b6.jpg" alt="Clothing Collection 6">
+          </div>
+          <div class="collection-hero">
+               <img src="b7.jpg" alt="Clothing Collection 7">
+          </div>
      </div>
      <button class="back-button" type="button">↑ Back</button>
 </section>
@@ -1286,33 +1322,32 @@
           });
      });
 
-     /* ===== TÜM HERO GÖRSELLER — 500px KIRP + HOVER'DA AÇ ===== */
-     document.querySelectorAll('#project-6 .collection-hero').forEach(hero => {
-          const img = hero.querySelector('img');
-          if (!img) return;
-
+     /* ===== b1 (hero-crop) — HOVER'DA AÇ ===== */
+     const cropHero = document.querySelector('#project-6 .collection-hero.hero-crop');
+     if (cropHero) {
+          const img = cropHero.querySelector('img');
           const baseHeight = () => window.innerWidth <= 600 ? 300 : 500;
 
           const expand = () => {
                if (img.complete && img.naturalWidth) {
-                    const containerWidth = hero.offsetWidth;
+                    const containerWidth = cropHero.offsetWidth;
                     const fullHeight = Math.round(containerWidth * img.naturalHeight / img.naturalWidth);
-                    hero.style.height = fullHeight + 'px';
+                    cropHero.style.height = fullHeight + 'px';
                }
           };
 
           const collapse = () => {
-               hero.style.height = baseHeight() + 'px';
+               cropHero.style.height = baseHeight() + 'px';
           };
 
-          hero.addEventListener('mouseenter', expand);
-          hero.addEventListener('mouseleave', collapse);
+          cropHero.addEventListener('mouseenter', expand);
+          cropHero.addEventListener('mouseleave', collapse);
 
           window.addEventListener('resize', () => {
-               if (hero.matches(':hover')) expand();
-               else hero.style.height = baseHeight() + 'px';
+               if (cropHero.matches(':hover')) expand();
+               else cropHero.style.height = baseHeight() + 'px';
           });
-     });
+     }
 </script>
 
 <script>

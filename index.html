@@ -413,10 +413,10 @@
               padding: 0 0 40px 0;
           }
 
-          /* b1 hero-crop — 500px kırpma + hover'da açılma */
+          /* b1 hero-crop — 300px kırpma + hover'da açılma */
           #project-6 .collection-hero.hero-crop {
               width: 100%;
-              height: 500px;
+              height: 300px;
               overflow: hidden;
               background: #000;
               margin: 0 0 20px 0;
@@ -745,7 +745,7 @@
                   padding: 0 0 30px 0;
               }
               #project-6 .collection-hero.hero-crop {
-                  height: 300px;
+                  height: 200px;
                   margin-bottom: 12px;
               }
               #project-6 .collection-row {
@@ -1326,7 +1326,7 @@
      const cropHero = document.querySelector('#project-6 .collection-hero.hero-crop');
      if (cropHero) {
           const img = cropHero.querySelector('img');
-          const baseHeight = () => window.innerWidth <= 600 ? 300 : 500;
+          const baseHeight = () => window.innerWidth <= 600 ? 200 : 300;
 
           const expand = () => {
                if (img.complete && img.naturalWidth) {

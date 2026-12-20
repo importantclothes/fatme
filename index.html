@@ -432,13 +432,13 @@
               cursor: default;
           }
 
-          /* Yan yana satır — 3'lü */
+          /* Yan yana satır — 4'lü, 400px yükseklik */
           #project-6 .collection-row {
               display: flex;
               width: 100%;
-              height: 500px;
-              margin: 0 0 20px 0;
-              gap: 10px;
+              height: 400px;
+              margin: 0 0 16px 0;
+              gap: 8px;
               flex-shrink: 0;
           }
           #project-6 .collection-row:last-of-type {
@@ -462,6 +462,10 @@
               object-position: center;
               display: block;
               cursor: pointer;
+          }
+          /* Tek başına kalan görsel (b22) — 4'lü grid gibi 1/4 genişlik */
+          #project-6 .collection-row .collection-hero:only-child {
+              flex: 0 0 calc(25% - 6px);
           }
 
           #project-6 .back-button {
@@ -749,9 +753,9 @@
                   margin-bottom: 12px;
               }
               #project-6 .collection-row {
-                  height: 250px;
-                  gap: 6px;
-                  margin-bottom: 12px;
+                  height: 180px;
+                  gap: 4px;
+                  margin-bottom: 10px;
               }
               #project-6 .back-button {
                   margin-left: 20px;
@@ -1155,30 +1159,28 @@
           <div class="collection-hero">
                <img src="b6.jpg" alt="Clothing Collection 6">
           </div>
-     </div>
-     <div class="collection-row">
           <div class="collection-hero">
                <img src="b7.jpg" alt="Clothing Collection 7">
           </div>
+     </div>
+     <div class="collection-row">
           <div class="collection-hero">
                <img src="b9.jpg" alt="Clothing Collection 9">
           </div>
           <div class="collection-hero">
                <img src="b8.jpg" alt="Clothing Collection 8">
           </div>
-     </div>
-     <div class="collection-row">
           <div class="collection-hero">
                <img src="b10.jpg" alt="Clothing Collection 10">
           </div>
           <div class="collection-hero">
                <img src="b11.jpg" alt="Clothing Collection 11">
           </div>
+     </div>
+     <div class="collection-row">
           <div class="collection-hero">
                <img src="b12.jpg" alt="Clothing Collection 12">
           </div>
-     </div>
-     <div class="collection-row">
           <div class="collection-hero">
                <img src="b13.jpg" alt="Clothing Collection 13">
           </div>
@@ -1199,19 +1201,17 @@
           <div class="collection-hero">
                <img src="b18.jpg" alt="Clothing Collection 18">
           </div>
-     </div>
-     <div class="collection-row">
           <div class="collection-hero">
                <img src="b19.jpg" alt="Clothing Collection 19">
           </div>
+     </div>
+     <div class="collection-row">
           <div class="collection-hero">
                <img src="b20.jpg" alt="Clothing Collection 20">
           </div>
           <div class="collection-hero">
                <img src="b21.jpg" alt="Clothing Collection 21">
           </div>
-     </div>
-     <div class="collection-row">
           <div class="collection-hero">
                <img src="b22.jpg" alt="Clothing Collection 22">
           </div>

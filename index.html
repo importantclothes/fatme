@@ -449,18 +449,18 @@
               overflow: hidden;
               background: #000;
               position: relative;
+              display: flex;
+              align-items: center;
+              justify-content: center;
           }
+          /* Görseli KIRPMADAN tam göster — object-fit: contain */
           #project-6 .collection-row .collection-hero img {
               width: 100%;
               height: 100%;
-              object-fit: cover;
+              object-fit: contain;
               object-position: center;
               display: block;
               cursor: pointer;
-              transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
-          }
-          #project-6 .collection-row .collection-hero:hover img {
-              transform: scale(1.05);
           }
           /* Son satırda tek kalan görsel (b22) — tam genişlik */
           #project-6 .collection-row .collection-hero:last-child:nth-child(odd) {

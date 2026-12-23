@@ -432,46 +432,36 @@
               cursor: default;
           }
 
-          /* 2x2 GRID — yatay boşluk 6px (aynı), dikey boşluk 3px (azaltıldı) */
+          /* 2x2 GRID — yatay boşluk 6px, dikey boşluk 3px */
           #project-6 .collection-row {
               display: grid;
               grid-template-columns: repeat(2, 1fr);
-              gap: 1px 1px;
+              gap: 3px 6px;
               width: 100%;
               margin: 0 0 3px 0;
               flex-shrink: 0;
+              align-items: start;
           }
           #project-6 .collection-row:last-of-type {
               margin-bottom: 0;
           }
           #project-6 .collection-row .collection-hero {
-              height: 50vh;
-              overflow: hidden;
+              height: auto;
               background: #000;
               position: relative;
-              display: flex;
-              align-items: center;
-              justify-content: center;
+              overflow: hidden;
           }
-          /* Görselleri KIRPMADAN tam göster */
+          /* Görseller — doğal oran, kırpma yok, boşluk yok */
           #project-6 .collection-row .collection-hero img {
               width: 100%;
-              height: 100%;
-              object-fit: contain;
-              object-position: center;
+              height: auto;
               display: block;
               cursor: pointer;
           }
 
-          /* SON SATIR — 3 SÜTUN (b20, b21, b22) — 2x2 ile aynı yükseklik */
+          /* SON SATIR — 3 SÜTUN (b20, b21, b22) */
           #project-6 .collection-row.collection-row-3 {
               grid-template-columns: repeat(3, 1fr);
-          }
-          #project-6 .collection-row.collection-row-3 .collection-hero {
-              height: 50vh;
-          }
-          #project-6 .collection-row.collection-row-3 .collection-hero img {
-              object-fit: contain;
           }
 
           #project-6 .back-button {
@@ -761,12 +751,6 @@
               #project-6 .collection-row {
                   gap: 2px 4px;
                   margin-bottom: 2px;
-              }
-              #project-6 .collection-row .collection-hero {
-                  height: 26vh;
-              }
-              #project-6 .collection-row.collection-row-3 .collection-hero {
-                  height: 26vh;
               }
               #project-6 .back-button {
                   margin-left: 20px;

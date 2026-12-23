@@ -413,7 +413,7 @@
               padding: 0 0 40px 0;
           }
 
-          /* b1 hero-crop — 300px kırpma + hover'da açılma — alt boşluk 16px */
+          /* b1 hero-crop — 300px kırpma + hover'da açılma */
           #project-6 .collection-hero.hero-crop {
               width: 100%;
               height: 300px;
@@ -451,7 +451,7 @@
               position: relative;
               overflow: hidden;
           }
-          /* Görseller — doğal oran, kırpma yok, boşluk yok */
+          /* Görseller — doğal oran, kırpma yok */
           #project-6 .collection-row .collection-hero img {
               width: 100%;
               height: auto;
@@ -465,7 +465,7 @@
               grid-template-columns: 1fr 1fr;
               grid-template-rows: 1fr 1fr;
               gap: 0;
-              aspect-ratio: 4 / 5;      /* diğer görsellerle uyumlu dikey oran */
+              /* aspect-ratio JS ile set edilecek — kardeş hücrelerle uyumlu */
           }
           #project-6 .collection-row .collection-hero.composite-grid img {
               width: 100%;
@@ -1410,6 +1410,61 @@
                else cropHero.style.height = baseHeight() + 'px';
           });
      }
+
+     /* ===== COMPOSITE — kardeş hücrelerle aynı yüksekliğe getir ===== */
+     function syncCompositeHeight() {
+          document.querySelectorAll('#project-6 .collection-row').forEach(row => {
+               const composite = row.querySelector('.composite-grid');
+               if (!composite) return;
+
+               // Reset aspect-ratio and height so we can measure siblings
+               composite.style.aspectRatio = '';
+               composite.style.height = '';
+
+               // Find tallest sibling image and use its natural aspect ratio
+               let targetRatio = null;
+               let maxHeight = 0;
+
+               row.querySelectorAll(':scope > .collection-hero:not(.composite-grid)').forEach(cell => {
+                    const img = cell.querySelector('img');
+                    if (!img || !img.complete || !img.naturalWidth) return;
+
+                    // Calculate rendered height from cell width and image aspect ratio
+                    const cellW = cell.offsetWidth;
+                    if (cellW > 0) {
+                         const h = cellW * (img.naturalHeight / img.naturalWidth);
+                         if (h > maxHeight) {
+                              maxHeight = h;
+                              targetRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+                         }
+                    }
+               });
+
+               if (targetRatio) {
+                    composite.style.aspectRatio = targetRatio;
+               }
+          });
+     }
+
+     // Run after load and on various events
+     window.addEventListener('load', syncCompositeHeight);
+     window.addEventListener('resize', syncCompositeHeight);
+     window.addEventListener('orientationchange', syncCompositeHeight);
+
+     // Try immediately
+     syncCompositeHeight();
+     setTimeout(syncCompositeHeight, 100);
+     setTimeout(syncCompositeHeight, 500);
+     setTimeout(syncCompositeHeight, 1500);
+
+     // On individual image load
+     document.querySelectorAll('#project-6 .collection-row img').forEach(img => {
+          if (img.complete && img.naturalWidth) {
+               syncCompositeHeight();
+          } else {
+               img.addEventListener('load', syncCompositeHeight);
+          }
+     });
 </script>
 
 <script>

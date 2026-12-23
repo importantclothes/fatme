@@ -432,7 +432,7 @@
               cursor: default;
           }
 
-          /* 2x2 GRID — yatay boşluk 6px, dikey boşluk 16px */
+          /* 2x2 GRID — yatay boşluk 6px, dikey boşluk 16px, tüm hücreler aynı oran */
           #project-6 .collection-row {
               display: grid;
               grid-template-columns: repeat(2, 1fr);
@@ -440,7 +440,7 @@
               width: 100%;
               margin: 0 0 16px 0;
               flex-shrink: 0;
-              align-items: start;
+              align-items: stretch;
           }
           #project-6 .collection-row:last-of-type {
               margin-bottom: 0;
@@ -450,11 +450,12 @@
               background: #000;
               position: relative;
               overflow: hidden;
+              aspect-ratio: 4 / 5;
           }
-          /* Görseller — doğal oran, kırpma yok, boşluk yok */
           #project-6 .collection-row .collection-hero img {
               width: 100%;
-              height: auto;
+              height: 100%;
+              object-fit: cover;
               display: block;
               cursor: pointer;
           }
@@ -465,7 +466,6 @@
               grid-template-columns: 1fr 1fr;
               grid-template-rows: 1fr 1fr;
               gap: 0;
-              aspect-ratio: 4 / 5;      /* diğer görsellerle uyumlu dikey oran */
           }
           #project-6 .collection-row .collection-hero.composite-grid img {
               width: 100%;

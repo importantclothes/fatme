@@ -462,9 +462,14 @@
               display: block;
               cursor: pointer;
           }
-          /* Son satırda tek kalan görsel (b22) — tam genişlik */
-          #project-6 .collection-row .collection-hero:last-child:nth-child(odd) {
-              grid-column: span 2;
+
+          /* SON SATIR — 3 SÜTUN (b20, b21, b22 yan yana) */
+          #project-6 .collection-row.collection-row-3 {
+              grid-template-columns: repeat(3, 1fr);
+          }
+          /* Son satırdaki görseller — yanlardan kırparak doldur */
+          #project-6 .collection-row.collection-row-3 .collection-hero img {
+              object-fit: cover;
           }
 
           #project-6 .back-button {
@@ -757,6 +762,9 @@
               }
               #project-6 .collection-row .collection-hero {
                   height: 30vh;
+              }
+              #project-6 .collection-row.collection-row-3 .collection-hero {
+                  height: 20vh;
               }
               #project-6 .back-button {
                   margin-left: 20px;
@@ -1206,7 +1214,7 @@
                <img src="b19.jpg" alt="Clothing Collection 19">
           </div>
      </div>
-     <div class="collection-row">
+     <div class="collection-row collection-row-3">
           <div class="collection-hero">
                <img src="b20.jpg" alt="Clothing Collection 20">
           </div>

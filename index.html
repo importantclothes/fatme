@@ -432,7 +432,7 @@
               cursor: default;
           }
 
-          /* 2x2 GRID — yatay boşluk 6px (aynı), dikey boşluk 16px */
+          /* 2x2 GRID — yatay boşluk 6px, dikey boşluk 16px */
           #project-6 .collection-row {
               display: grid;
               grid-template-columns: repeat(2, 1fr);
@@ -459,9 +459,20 @@
               cursor: pointer;
           }
 
-          /* SON SATIR — 3 SÜTUN (b20, b21, b22) */
-          #project-6 .collection-row.collection-row-3 {
-              grid-template-columns: repeat(3, 1fr);
+          /* ===== COMPOSITE GRID — 4 görsel tek hücrede 2x2 ===== */
+          #project-6 .collection-row .collection-hero.composite-grid {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              grid-template-rows: 1fr 1fr;
+              gap: 0;
+              aspect-ratio: 4 / 5;      /* diğer görsellerle uyumlu dikey oran */
+          }
+          #project-6 .collection-row .collection-hero.composite-grid img {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              display: block;
+              cursor: pointer;
           }
 
           /* ===== TÜM GÖRSELLERE HAFİF SİYAH SHADE ===== */
@@ -469,7 +480,7 @@
               filter: brightness(0.75);
               transition: filter 0.4s ease;
           }
-          #project-6 .collection-hero:hover img {
+          #project-6 .collection-hero img:hover {
               filter: brightness(1);
           }
 
@@ -1174,28 +1185,20 @@
           <div class="collection-hero">
                <img src="b8.jpg" alt="Clothing Collection 8">
           </div>
-          <div class="collection-hero">
+          <div class="collection-hero composite-grid">
                <img src="b10.jpg" alt="Clothing Collection 10">
-          </div>
-          <div class="collection-hero">
                <img src="b11.jpg" alt="Clothing Collection 11">
-          </div>
-     </div>
-     <div class="collection-row">
-          <div class="collection-hero">
                <img src="b12.jpg" alt="Clothing Collection 12">
-          </div>
-          <div class="collection-hero">
                <img src="b13.jpg" alt="Clothing Collection 13">
           </div>
           <div class="collection-hero">
                <img src="b14.jpg" alt="Clothing Collection 14">
           </div>
+     </div>
+     <div class="collection-row">
           <div class="collection-hero">
                <img src="b15.jpg" alt="Clothing Collection 15">
           </div>
-     </div>
-     <div class="collection-row">
           <div class="collection-hero">
                <img src="b16.jpg" alt="Clothing Collection 16">
           </div>
@@ -1205,11 +1208,11 @@
           <div class="collection-hero">
                <img src="b18.jpg" alt="Clothing Collection 18">
           </div>
+     </div>
+     <div class="collection-row">
           <div class="collection-hero">
                <img src="b19.jpg" alt="Clothing Collection 19">
           </div>
-     </div>
-     <div class="collection-row collection-row-3">
           <div class="collection-hero">
                <img src="b20.jpg" alt="Clothing Collection 20">
           </div>

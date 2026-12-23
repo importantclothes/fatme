@@ -438,7 +438,7 @@
               grid-template-columns: repeat(2, 1fr);
               gap: 8px;
               width: 100%;
-              margin: 0 0 20px 0;
+              margin: 0 0 8px 0;        /* 20px → 8px: satır arası boşluk azaltıldı */
               flex-shrink: 0;
           }
           #project-6 .collection-row:last-of-type {
@@ -467,9 +467,9 @@
           #project-6 .collection-row.collection-row-3 {
               grid-template-columns: repeat(3, 1fr);
           }
-          /* Son satırdaki görseller — yanlardan kırparak doldur */
+          /* Son satırdaki görseller — contain ile 2x2'lerle aynı yükseklik algısı */
           #project-6 .collection-row.collection-row-3 .collection-hero img {
-              object-fit: cover;
+              object-fit: contain;
           }
 
           #project-6 .back-button {
@@ -758,13 +758,14 @@
               }
               #project-6 .collection-row {
                   gap: 4px;
-                  margin-bottom: 12px;
+                  margin-bottom: 6px;        /* mobilde daha da dar */
               }
               #project-6 .collection-row .collection-hero {
                   height: 30vh;
               }
+              /* 3'lü satır da 2'li ile aynı yükseklik (30vh) */
               #project-6 .collection-row.collection-row-3 .collection-hero {
-                  height: 20vh;
+                  height: 30vh;
               }
               #project-6 .back-button {
                   margin-left: 20px;
@@ -1476,72 +1477,4 @@
      collectionImages.forEach((img, index) => {
           img.addEventListener('click', () => {
                currentCollectionIndex = index;
-               lightboxImg.src = img.src;
-               lightboxImg.alt = img.alt;
-               overlay.classList.add('active');
-          });
-     });
-
-     function closeLightbox() {
-          overlay.classList.remove('active');
-          lightboxImg.src = '';
-          currentCollectionIndex = -1;
-     }
-
-     function showCollectionImage(index) {
-          currentCollectionIndex = index;
-          lightboxImg.src = collectionImages[index].src;
-          lightboxImg.alt = collectionImages[index].alt;
-     }
-
-     overlay.addEventListener('click', (e) => {
-          if (e.target === closeBtn) return;
-
-          if (currentCollectionIndex >= 0) {
-               const rect = overlay.getBoundingClientRect();
-               const x = e.clientX - rect.left;
-               const third = rect.width / 3;
-
-               if (x < third) {
-                    const prev = (currentCollectionIndex - 1 + collectionImages.length) % collectionImages.length;
-                    showCollectionImage(prev);
-               } else if (x > rect.width * 2 / 3) {
-                    const next = (currentCollectionIndex + 1) % collectionImages.length;
-                    showCollectionImage(next);
-               } else {
-                    closeLightbox();
-               }
-          } else {
-               closeLightbox();
-          }
-     });
-
-     closeBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          closeLightbox();
-     });
-
-     document.addEventListener('keydown', (e) => {
-          if (!overlay.classList.contains('active')) return;
-
-          if (e.key === 'Escape') {
-               closeLightbox();
-               return;
-          }
-
-          if (currentCollectionIndex >= 0) {
-               if (e.key === 'ArrowLeft') {
-                    e.preventDefault();
-                    const prev = (currentCollectionIndex - 1 + collectionImages.length) % collectionImages.length;
-                    showCollectionImage(prev);
-               } else if (e.key === 'ArrowRight') {
-                    e.preventDefault();
-                    const next = (currentCollectionIndex + 1) % collectionImages.length;
-                    showCollectionImage(next);
-               }
-          }
-     });
-})();
-</script>
-</body>
-</html>
+               lightboxImg

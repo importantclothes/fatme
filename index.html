@@ -475,6 +475,21 @@
               cursor: pointer;
           }
 
+          /* ===== COMPOSITE GRID — 2 görsel tek hücrede 1x2 ===== */
+          #project-6 .collection-row .collection-hero.composite-grid-2 {
+              display: grid;
+              grid-template-columns: 1fr;
+              grid-template-rows: 1fr 1fr;
+              gap: 0;
+          }
+          #project-6 .collection-row .collection-hero.composite-grid-2 img {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              display: block;
+              cursor: pointer;
+          }
+
           /* ===== TÜM GÖRSELLERE HAFİF SİYAH SHADE ===== */
           #project-6 .collection-hero img {
               filter: brightness(0.75);
@@ -1202,24 +1217,14 @@
           <div class="collection-hero">
                <img src="b16.jpg" alt="Clothing Collection 16">
           </div>
-          <div class="collection-hero">
+          <div class="collection-hero composite-grid-2">
                <img src="b17.jpg" alt="Clothing Collection 17">
-          </div>
-          <div class="collection-hero">
                <img src="b18.jpg" alt="Clothing Collection 18">
           </div>
-     </div>
-     <div class="collection-row">
-          <div class="collection-hero">
+          <div class="collection-hero composite-grid">
                <img src="b19.jpg" alt="Clothing Collection 19">
-          </div>
-          <div class="collection-hero">
                <img src="b20.jpg" alt="Clothing Collection 20">
-          </div>
-          <div class="collection-hero">
                <img src="b21.jpg" alt="Clothing Collection 21">
-          </div>
-          <div class="collection-hero">
                <img src="b22.jpg" alt="Clothing Collection 22">
           </div>
      </div>
@@ -1414,18 +1419,20 @@
      /* ===== COMPOSITE — kardeş hücrelerle aynı yüksekliğe getir ===== */
      function syncCompositeHeight() {
           document.querySelectorAll('#project-6 .collection-row').forEach(row => {
-               const composite = row.querySelector('.composite-grid');
-               if (!composite) return;
+               const composites = row.querySelectorAll('.composite-grid, .composite-grid-2');
+               if (!composites.length) return;
 
                // Reset aspect-ratio and height so we can measure siblings
-               composite.style.aspectRatio = '';
-               composite.style.height = '';
+               composites.forEach(c => {
+                    c.style.aspectRatio = '';
+                    c.style.height = '';
+               });
 
                // Find tallest sibling image and use its natural aspect ratio
                let targetRatio = null;
                let maxHeight = 0;
 
-               row.querySelectorAll(':scope > .collection-hero:not(.composite-grid)').forEach(cell => {
+               row.querySelectorAll(':scope > .collection-hero:not(.composite-grid):not(.composite-grid-2)').forEach(cell => {
                     const img = cell.querySelector('img');
                     if (!img || !img.complete || !img.naturalWidth) return;
 
@@ -1441,7 +1448,9 @@
                });
 
                if (targetRatio) {
-                    composite.style.aspectRatio = targetRatio;
+                    composites.forEach(c => {
+                         c.style.aspectRatio = targetRatio;
+                    });
                }
           });
      }

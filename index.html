@@ -496,6 +496,53 @@
               cursor: pointer;
           }
 
+          /* ===== FINAL ROW — 6 GIF + THUMBS ===== */
+          #project-6 .final-row {
+              display: grid;
+              grid-template-columns: repeat(6, 1fr);
+              gap: 6px;
+              width: 100%;
+              margin: 0;
+              align-items: start;
+          }
+          #project-6 .final-col {
+              position: relative;
+          }
+          #project-6 .final-gif {
+              width: 100%;
+              display: block;
+              filter: brightness(0.75);
+              transition: filter 0.4s;
+          }
+          #project-6 .final-col:hover .final-gif {
+              filter: brightness(1);
+          }
+          #project-6 .final-thumbs {
+              display: grid;
+              grid-template-columns: repeat(2, 1fr);
+              gap: 2px;
+              margin-top: 4px;
+              transform: scale(1);
+              transform-origin: top center;
+              transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+              position: relative;
+              z-index: 1;
+          }
+          #project-6 .final-thumbs img {
+              width: 100%;
+              display: block;
+              filter: brightness(0.75);
+              transition: filter 0.4s;
+              cursor: pointer;
+          }
+          #project-6 .final-thumbs img:hover {
+              filter: brightness(1);
+          }
+          #project-6 .final-thumbs:hover {
+              transform: scale(1.6);
+              z-index: 30;
+          }
+
           /* ===== TÜM GÖRSELLERE HAFİF SİYAH SHADE ===== */
           #project-6 .collection-hero img {
               filter: brightness(0.75);
@@ -795,6 +842,15 @@
               }
               #project-6 .back-button {
                   margin-left: 20px;
+              }
+
+              #project-6 .final-row {
+                  grid-template-columns: repeat(3, 1fr);
+                  gap: 4px;
+              }
+              #project-6 .final-thumbs {
+                  gap: 1px;
+                  margin-top: 2px;
               }
 
               .sub-section { margin-bottom: 40px; }
@@ -1274,6 +1330,68 @@
           </div>
      </div>
 
+     <!-- ===== FINAL: 6 GIF (tam genişlik) + altlarında ilgili JPG grupları ===== -->
+     <div class="final-row">
+          <div class="final-col">
+               <img class="final-gif" src="f-final-1-4.gif" alt="Final 1">
+               <div class="final-thumbs">
+                    <img src="f-final-1-1.jpg" alt="Final 1-1">
+                    <img src="f-final-1-2.jpg" alt="Final 1-2">
+                    <img src="f-final-1-5.jpg" alt="Final 1-5">
+                    <img src="f-final-1-6.jpg" alt="Final 1-6">
+                    <img src="f-final-1-3.jpg" alt="Final 1-3">
+               </div>
+          </div>
+          <div class="final-col">
+               <img class="final-gif" src="f-final-2-1.gif" alt="Final 2">
+               <div class="final-thumbs">
+                    <img src="f-final-2-5.jpg" alt="Final 2-5">
+                    <img src="f-final-2-4.jpg" alt="Final 2-4">
+                    <img src="f-final-2-3.jpg" alt="Final 2-3">
+                    <img src="f-final-2-2.jpg" alt="Final 2-2">
+               </div>
+          </div>
+          <div class="final-col">
+               <img class="final-gif" src="f-final-3-1.gif" alt="Final 3">
+               <div class="final-thumbs">
+                    <img src="f-final-3-7.jpg" alt="Final 3-7">
+                    <img src="f-final-3-6.jpg" alt="Final 3-6">
+                    <img src="f-final-3-5.jpg" alt="Final 3-5">
+                    <img src="f-final-3-4.jpg" alt="Final 3-4">
+                    <img src="f-final-3-2.jpg" alt="Final 3-2">
+               </div>
+          </div>
+          <div class="final-col">
+               <img class="final-gif" src="f-final-4-1.gif" alt="Final 4">
+               <div class="final-thumbs">
+                    <img src="f-final-4-2.jpg" alt="Final 4-2">
+                    <img src="f-final-4-3.jpg" alt="Final 4-3">
+                    <img src="f-final-4-4.jpg" alt="Final 4-4">
+                    <img src="f-final-4-5.jpg" alt="Final 4-5">
+                    <img src="f-final-4-6.jpg" alt="Final 4-6">
+                    <img src="f-final-4-7.jpg" alt="Final 4-7">
+               </div>
+          </div>
+          <div class="final-col">
+               <img class="final-gif" src="f-final-5-1.gif" alt="Final 5">
+               <div class="final-thumbs">
+                    <img src="f-final-5-5.jpg" alt="Final 5-5">
+                    <img src="f-final-5-4.jpg" alt="Final 5-4">
+                    <img src="f-final-5-3.jpg" alt="Final 5-3">
+                    <img src="f-final-5-2.jpg" alt="Final 5-2">
+               </div>
+          </div>
+          <div class="final-col">
+               <img class="final-gif" src="f-final-6-1.gif" alt="Final 6">
+               <div class="final-thumbs">
+                    <img src="f-final-6-5.jpg" alt="Final 6-5">
+                    <img src="f-final-6-4.jpg" alt="Final 6-4">
+                    <img src="f-final-6-3.jpg" alt="Final 6-3">
+                    <img src="f-final-6-2.jpg" alt="Final 6-2">
+               </div>
+          </div>
+     </div>
+
      <button class="back-button" type="button">↑ Back</button>
 </section>
 
@@ -1584,7 +1702,7 @@
      const closeBtn = overlay.querySelector('.lightbox-close');
 
      const collectionImages = Array.from(
-          document.querySelectorAll('#project-6 .collection-row .collection-hero img')
+          document.querySelectorAll('#project-6 .collection-row .collection-hero img, #project-6 .final-thumbs img')
      );
      let currentCollectionIndex = -1;
 

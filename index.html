@@ -460,11 +460,6 @@
               cursor: pointer;
           }
 
-          /* 4 SÜTUNLU SATIR — calik-1..4 gibi yan yana 4 görsel */
-          .collection-row.four-col {
-              grid-template-columns: repeat(4, 1fr);
-          }
-
           /* ===== COMPOSITE GRID — 4 görsel tek hücrede 2x2 ===== */
           .collection-row .collection-hero.composite-grid {
               display: grid;
@@ -869,9 +864,6 @@
                   gap: 10px 4px;
                   margin-bottom: 10px;
               }
-              .collection-row.four-col {
-                  grid-template-columns: repeat(2, 1fr);
-              }
               #project-6 .back-button,
               #project-1 .back-button {
                   margin-left: 20px;
@@ -1012,13 +1004,16 @@
           <img src="calik1.jpg" alt="Çalık Denim 2017 - Cover">
      </div>
      
-     <div class="collection-row four-col">
+     <div class="collection-row">
           <div class="collection-hero">
                <img src="calik-1.jpg" alt="Çalık Denim - 1">
           </div>
           <div class="collection-hero">
                <img src="calik-2.jpg" alt="Çalık Denim - 2">
           </div>
+     </div>
+     
+     <div class="collection-row">
           <div class="collection-hero">
                <img src="calik-3.jpg" alt="Çalık Denim - 3">
           </div>

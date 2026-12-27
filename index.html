@@ -556,6 +556,19 @@
               margin: 0;
               width: 100%;
           }
+          /* FABRIC & MATERIALS başlığı */
+          .calik-data-title {
+              font-family: 'IBM Plex Mono', 'ABC Diatype Mono', 'Courier New', Courier, monospace;
+              font-weight: 600;
+              font-style: normal;
+              font-size: 11px;
+              letter-spacing: 2px;
+              text-transform: uppercase;
+              color: #0f1e3d;
+              margin: 0 0 10px 0;
+              text-align: left;
+              display: block;
+          }
 
           /* ===== GÖRSELLER: FİLTRE YOK + HAFİF AÇIK MAVİ TINT ===== */
           .collection-hero img {
@@ -572,6 +585,10 @@
               background: rgba(200, 230, 255, 0.08);
               pointer-events: none;
               z-index: 2;
+          }
+          /* İlk kapak (project-1) — filtre yok, orijinal haliyle */
+          #project-1 .collection-hero.hero-crop::after {
+              display: none;
           }
 
           #project-6 .back-button,
@@ -658,11 +675,15 @@
               object-fit: cover;
               cursor: pointer;
               display: block;
-              transition: opacity 0.2s ease;
               background: rgba(26, 43, 74, 0.05);
+              /* Çok az açık mavi filtre */
+              filter: sepia(0.28) hue-rotate(175deg) saturate(1.15) brightness(1.02);
+              transition: filter 0.3s ease, opacity 0.2s ease;
           }
           .material-thumb:hover {
-              opacity: 0.75;
+              /* Üzerine gelince filtre kalkar */
+              filter: none;
+              opacity: 1;
           }
 
           /* ===== FABRIC TABLE ===== */
@@ -871,6 +892,10 @@
               #project-1 .calik-data {
                   padding: 0 20px;
               }
+              .calik-data-title {
+                  font-size: 10px;
+                  letter-spacing: 1.5px;
+              }
 
               .final-row {
                   gap: 10px 4px;
@@ -1023,6 +1048,7 @@
      </div>
      
      <div class="calik-data">
+          <h3 class="calik-data-title">Fabric &amp; Materials</h3>
           <div class="fabric-table-wrap">
                <table class="fabric-table">
                     <thead>

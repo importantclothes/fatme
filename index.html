@@ -365,3 +365,1393 @@
               font-style: normal;
               font-size: 13px;
               letter-spacing: 0.5px;
+              text-transform: none;
+              text-align: left;
+              line-height: 1.4;
+              margin: 0;
+              display: block;
+              width: 100%;
+          }
+          .project-section.white-bg .project-subtitle {
+              color: #3d5a80;
+              font-family: 'IBM Plex Mono', 'ABC Diatype Mono', 'Courier New', Courier, monospace;
+              font-weight: 500;
+              font-style: normal;
+              font-size: 11px;
+              letter-spacing: 0.3px;
+              opacity: 1;
+              margin-top: 6px;
+              text-align: left;
+              display: block;
+              width: 100%;
+              line-height: 1.4;
+          }
+
+          .project-section.white-bg .project-content {
+              display: block;
+              flex: none;
+              max-width: 100%;
+              width: 100%;
+              margin: 0;
+              padding: 0;
+          }
+          .project-section.white-bg .back-button {
+              border-color: #1a2b4a;
+              color: #1a2b4a;
+              font-family: 'IBM Plex Mono', 'ABC Diatype Mono', 'Courier New', Courier, monospace;
+              font-weight: 500;
+              font-style: normal;
+              letter-spacing: 1.5px;
+          }
+          .project-section.white-bg .back-button:hover {
+              background: #1a2b4a;
+              color: #ffffff;
+          }
+
+          /* ===== PROJECT-6 & PROJECT-1 COLLECTION LAYOUT ===== */
+          #project-6,
+          #project-1 {
+              padding: 0 0 40px 0;
+          }
+
+          /* b1 hero-crop — 300px kırpma + hover'da açılma */
+          .collection-hero.hero-crop {
+              width: 100%;
+              height: 300px;
+              overflow: hidden;
+              background: #000;
+              margin: 0 0 16px 0;
+              transition: height 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+              flex-shrink: 0;
+          }
+          .collection-hero.hero-crop img {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center;
+              display: block;
+              cursor: default;
+          }
+
+          /* 2x2 GRID — yatay boşluk 6px, dikey boşluk 16px */
+          .collection-row {
+              display: grid;
+              grid-template-columns: repeat(2, 1fr);
+              gap: 16px 6px;
+              width: 100%;
+              margin: 0 0 16px 0;
+              flex-shrink: 0;
+              align-items: start;
+          }
+          .collection-row:last-of-type {
+              margin-bottom: 0;
+          }
+          .collection-row .collection-hero {
+              height: auto;
+              background: #000;
+              position: relative;
+              overflow: hidden;
+          }
+          /* Görseller — doğal oran, kırpma yok */
+          .collection-row .collection-hero img {
+              width: 100%;
+              height: auto;
+              display: block;
+              cursor: pointer;
+          }
+
+          /* ===== COMPOSITE GRID — 4 görsel tek hücrede 2x2 ===== */
+          .collection-row .collection-hero.composite-grid {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              grid-template-rows: 1fr 1fr;
+              gap: 0;
+          }
+          .collection-row .collection-hero.composite-grid img {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center;
+              min-width: 0;
+              min-height: 0;
+              display: block;
+              cursor: pointer;
+          }
+
+          /* ===== COMPOSITE GRID — 2 görsel tek hücrede 1x2 (YAN YANA) ===== */
+          .collection-row .collection-hero.composite-grid-2 {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              grid-template-rows: 1fr;
+              gap: 0;
+          }
+          .collection-row .collection-hero.composite-grid-2 img {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center;
+              min-width: 0;
+              min-height: 0;
+              display: block;
+              cursor: pointer;
+          }
+
+          /* ===== FINAL ROW — 3 SÜTUN x 2 SATIR GIF (üçlü grup) + küçük thumb'lar ===== */
+          .final-row {
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: 16px 6px;
+              width: 100%;
+              margin: 0;
+              align-items: start;
+          }
+          .final-col {
+              position: relative;
+          }
+          .final-gif {
+              width: 100%;
+              display: block;
+              filter: brightness(0.75);
+              transition: filter 0.4s;
+          }
+          .final-col:hover .final-gif {
+              filter: brightness(1);
+          }
+          .final-thumbs {
+              display: grid;
+              grid-template-columns: repeat(4, 1fr);
+              gap: 2px;
+              margin-top: 4px;
+              transform: scale(1);
+              transform-origin: top center;
+              transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+              position: relative;
+              z-index: 1;
+          }
+          .final-thumbs img {
+              width: 100%;
+              display: block;
+              filter: brightness(0.75);
+              transition: filter 0.4s;
+              cursor: pointer;
+          }
+          .final-thumbs img:hover {
+              filter: brightness(1);
+          }
+          .final-thumbs:hover {
+              transform: scale(1.6);
+              z-index: 30;
+          }
+
+          /* ===== PROJECT-1 ÇALIK DATA (table + material gallery) ===== */
+          #project-1 .calik-data {
+              padding: 0 40px;
+              margin: 0;
+              width: 100%;
+          }
+
+          /* ===== TÜM GÖRSELLERE HAFİF SİYAH SHADE ===== */
+          .collection-hero img {
+              filter: brightness(0.75);
+              transition: filter 0.4s ease;
+          }
+          .collection-hero img:hover {
+              filter: brightness(1);
+          }
+
+          #project-6 .back-button,
+          #project-1 .back-button {
+              margin-left: 40px;
+              margin-top: 24px;
+          }
+          #project-6 .project-index {
+              color: rgba(255, 0, 0, 0.6);
+              z-index: 5;
+              text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);
+          }
+
+          /* ===== SUB-SECTIONS ===== */
+          .sub-section {
+              margin-bottom: 50px;
+          }
+          .sub-section:last-child {
+              margin-bottom: 0;
+          }
+          .sub-title {
+              font-family: 'IBM Plex Mono', 'ABC Diatype Mono', 'Courier New', Courier, monospace;
+              font-weight: 600;
+              font-style: normal;
+              font-size: 12px;
+              letter-spacing: 2px;
+              text-transform: uppercase;
+              color: #1a2b4a;
+              margin: 0 0 14px 0;
+              text-align: left;
+          }
+          .sub-body {
+              color: #3d5a80;
+              font-family: 'IBM Plex Mono', 'ABC Diatype Mono', 'Courier New', Courier, monospace;
+              font-weight: 400;
+              font-style: normal;
+              font-size: 13px;
+              line-height: 1.85;
+              letter-spacing: 0.2px;
+              text-align: left;
+          }
+          .sub-body p {
+              margin: 0 0 18px 0;
+          }
+          .sub-body p:last-child {
+              margin-bottom: 0;
+          }
+          .sub-body strong {
+              color: #0f1e3d;
+              font-weight: 600;
+              font-style: normal;
+              letter-spacing: 1px;
+          }
+          .sub-body ul {
+              margin: 0 0 18px 0;
+              padding: 0;
+              list-style: none;
+          }
+          .sub-body ul li {
+              position: relative;
+              padding-left: 22px;
+              margin-bottom: 8px;
+          }
+          .sub-body ul li::before {
+              content: "—";
+              position: absolute;
+              left: 0;
+              color: #3d5a80;
+          }
+
+          /* ===== MATERIAL GALLERY ===== */
+          .material-gallery {
+              display: flex;
+              flex-wrap: nowrap;
+              gap: 3px;
+              width: 100%;
+              margin: 24px 0;
+              overflow: hidden;
+          }
+          .material-thumb {
+              flex: 1 1 0;
+              min-width: 0;
+              height: 170px;
+              object-fit: cover;
+              cursor: pointer;
+              display: block;
+              transition: opacity 0.2s ease;
+              background: rgba(26, 43, 74, 0.05);
+          }
+          .material-thumb:hover {
+              opacity: 0.75;
+          }
+
+          /* ===== FABRIC TABLE ===== */
+          .fabric-table-wrap {
+              width: 100%;
+              overflow-x: auto;
+              margin: 24px 0 0 0;
+              -webkit-overflow-scrolling: touch;
+          }
+          .fabric-table {
+              width: 100%;
+              min-width: 640px;
+              border-collapse: collapse;
+              font-family: 'IBM Plex Mono', 'ABC Diatype Mono', 'Courier New', Courier, monospace;
+              font-size: 8px;
+              font-weight: 400;
+              letter-spacing: 0.2px;
+              color: #3d5a80;
+              text-align: left;
+          }
+          .fabric-table thead th {
+              font-weight: 600;
+              color: #0f1e3d;
+              text-transform: uppercase;
+              letter-spacing: 0.6px;
+              padding: 5px 6px 5px 0;
+              border-bottom: 1px solid rgba(26, 43, 74, 0.35);
+              white-space: nowrap;
+              vertical-align: bottom;
+              font-size: 8px;
+          }
+          .fabric-table tbody td {
+              padding: 4px 6px 4px 0;
+              border-bottom: 1px solid rgba(26, 43, 74, 0.08);
+              vertical-align: top;
+              font-size: 8px;
+              line-height: 1.3;
+          }
+          .fabric-table tbody tr:hover td {
+              background: rgba(26, 43, 74, 0.04);
+          }
+          .fabric-table tbody td:first-child {
+              font-weight: 600;
+              color: #0f1e3d;
+              white-space: nowrap;
+          }
+
+          /* ===== LIGHTBOX ===== */
+          .lightbox-overlay {
+              display: none;
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100vw;
+              height: 100vh;
+              background: rgba(255, 255, 255, 0.97);
+              z-index: 5000;
+              justify-content: center;
+              align-items: center;
+              padding: 40px 20px;
+              cursor: default;
+          }
+          .lightbox-overlay.active {
+              display: flex;
+          }
+          .lightbox-overlay img {
+              max-width: 95%;
+              max-height: 90vh;
+              object-fit: contain;
+              display: block;
+              cursor: default;
+          }
+          .lightbox-close {
+              position: absolute;
+              top: 20px;
+              right: 24px;
+              background: transparent;
+              border: none;
+              color: #1a2b4a;
+              font-family: 'IBM Plex Mono', 'ABC Diatype Mono', 'Courier New', Courier, monospace;
+              font-size: 28px;
+              line-height: 1;
+              cursor: pointer;
+              padding: 8px;
+              z-index: 5001;
+              transition: color 0.2s;
+          }
+          .lightbox-close:hover {
+              color: #ff0000;
+          }
+
+          /* ===== READ MORE ===== */
+          .more-content {
+              max-height: 0;
+              overflow: hidden;
+              transition: max-height 0.6s ease;
+          }
+          .more-content.open {
+              max-height: 6000px;
+          }
+          .read-more-btn {
+              background: transparent;
+              border: none;
+              color: #1a2b4a;
+              font-family: 'IBM Plex Mono', 'ABC Diatype Mono', 'Courier New', Courier, monospace;
+              font-size: 11px;
+              font-weight: 500;
+              font-style: normal;
+              letter-spacing: 1.5px;
+              text-transform: uppercase;
+              cursor: pointer;
+              padding: 0;
+              margin-top: 8px;
+              display: inline-flex;
+              align-items: center;
+              gap: 6px;
+              transition: opacity 0.3s, color 0.3s;
+          }
+          .read-more-btn:hover {
+              color: #ff0000;
+          }
+          .read-more-btn .arrow {
+              display: inline-block;
+              transition: transform 0.3s;
+          }
+          .read-more-btn.open .arrow {
+              transform: rotate(180deg);
+          }
+
+          /* ===== GÖRSEL KORUMA ===== */
+          img, model-viewer {
+              -webkit-user-drag: none;
+              -webkit-user-select: none;
+              -moz-user-select: none;
+              -ms-user-select: none;
+              user-select: none;
+              -webkit-touch-callout: none;
+          }
+
+          @media (max-width: 600px) {
+              .nav-industry {
+                  top: 130px;
+                  bottom: 60px;
+                  left: 20px;
+                  max-width: 210px;
+                  font-size: 9px;
+              }
+              .nav-right { 
+                  right: 20px; 
+                  bottom: 40px;
+              }
+              .collab-title { letter-spacing: 1px; }
+              .about-text,
+              .contact-text { 
+                  width: 170px;
+                  font-size: 11px; 
+              }
+              .profile-pic {
+                  width: 40px;
+                  height: 40px;
+              }
+              .about-wrapper:hover .profile-pic,
+              .about-wrapper.touch-open .profile-pic {
+                  height: 40px;
+              }
+              .nav-right .main-link,
+              .contact-wrapper .main-link {
+                  font-size: 10px;
+              }
+              .nav-right {
+                  gap: 3px;
+              }
+              model-viewer { height: 48vh; margin: -6vh 0; }
+              .product-detail { font-size: 9px; left: 50%; }
+              
+              .project-section {
+                  padding: 40px 20px 30px 20px;
+              }
+              .project-index {
+                  top: 20px;
+                  right: 20px;
+                  font-size: 40px;
+              }
+              .project-title { font-size: 12px; }
+              .project-subtitle { font-size: 11px; }
+
+              .project-section.white-bg .project-title { font-size: 12px; }
+              .project-section.white-bg .project-subtitle { font-size: 10px; }
+
+              #project-6,
+              #project-1 {
+                  padding: 0 0 30px 0;
+              }
+              .collection-hero.hero-crop {
+                  height: 200px;
+                  margin-bottom: 10px;
+              }
+              .collection-row {
+                  gap: 10px 4px;
+                  margin-bottom: 10px;
+              }
+              #project-6 .back-button,
+              #project-1 .back-button {
+                  margin-left: 20px;
+              }
+              #project-1 .calik-data {
+                  padding: 0 20px;
+              }
+
+              .final-row {
+                  gap: 10px 4px;
+              }
+              .final-thumbs {
+                  gap: 1px;
+                  margin-top: 2px;
+              }
+
+              .sub-section { margin-bottom: 40px; }
+              .sub-title { font-size: 11px; letter-spacing: 1.5px; margin-bottom: 12px; }
+              .sub-body { font-size: 12px; line-height: 1.75; }
+
+              .material-gallery {
+                  gap: 2px;
+                  margin: 16px 0;
+              }
+              .material-thumb {
+                  height: 100px;
+              }
+
+              .fabric-table {
+                  min-width: 560px;
+                  font-size: 7px;
+              }
+              .fabric-table thead th { font-size: 7px; padding: 4px 5px 4px 0; }
+              .fabric-table tbody td { font-size: 7px; padding: 3px 5px 3px 0; }
+          }
+
+          @media (max-height: 600px) {
+              model-viewer { height: 60vh; margin: -4vh 0; }
+          }
+     </style>
+</head>
+<body>
+<section class="main-stage" id="top">
+     
+     <div class="nav nav-industry">
+          <div class="collab-item" data-target="project-1">
+               <span class="collab-title">Denim Design Collaboration — Çalık Denim (2017)</span>
+               <span class="collab-subtitle">Extraordinary Garments with Innovative Fabrics</span>
+          </div>
+          <div class="collab-item" data-target="project-2">
+               <span class="collab-title">Denim Art Project — Çalık Denim (2018)</span>
+               <span class="collab-subtitle">PERSONNÆ — Celebrating 30 Years with Denim Loves Art</span>
+          </div>
+          <div class="collab-item" data-target="project-3">
+               <span class="collab-title">Phygital Archive Project — Franca Sozzani’s Couture Archive (2022)</span>
+               <span class="collab-subtitle">Lablaco x NABA x Fondazione Sozzani</span>
+          </div>
+          <div class="collab-item" data-target="project-4">
+               <span class="collab-title">Menswear Collection (2021)</span>
+               <span class="collab-subtitle">A Candy-Colored Clown They Call the Sandman</span>
+          </div>
+          <div class="collab-item" data-target="project-5">
+               <span class="collab-title">ATHIB Woven Fabric Design Competition — Woven Fabric Collection (2016)</span>
+               <span class="collab-subtitle">1st Prize — “Skinless”</span>
+          </div>
+          <div class="collab-item" data-target="project-6">
+               <span class="collab-title">Clothing Collection (2022)</span>
+               <span class="collab-subtitle">Frozen Burritos: Remnants That Survived and Came into Being</span>
+          </div>
+     </div>
+     
+     <div class="product-detail detail-jacket">jacket: half lined</div>
+     
+     <model-viewer
+          id="jacket"
+          src="1.glb"
+          camera-controls
+          disable-zoom
+          auto-rotate
+          rotation-per-second="8deg"
+          camera-orbit="0deg 75deg 3.5m"
+          exposure="1.8" 
+          loading="eager"
+          interaction-prompt="none"
+          interpolation-decay="200">
+     </model-viewer>
+
+     <model-viewer
+          id="rose"
+          src="3.glb"
+          auto-rotate
+          rotation-per-second="8deg"
+          camera-orbit="0deg 75deg 5.5m" 
+          exposure="2"
+          loading="lazy"
+          interaction-prompt="none">
+     </model-viewer>
+
+     <div class="product-detail detail-pant">trousers: unlined</div>
+     
+     <model-viewer
+          id="pant"
+          src="2.glb"
+          camera-controls
+          disable-zoom
+          auto-rotate
+          rotation-per-second="8deg"
+          camera-orbit="0deg 85deg 3.5m"
+          exposure="1.8"
+          loading="lazy"
+          interaction-prompt="none"
+          interpolation-decay="200">
+     </model-viewer>
+
+     <div class="nav nav-right">
+          <div class="about-wrapper">
+               <img src="pfp.jpg" alt="profile" class="profile-pic" width="50" height="50">
+               <div class="about-text" lang="en">
+                    <span class="hidden-name">Fatma: </span> Fashion and textile designer with a background in traditional construction and draping. Working across hand drawing and 3D modelling with a concept-driven approach, interested in why a garment exists, not only how it looks. Occasionally, a cinephile.
+               </div>
+               <span class="main-link" id="aboutLink">ABOUT</span>
+          </div>
+          <div class="contact-wrapper">
+               <div class="contact-text" lang="en">
+                    <a href="mailto:fatma.slymnglu@gmail.com">fatma.slymnglu@gmail.com</a><br>
+                    <a href="https://www.instagram.com/fatmesuleymanoglu" target="_blank" rel="noopener noreferrer">@fatmesuleymanoglu</a><br>
+                    <a href="https://www.linkedin.com/in/fatma-suleymanoglu-158768236/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+               </div>
+               <span class="main-link" id="contactLink">CONTACT</span>
+          </div>
+     </div>
+</section>
+
+<section class="project-section white-bg" id="project-1">
+     <span class="project-index">01</span>
+     
+     <div class="collection-hero hero-crop">
+          <img src="calik1-4.jpg" alt="Çalık Denim 2017 - 4">
+     </div>
+     
+     <div class="collection-row">
+          <div class="collection-hero">
+               <img src="calik1-3.jpg" alt="Çalık Denim 2017 - 3">
+          </div>
+          <div class="collection-hero">
+               <img src="calik1-2.jpg" alt="Çalık Denim 2017 - 2">
+          </div>
+     </div>
+     
+     <div class="collection-row">
+          <div class="collection-hero">
+               <img src="calik1.jpg" alt="Çalık Denim 2017 - 1">
+          </div>
+     </div>
+     
+     <div class="calik-data">
+          <div class="fabric-table-wrap">
+               <table class="fabric-table">
+                    <thead>
+                         <tr>
+                              <th>Material</th>
+                              <th>Material Short Description</th>
+                              <th>Stretch Type</th>
+                              <th>Composition</th>
+                              <th>Finished Fabric Color</th>
+                              <th>Oz/yd²</th>
+                              <th>Weave</th>
+                         </tr>
+                    </thead>
+                    <tbody>
+                         <tr>
+                              <td>30103G</td>
+                              <td>DELUXE GOLD COATED YELLOW</td>
+                              <td>WRPSTRETCH</td>
+                              <td>POLYESTER - COTTON - T400 - EASTANE</td>
+                              <td>GOLD COATED YELLOW</td>
+                              <td>9,5</td>
+                              <td>FANCY</td>
+                         </tr>
+                         <tr>
+                              <td>30107G</td>
+                              <td>DELUXE GOLD COATED BEIGE</td>
+                              <td>WRPSTRETCH</td>
+                              <td>POLYESTER - COTTON - T400 - EASTANE</td>
+                              <td>GOLD COATED BEIGE</td>
+                              <td>9,5</td>
+                              <td>FANCY</td>
+                         </tr>
+                         <tr>
+                              <td>30108G</td>
+                              <td>SHANNON PFD</td>
+                              <td>WRPSTRETCH</td>
+                              <td>VISCON - COTTON - POLYESTER - EASTANE</td>
+                              <td>RTD</td>
+                              <td>9,5</td>
+                              <td>4/1 SATIN 3 FLOAT</td>
+                         </tr>
+                         <tr>
+                              <td>30109G</td>
+                              <td>LUCIE PFD</td>
+                              <td>WRPSTRETCH</td>
+                              <td>VISCON - COTTON - POLYESTER - EASTANE</td>
+                              <td>RTD</td>
+                              <td>11,25</td>
+                              <td>SATIN</td>
+                         </tr>
+                         <tr>
+                              <td>30110G</td>
+                              <td>ELIZA PFD</td>
+                              <td>WRPSTRETCH</td>
+                              <td>VISCON - COTTON - POLYESTER - EASTANE</td>
+                              <td>RTD</td>
+                              <td>9</td>
+                              <td>3/1 Z</td>
+                         </tr>
+                         <tr>
+                              <td>70293D</td>
+                              <td>GLEEN HOLIDAY BLUE</td>
+                              <td>RIGID</td>
+                              <td>COTTON</td>
+                              <td>HOLIDAY BLUE</td>
+                              <td>12</td>
+                              <td>3/1 Z</td>
+                         </tr>
+                         <tr>
+                              <td>70803D</td>
+                              <td>DAISY FLYJEAN HUNTER BLUE</td>
+                              <td>PWRSTRETCH</td>
+                              <td>COTTON - POLYESTER - EASTANE</td>
+                              <td>HUNTER BLUE</td>
+                              <td>6,5</td>
+                              <td>3/1 Z</td>
+                         </tr>
+                         <tr>
+                              <td>70871D</td>
+                              <td>ALBERTINE FLY JEAN LIBER BLUE</td>
+                              <td>SPRSTRETCH</td>
+                              <td>COTTON - POLYESTER - EASTANE</td>
+                              <td>LIBER BLUE</td>
+                              <td>7</td>
+                              <td>3/1 Z</td>
+                         </tr>
+                         <tr>
+                              <td>70899D</td>
+                              <td>LACE FLY JEAN TWILIGHT BLACK</td>
+                              <td>SPRSTRETCH</td>
+                              <td>COTTON - POLYESTER - EASTANE</td>
+                              <td>BLACK</td>
+                              <td>7,75</td>
+                              <td>3/1 Z</td>
+                         </tr>
+                         <tr>
+                              <td>D7113R947</td>
+                              <td>THOMAS NESTA BLUE</td>
+                              <td>SPRSTRETCH</td>
+                              <td>COTTON - T400 - EASTANE</td>
+                              <td>NESTA BLUE</td>
+                              <td>9</td>
+                              <td>FANCY</td>
+                         </tr>
+                         <tr>
+                              <td>D7297R112</td>
+                              <td>WAVY CARBONATED BLUE</td>
+                              <td>RIGID</td>
+                              <td>COTTON</td>
+                              <td>CARBONATED BLUE</td>
+                              <td>9</td>
+                              <td>FANCY</td>
+                         </tr>
+                         <tr>
+                              <td>D7302R1847</td>
+                              <td>TREVOR BLUE OXYGENE</td>
+                              <td>RIGID</td>
+                              <td>COTTON</td>
+                              <td>BLUE</td>
+                              <td>12</td>
+                              <td>3/1 Z</td>
+                         </tr>
+                         <tr>
+                              <td>D7464R394</td>
+                              <td>ASHLEY STROMBLUE</td>
+                              <td>RIGID</td>
+                              <td>COTTON</td>
+                              <td>STROMBLUE</td>
+                              <td>5</td>
+                              <td>FANCY</td>
+                         </tr>
+                    </tbody>
+               </table>
+          </div>
+          
+          <div class="material-gallery">
+               <img class="material-thumb" src="1.jpg" alt="Material 1">
+               <img class="material-thumb" src="2.jpg" alt="Material 2">
+               <img class="material-thumb" src="3.jpg" alt="Material 3">
+               <img class="material-thumb" src="5.jpg" alt="Material 5">
+               <img class="material-thumb" src="6.jpg" alt="Material 6">
+               <img class="material-thumb" src="7.jpg" alt="Material 7">
+               <img class="material-thumb" src="8.jpg" alt="Material 8">
+               <img class="material-thumb" src="9.jpg" alt="Material 9">
+               <img class="material-thumb" src="10.jpg" alt="Material 10">
+               <img class="material-thumb" src="11.jpg" alt="Material 11">
+               <img class="material-thumb" src="12.jpg" alt="Material 12">
+               <img class="material-thumb" src="13.jpg" alt="Material 13">
+               <img class="material-thumb" src="14.jpg" alt="Material 14">
+               <img class="material-thumb" src="15.jpg" alt="Material 15">
+               <img class="material-thumb" src="16.jpg" alt="Material 16">
+          </div>
+     </div>
+     
+     <button class="back-button" type="button">↑ Back</button>
+</section>
+
+<section class="project-section" id="project-2">
+     <span class="project-index">02</span>
+     <div class="project-header">
+          <h2 class="project-title">Denim Art Project — Çalık Denim (2018)</h2>
+          <p class="project-subtitle">PERSONNÆ — Celebrating 30 Years with Denim Loves Art</p>
+     </div>
+     <div class="project-content"></div>
+     <button class="back-button" type="button">↑ Back</button>
+</section>
+
+<section class="project-section" id="project-3">
+     <span class="project-index">03</span>
+     <div class="project-header">
+          <h2 class="project-title">Phygital Archive Project — Franca Sozzani’s Couture Archive (2022)</h2>
+          <p class="project-subtitle">Lablaco x NABA x Fondazione Sozzani</p>
+     </div>
+     <div class="project-content"></div>
+     <button class="back-button" type="button">↑ Back</button>
+</section>
+
+<section class="project-section" id="project-4">
+     <span class="project-index">04</span>
+     <div class="project-header">
+          <h2 class="project-title">Menswear Collection (2021)</h2>
+          <p class="project-subtitle">A Candy-Colored Clown They Call the Sandman</p>
+     </div>
+     <div class="project-content"></div>
+     <button class="back-button" type="button">↑ Back</button>
+</section>
+
+<section class="project-section" id="project-5">
+     <span class="project-index">05</span>
+     <div class="project-header">
+          <h2 class="project-title">ATHIB Woven Fabric Design Competition — Woven Fabric Collection (2016)</h2>
+          <p class="project-subtitle">1st Prize — “Skinless”</p>
+     </div>
+     <div class="project-content"></div>
+     <button class="back-button" type="button">↑ Back</button>
+</section>
+
+<section class="project-section" id="project-6">
+     <span class="project-index">06</span>
+     <div class="collection-hero hero-crop">
+          <img src="b1.jpg" alt="Clothing Collection 1">
+     </div>
+     <div class="collection-row">
+          <div class="collection-hero">
+               <img src="b3.jpg" alt="Clothing Collection 3">
+          </div>
+          <div class="collection-hero">
+               <img src="b4.jpg" alt="Clothing Collection 4">
+          </div>
+          <div class="collection-hero">
+               <img src="b6.jpg" alt="Clothing Collection 6">
+          </div>
+          <div class="collection-hero">
+               <img src="b7.jpg" alt="Clothing Collection 7">
+          </div>
+     </div>
+     <div class="collection-row">
+          <div class="collection-hero">
+               <img src="b9.jpg" alt="Clothing Collection 9">
+          </div>
+          <div class="collection-hero">
+               <img src="b8.jpg" alt="Clothing Collection 8">
+          </div>
+          <div class="collection-hero composite-grid">
+               <img src="b10.jpg" alt="Clothing Collection 10">
+               <img src="b11.jpg" alt="Clothing Collection 11">
+               <img src="b12.jpg" alt="Clothing Collection 12">
+               <img src="b13.jpg" alt="Clothing Collection 13">
+          </div>
+          <div class="collection-hero">
+               <img src="b14.jpg" alt="Clothing Collection 14">
+          </div>
+     </div>
+     <div class="collection-row">
+          <div class="collection-hero">
+               <img src="b15.jpg" alt="Clothing Collection 15">
+          </div>
+          <div class="collection-hero">
+               <img src="b16.jpg" alt="Clothing Collection 16">
+          </div>
+          <div class="collection-hero composite-grid-2">
+               <img src="b17.jpg" alt="Clothing Collection 17">
+               <img src="b18.jpg" alt="Clothing Collection 18">
+          </div>
+          <div class="collection-hero composite-grid">
+               <img src="b19.jpg" alt="Clothing Collection 19">
+               <img src="b20.jpg" alt="Clothing Collection 20">
+               <img src="b21.jpg" alt="Clothing Collection 21">
+               <img src="b22.jpg" alt="Clothing Collection 22">
+          </div>
+     </div>
+
+     <!-- ===== LOOK: LOOK2 TEKLİ + LOOK2 SERİSİ + LOOK1 4'lü GRID ===== -->
+     <div class="collection-row">
+          <div class="collection-hero">
+               <img src="LOOK2.jpg" alt="Look 2">
+          </div>
+          <div class="collection-hero composite-grid">
+               <img src="LOOK2-2.jpg" alt="Look 2-2">
+               <img src="LOOK2-3.jpg" alt="Look 2-3">
+               <img src="LOOK2-4.jpg" alt="Look 2-4">
+               <img src="LOOK1.jpg" alt="Look 1">
+          </div>
+     </div>
+
+     <!-- ===== LOOK: LOOK3/LOOK4 SERİSİ + LOOK1-1 4'lü GRID + LOOK-4-1 TEKLİ ===== -->
+     <div class="collection-row">
+          <div class="collection-hero composite-grid">
+               <img src="LOOK3.jpg" alt="Look 3">
+               <img src="LOOK-3-1.jpg" alt="Look 3-1">
+               <img src="LOOK-4.jpg" alt="Look 4">
+               <img src="LOOK1-1.jpg" alt="Look 1-1">
+          </div>
+          <div class="collection-hero">
+               <img src="LOOK-4-1.jpg" alt="Look 4-1">
+          </div>
+     </div>
+
+     <!-- ===== LOOK: LOOK1-2 TEKLİ + LOOK6 4'lü GRID ===== -->
+     <div class="collection-row">
+          <div class="collection-hero">
+               <img src="LOOK1-2.jpg" alt="Look 1-2">
+          </div>
+          <div class="collection-hero composite-grid">
+               <img src="LOOK6-6.jpg" alt="Look 6-6">
+               <img src="LOOK6-3.jpg" alt="Look 6-3">
+               <img src="LOOK6-2.jpg" alt="Look 6-2">
+               <img src="LOOK6-1.jpg" alt="Look 6-1">
+          </div>
+     </div>
+
+     <!-- ===== FINAL: 3 SÜTUN x 2 SATIR GIF (üçlü grup) + altlarında 4'lü küçük thumb ===== -->
+     <div class="final-row">
+          <div class="final-col">
+               <img class="final-gif" src="f-final-1-4.gif" alt="Final 1">
+               <div class="final-thumbs">
+                    <img src="f-final-1-1.jpg" alt="Final 1-1">
+                    <img src="f-final-1-2.jpg" alt="Final 1-2">
+                    <img src="f-final-1-6.jpg" alt="Final 1-6">
+                    <img src="f-final-1-3.jpg" alt="Final 1-3">
+               </div>
+          </div>
+          <div class="final-col">
+               <img class="final-gif" src="f-final-2-1.gif" alt="Final 2">
+               <div class="final-thumbs">
+                    <img src="f-final-2-5.jpg" alt="Final 2-5">
+                    <img src="f-final-2-4.jpg" alt="Final 2-4">
+                    <img src="f-final-2-3.jpg" alt="Final 2-3">
+                    <img src="f-final-2-2.jpg" alt="Final 2-2">
+               </div>
+          </div>
+          <div class="final-col">
+               <img class="final-gif" src="f-final-3-1.gif" alt="Final 3">
+               <div class="final-thumbs">
+                    <img src="f-final-3-6.jpg" alt="Final 3-6">
+                    <img src="f-final-3-5.jpg" alt="Final 3-5">
+                    <img src="f-final-3-4.jpg" alt="Final 3-4">
+                    <img src="f-final-3-2.jpg" alt="Final 3-2">
+               </div>
+          </div>
+          <div class="final-col">
+               <img class="final-gif" src="f-final-4-1.gif" alt="Final 4">
+               <div class="final-thumbs">
+                    <img src="f-final-4-2.jpg" alt="Final 4-2">
+                    <img src="f-final-4-3.jpg" alt="Final 4-3">
+                    <img src="f-final-4-4.jpg" alt="Final 4-4">
+                    <img src="f-final-4-5.jpg" alt="Final 4-5">
+               </div>
+          </div>
+          <div class="final-col">
+               <img class="final-gif" src="f-final-5-1.gif" alt="Final 5">
+               <div class="final-thumbs">
+                    <img src="f-final-5-5.jpg" alt="Final 5-5">
+                    <img src="f-final-5-4.jpg" alt="Final 5-4">
+                    <img src="f-final-5-3.jpg" alt="Final 5-3">
+                    <img src="f-final-5-2.jpg" alt="Final 5-2">
+               </div>
+          </div>
+          <div class="final-col">
+               <img class="final-gif" src="f-final-6-1.gif" alt="Final 6">
+               <div class="final-thumbs">
+                    <img src="f-final-6-5.jpg" alt="Final 6-5">
+                    <img src="f-final-6-4.jpg" alt="Final 6-4">
+                    <img src="f-final-6-3.jpg" alt="Final 6-3">
+                    <img src="f-final-6-2.jpg" alt="Final 6-2">
+               </div>
+          </div>
+     </div>
+
+     <button class="back-button" type="button">↑ Back</button>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="materialLightbox" class="lightbox-overlay">
+     <button class="lightbox-close" type="button" aria-label="Close">×</button>
+     <img id="materialLightboxImg" src="" alt="Material">
+</div>
+
+<script>
+     (function() {
+          const originalTitle = "IMPORTANT CLOTHES — VERY IMPORTANT AND TRULY UNMISSABLE. THEY ARE MAGNIFICENT.";
+          let animatedTitle = originalTitle;
+          setInterval(() => {
+               animatedTitle = animatedTitle.substring(1) + animatedTitle.substring(0, 1);
+               document.title = animatedTitle;
+          }, 250);
+     })();
+
+     const jacket = document.querySelector('#jacket');
+     const pant = document.querySelector('#pant');
+     const rose = document.querySelector('#rose');
+
+     const sync = (source, targets) => {
+          source.addEventListener('camera-change', (event) => {
+               if (event.detail.source === "user-interaction") {
+                    const orbit = source.getCameraOrbit();
+                    targets.forEach(target => {
+                         const targetRadius = target.getCameraOrbit().radius;
+                         target.cameraOrbit = `${orbit.theta}rad ${orbit.phi}rad ${targetRadius}m`;
+                    });
+               }
+          });
+     };
+
+     sync(jacket, [pant, rose]);
+     sync(pant, [jacket, rose]);
+
+     const handleZoomClick = () => {
+          const currentOrbit = jacket.getCameraOrbit();
+          let newRadius = currentOrbit.radius * 0.6;
+          if (newRadius < 0.05) newRadius = 0.05;
+          const targetOrbit = `${currentOrbit.theta}rad ${currentOrbit.phi}rad ${newRadius}m`;
+          jacket.cameraOrbit = targetOrbit;
+          pant.cameraOrbit = targetOrbit;
+          rose.cameraOrbit = `${currentOrbit.theta}rad ${currentOrbit.phi}rad ${newRadius * 1.57}m`;
+     };
+
+     jacket.addEventListener('click', handleZoomClick);
+     pant.addEventListener('click', handleZoomClick);
+
+     window.addEventListener('dblclick', () => {
+          jacket.cameraOrbit = `0deg 75deg 3.5m`;
+          pant.cameraOrbit = `0deg 85deg 3.5m`;
+          rose.cameraOrbit = `0deg 75deg 5.5m`;
+     });
+
+     const aboutWrapper = document.querySelector('.about-wrapper');
+     const contactWrapper = document.querySelector('.contact-wrapper');
+     const aboutLink = document.getElementById('aboutLink');
+     const contactLink = document.getElementById('contactLink');
+
+     aboutLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          aboutWrapper.classList.toggle('touch-open');
+          contactWrapper.classList.remove('touch-open');
+     });
+
+     contactLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          contactWrapper.classList.toggle('touch-open');
+          aboutWrapper.classList.remove('touch-open');
+     });
+
+     document.addEventListener('click', (e) => {
+          if (!aboutWrapper.contains(e.target)) {
+               aboutWrapper.classList.remove('touch-open');
+          }
+          if (!contactWrapper.contains(e.target)) {
+               contactWrapper.classList.remove('touch-open');
+          }
+     });
+
+     /* ===== PROJELERİ AÇ / KAPAT ===== */
+     function closeAllProjects() {
+          document.querySelectorAll('.project-section').forEach(p => {
+               p.classList.remove('active');
+               p.scrollTop = 0;
+          });
+     }
+
+     document.querySelectorAll('.collab-item').forEach(item => {
+          item.addEventListener('click', () => {
+               const targetId = item.dataset.target;
+               const target = document.getElementById(targetId);
+               if (!target) return;
+               closeAllProjects();
+               target.classList.add('active');
+               target.scrollTop = 0;
+
+               // project-6 açıldığında composite hücrelerin aspect-ratio'sunu hesapla
+               if (targetId === 'project-6') {
+                    requestAnimationFrame(syncCompositeHeight);
+                    setTimeout(syncCompositeHeight, 100);
+                    setTimeout(syncCompositeHeight, 400);
+               }
+
+               if (!target.dataset.wheelBound) {
+                    target.dataset.wheelBound = '1';
+                    target.addEventListener('wheel', (e) => {
+                         if (!target.classList.contains('active')) return;
+                         if (target.scrollTop <= 0 && e.deltaY < 0) {
+                              target.classList.remove('active');
+                              target.scrollTop = 0;
+                         }
+                    }, { passive: true });
+               }
+
+               if (!target.dataset.touchBound) {
+                    target.dataset.touchBound = '1';
+                    let touchStartY = 0;
+                    target.addEventListener('touchstart', (e) => {
+                         if (e.touches.length === 1) {
+                              touchStartY = e.touches[0].clientY;
+                         }
+                    }, { passive: true });
+                    target.addEventListener('touchmove', (e) => {
+                         if (!target.classList.contains('active')) return;
+                         if (e.touches.length !== 1) return;
+                         const deltaY = e.touches[0].clientY - touchStartY;
+                         if (target.scrollTop <= 0 && deltaY > 80) {
+                              target.classList.remove('active');
+                              target.scrollTop = 0;
+                              touchStartY = 0;
+                         }
+                    }, { passive: true });
+               }
+          });
+     });
+
+     document.querySelectorAll('.back-button').forEach(btn => {
+          btn.addEventListener('click', () => {
+               const section = btn.closest('.project-section');
+               if (section) {
+                    section.classList.remove('active');
+                    section.scrollTop = 0;
+               }
+          });
+     });
+
+     document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+               closeAllProjects();
+          }
+     });
+
+     document.querySelectorAll('.read-more-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+               const targetId = btn.dataset.target;
+               const target = document.getElementById(targetId);
+               if (!target) return;
+               const isOpen = target.classList.toggle('open');
+               btn.classList.toggle('open', isOpen);
+               const label = btn.querySelector('.label');
+               if (label) label.textContent = isOpen ? 'Read less' : 'Read more';
+          });
+     });
+
+     /* ===== HERO-CROP — HOVER'DA AÇ (tüm section'larda) ===== */
+     document.querySelectorAll('.collection-hero.hero-crop').forEach(cropHero => {
+          const img = cropHero.querySelector('img');
+          if (!img) return;
+          const baseHeight = () => window.innerWidth <= 600 ? 200 : 300;
+
+          const expand = () => {
+               if (img.complete && img.naturalWidth) {
+                    const containerWidth = cropHero.offsetWidth;
+                    const fullHeight = Math.round(containerWidth * img.naturalHeight / img.naturalWidth);
+                    cropHero.style.height = fullHeight + 'px';
+               }
+          };
+
+          const collapse = () => {
+               cropHero.style.height = baseHeight() + 'px';
+          };
+
+          cropHero.addEventListener('mouseenter', expand);
+          cropHero.addEventListener('mouseleave', collapse);
+
+          window.addEventListener('resize', () => {
+               if (cropHero.matches(':hover')) expand();
+               else cropHero.style.height = baseHeight() + 'px';
+          });
+     });
+
+     /* ===== COMPOSITE — kardeş hücrelerle aynı yüksekliğe getir ===== */
+     function syncCompositeHeight() {
+          document.querySelectorAll('.collection-row').forEach(row => {
+               const composites = row.querySelectorAll('.composite-grid, .composite-grid-2');
+               if (!composites.length) return;
+
+               // Reset aspect-ratio and height so we can measure siblings
+               composites.forEach(c => {
+                    c.style.aspectRatio = '';
+                    c.style.height = '';
+               });
+
+               // Find tallest sibling image and use its natural aspect ratio
+               let targetRatio = null;
+               let maxHeight = 0;
+
+               row.querySelectorAll(':scope > .collection-hero:not(.composite-grid):not(.composite-grid-2)').forEach(cell => {
+                    const img = cell.querySelector('img');
+                    if (!img || !img.complete || !img.naturalWidth) return;
+
+                    const cellW = cell.offsetWidth;
+                    if (cellW > 0) {
+                         const h = cellW * (img.naturalHeight / img.naturalWidth);
+                         if (h > maxHeight) {
+                              maxHeight = h;
+                              targetRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+                         }
+                    }
+               });
+
+               // FALLBACK: satırda hiç normal hücre yoksa
+               if (!targetRatio) {
+                    const firstImg = row.querySelector('.composite-grid img, .composite-grid-2 img');
+                    if (firstImg && firstImg.complete && firstImg.naturalWidth) {
+                         targetRatio = `${firstImg.naturalWidth} / ${firstImg.naturalHeight}`;
+                    }
+               }
+
+               if (targetRatio) {
+                    composites.forEach(c => {
+                         c.style.aspectRatio = targetRatio;
+                    });
+               }
+          });
+     }
+
+     // Run after load and on various events
+     window.addEventListener('load', syncCompositeHeight);
+     window.addEventListener('resize', syncCompositeHeight);
+     window.addEventListener('orientationchange', syncCompositeHeight);
+
+     // Try immediately
+     syncCompositeHeight();
+     setTimeout(syncCompositeHeight, 100);
+     setTimeout(syncCompositeHeight, 500);
+     setTimeout(syncCompositeHeight, 1500);
+
+     // On individual image load
+     document.querySelectorAll('.collection-row img').forEach(img => {
+          if (img.complete && img.naturalWidth) {
+               syncCompositeHeight();
+          } else {
+               img.addEventListener('load', syncCompositeHeight);
+          }
+     });
+</script>
+
+<script>
+(function() {
+     document.addEventListener('contextmenu', function(e) {
+          e.preventDefault();
+          return false;
+     });
+
+     document.addEventListener('dragstart', function(e) {
+          if (e.target.tagName === 'IMG') {
+               e.preventDefault();
+               return false;
+          }
+     });
+
+     document.addEventListener('keydown', function(e) {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+               e.preventDefault();
+               return false;
+          }
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'u') {
+               e.preventDefault();
+               return false;
+          }
+          if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'i') {
+               e.preventDefault();
+               return false;
+          }
+          if (e.key === 'F12') {
+               e.preventDefault();
+               return false;
+          }
+          if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'c') {
+               e.preventDefault();
+               return false;
+          }
+     });
+})();
+</script>
+
+<script>
+(function() {
+     const overlay = document.getElementById('materialLightbox');
+     const lightboxImg = document.getElementById('materialLightboxImg');
+     const closeBtn = overlay.querySelector('.lightbox-close');
+
+     // Her project-section için kendi görsel dizisini tut (per-section navigation)
+     let currentCollectionImages = [];
+     let currentCollectionIndex = -1;
+
+     document.querySelectorAll('.project-section').forEach(section => {
+          const images = Array.from(
+               section.querySelectorAll('.collection-row .collection-hero img, .final-thumbs img')
+          );
+          if (!images.length) return;
+
+          images.forEach((img, index) => {
+               img.addEventListener('click', () => {
+                    currentCollectionImages = images;
+                    currentCollectionIndex = index;
+                    lightboxImg.src = img.src;
+                    lightboxImg.alt = img.alt;
+                    overlay.classList.add('active');
+               });
+          });
+     });
+
+     document.querySelectorAll('.material-thumb').forEach(thumb => {
+          thumb.addEventListener('click', () => {
+               currentCollectionImages = [];
+               currentCollectionIndex = -1;
+               lightboxImg.src = thumb.src;
+               lightboxImg.alt = thumb.alt;
+               overlay.classList.add('active');
+          });
+     });
+
+     function closeLightbox() {
+          overlay.classList.remove('active');
+          lightboxImg.src = '';
+          currentCollectionIndex = -1;
+     }
+
+     function showCollectionImage(index) {
+          currentCollectionIndex = index;
+          lightboxImg.src = currentCollectionImages[index].src;
+          lightboxImg.alt = currentCollectionImages[index].alt;
+     }
+
+     overlay.addEventListener('click', (e) => {
+          if (e.target === closeBtn) return;
+
+          if (currentCollectionIndex >= 0 && currentCollectionImages.length > 0) {
+               const rect = overlay.getBoundingClientRect();
+               const x = e.clientX - rect.left;
+               const third = rect.width / 3;
+
+               if (x < third) {
+                    const prev = (currentCollectionIndex - 1 + currentCollectionImages.length) % currentCollectionImages.length;
+                    showCollectionImage(prev);
+               } else if (x > rect.width * 2 / 3) {
+                    const next = (currentCollectionIndex + 1) % currentCollectionImages.length;
+                    showCollectionImage(next);
+               } else {
+                    closeLightbox();
+               }
+          } else {
+               closeLightbox();
+          }
+     });
+
+     closeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          closeLightbox();
+     });
+
+     document.addEventListener('keydown', (e) => {
+          if (!overlay.classList.contains('active')) return;
+
+          if (e.key === 'Escape') {
+               closeLightbox();
+               return;
+          }
+
+          if (currentCollectionIndex >= 0 && currentCollectionImages.length > 0) {
+               if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    const prev = (currentCollectionIndex - 1 + currentCollectionImages.length) % currentCollectionImages.length;
+                    showCollectionImage(prev);
+               } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    const next = (currentCollectionIndex + 1) % currentCollectionImages.length;
+                    showCollectionImage(next);
+               }
+          }
+     });
+})();
+</script>
+</body>
+</html>

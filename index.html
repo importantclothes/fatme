@@ -460,6 +460,11 @@
               cursor: pointer;
           }
 
+          /* 3 SÜTUNLU SATIR — calik-7, calik-6, calik-5 gibi yan yana 3 görsel */
+          .collection-row.three-col {
+              grid-template-columns: repeat(3, 1fr);
+          }
+
           /* ===== COMPOSITE GRID — 4 görsel tek hücrede 2x2 ===== */
           .collection-row .collection-hero.composite-grid {
               display: grid;
@@ -1044,6 +1049,18 @@
           </div>
           <div class="collection-hero">
                <img src="calik-4.jpg" alt="Çalık Denim - 4">
+          </div>
+     </div>
+     
+     <div class="collection-row three-col">
+          <div class="collection-hero">
+               <img src="calik-7.jpg" alt="Çalık Denim - 7">
+          </div>
+          <div class="collection-hero">
+               <img src="calik-6.jpg" alt="Çalık Denim - 6">
+          </div>
+          <div class="collection-hero">
+               <img src="calik-5.jpg" alt="Çalık Denim - 5">
           </div>
      </div>
      

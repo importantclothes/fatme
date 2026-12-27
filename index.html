@@ -460,7 +460,7 @@
               cursor: pointer;
           }
 
-          /* 3 SÜTUNLU SATIR — calik-7, calik-6, calik-5 gibi yan yana 3 görsel */
+          /* 3 SÜTUNLU SATIR */
           .collection-row.three-col {
               grid-template-columns: repeat(3, 1fr);
           }
@@ -483,7 +483,7 @@
               cursor: pointer;
           }
 
-          /* ===== COMPOSITE GRID — 2 görsel tek hücrede 1x2 (YAN YANA) ===== */
+          /* ===== COMPOSITE GRID — 2 görsel tek hücrede 1x2 ===== */
           .collection-row .collection-hero.composite-grid-2 {
               display: grid;
               grid-template-columns: 1fr 1fr;
@@ -501,7 +501,7 @@
               cursor: pointer;
           }
 
-          /* ===== FINAL ROW — 3 SÜTUN x 2 SATIR GIF (üçlü grup) + küçük thumb'lar ===== */
+          /* ===== FINAL ROW — 3 SÜTUN x 2 SATIR GIF + küçük thumb'lar ===== */
           .final-row {
               display: grid;
               grid-template-columns: repeat(3, 1fr);
@@ -545,7 +545,6 @@
               transform: scale(1.6);
               z-index: 30;
           }
-          /* Light blue tint overlay on final GIFs */
           .final-col::after {
               content: '';
               position: absolute;
@@ -555,13 +554,12 @@
               z-index: 2;
           }
 
-          /* ===== PROJECT-1 ÇALIK DATA (table + material gallery) ===== */
+          /* ===== PROJECT-1 ÇALIK DATA ===== */
           #project-1 .calik-data {
               padding: 0 40px;
               margin: 0;
               width: 100%;
           }
-          /* FABRIC & MATERIALS başlığı */
           .calik-data-title {
               font-family: 'IBM Plex Mono', 'ABC Diatype Mono', 'Courier New', Courier, monospace;
               font-weight: 600;
@@ -582,7 +580,6 @@
           .collection-hero img:hover {
               filter: brightness(1.08);
           }
-          /* Çok çok açık mavi tint overlay — siyah filtre yerine */
           .collection-hero::after {
               content: '';
               position: absolute;
@@ -591,7 +588,7 @@
               pointer-events: none;
               z-index: 2;
           }
-          /* İlk kapak (project-1) — filtre yok, orijinal haliyle */
+          /* İlk kapak (project-1) — filtre yok */
           #project-1 .collection-hero.hero-crop::after {
               display: none;
           }
@@ -681,8 +678,8 @@
               cursor: pointer;
               display: block;
               background: rgba(26, 43, 74, 0.05);
-              /* Çok az açık mavi filtre */
-              filter: sepia(0.28) hue-rotate(175deg) saturate(1.15) brightness(1.02);
+              /* Hafif MAVİ filtre — turuncu değil */
+              filter: sepia(0.18) hue-rotate(185deg) saturate(1.25) brightness(1.03);
               transition: filter 0.3s ease, opacity 0.2s ease;
           }
           .material-thumb:hover {
@@ -1052,18 +1049,6 @@
           </div>
      </div>
      
-     <div class="collection-row three-col">
-          <div class="collection-hero">
-               <img src="calik-7.jpg" alt="Çalık Denim - 7">
-          </div>
-          <div class="collection-hero">
-               <img src="calik-6.jpg" alt="Çalık Denim - 6">
-          </div>
-          <div class="collection-hero">
-               <img src="calik-5.jpg" alt="Çalık Denim - 5">
-          </div>
-     </div>
-     
      <div class="calik-data">
           <h3 class="calik-data-title">Fabric &amp; Materials</h3>
           <div class="fabric-table-wrap">
@@ -1220,6 +1205,19 @@
           </div>
      </div>
      
+     <!-- ===== YENİ: calik-7, calik-6, calik-5 (materyal içeriğinden sonra, 3 sütun) ===== -->
+     <div class="collection-row three-col">
+          <div class="collection-hero">
+               <img src="calik%20-%207.jpg" alt="Çalık Denim - 7">
+          </div>
+          <div class="collection-hero">
+               <img src="calik%20-%206.jpg" alt="Çalık Denim - 6">
+          </div>
+          <div class="collection-hero">
+               <img src="calik%20-%205.jpg" alt="Çalık Denim - 5">
+          </div>
+     </div>
+     
      <button class="back-button" type="button">↑ Back</button>
 </section>
 
@@ -1357,7 +1355,7 @@
           </div>
      </div>
 
-     <!-- ===== FINAL: 3 SÜTUN x 2 SATIR GIF (üçlü grup) + altlarında 4'lü küçük thumb ===== -->
+     <!-- ===== FINAL: 3 SÜTUN x 2 SATIR GIF + küçük thumb'lar ===== -->
      <div class="final-row">
           <div class="final-col">
                <img class="final-gif" src="f-final-1-4.gif" alt="Final 1">
@@ -1515,7 +1513,6 @@
                target.classList.add('active');
                target.scrollTop = 0;
 
-               // project-6 açıldığında composite hücrelerin aspect-ratio'sunu hesapla
                if (targetId === 'project-6') {
                     requestAnimationFrame(syncCompositeHeight);
                     setTimeout(syncCompositeHeight, 100);
@@ -1583,7 +1580,7 @@
           });
      });
 
-     /* ===== HERO-CROP — HOVER'DA AÇ (tüm section'larda) ===== */
+     /* ===== HERO-CROP — HOVER'DA AÇ ===== */
      document.querySelectorAll('.collection-hero.hero-crop').forEach(cropHero => {
           const img = cropHero.querySelector('img');
           if (!img) return;
@@ -1616,13 +1613,11 @@
                const composites = row.querySelectorAll('.composite-grid, .composite-grid-2');
                if (!composites.length) return;
 
-               // Reset aspect-ratio and height so we can measure siblings
                composites.forEach(c => {
                     c.style.aspectRatio = '';
                     c.style.height = '';
                });
 
-               // Find tallest sibling image and use its natural aspect ratio
                let targetRatio = null;
                let maxHeight = 0;
 
@@ -1640,7 +1635,6 @@
                     }
                });
 
-               // FALLBACK: satırda hiç normal hücre yoksa
                if (!targetRatio) {
                     const firstImg = row.querySelector('.composite-grid img, .composite-grid-2 img');
                     if (firstImg && firstImg.complete && firstImg.naturalWidth) {
@@ -1656,18 +1650,15 @@
           });
      }
 
-     // Run after load and on various events
      window.addEventListener('load', syncCompositeHeight);
      window.addEventListener('resize', syncCompositeHeight);
      window.addEventListener('orientationchange', syncCompositeHeight);
 
-     // Try immediately
      syncCompositeHeight();
      setTimeout(syncCompositeHeight, 100);
      setTimeout(syncCompositeHeight, 500);
      setTimeout(syncCompositeHeight, 1500);
 
-     // On individual image load
      document.querySelectorAll('.collection-row img').forEach(img => {
           if (img.complete && img.naturalWidth) {
                syncCompositeHeight();
@@ -1722,7 +1713,6 @@
      const lightboxImg = document.getElementById('materialLightboxImg');
      const closeBtn = overlay.querySelector('.lightbox-close');
 
-     // Her project-section için kendi görsel dizisini tut (per-section navigation)
      let currentCollectionImages = [];
      let currentCollectionIndex = -1;
 

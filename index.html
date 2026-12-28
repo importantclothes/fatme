@@ -465,16 +465,23 @@
               grid-template-columns: repeat(3, 1fr);
           }
 
-          /* ===== LOOKS ROW — tek sütun (tam genişlik composite) ===== */
-          .collection-row.looks-row {
+          /* ===== LOOKS / CAMPAIGN SINGLE-COLUMN ROW ===== */
+          .collection-row.looks-row,
+          .collection-row.campaign-row {
               grid-template-columns: 1fr;
           }
+
+          /* ===== LOOKS COMPOSITE — 3x2 grid, 2148×1598 oranı, 0 boşluk ===== */
           .collection-row.looks-row .collection-hero.composite-grid-looks {
               display: grid;
               grid-template-columns: repeat(3, 1fr);
               grid-template-rows: repeat(2, 1fr);
               gap: 0;
-              aspect-ratio: 3 / 2;
+              width: 100%;
+              aspect-ratio: 2148 / 1598;
+              background: #000;
+              position: relative;
+              overflow: hidden;
           }
           .collection-row.looks-row .collection-hero.composite-grid-looks img {
               width: 100%;
@@ -485,6 +492,33 @@
               min-height: 0;
               display: block;
               cursor: pointer;
+          }
+
+          /* ===== CAMPAIGN COMPOSITE — 4'lü yanyana, 2148×1598 oranı, 0 boşluk ===== */
+          .collection-row.campaign-row .collection-hero.composite-grid-campaign {
+              display: grid;
+              grid-template-columns: repeat(4, 1fr);
+              grid-template-rows: 1fr;
+              gap: 0;
+              width: 100%;
+              aspect-ratio: 2148 / 1598;
+              background: #000;
+              position: relative;
+              overflow: hidden;
+          }
+          .collection-row.campaign-row .collection-hero.composite-grid-campaign img {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center;
+              min-width: 0;
+              min-height: 0;
+              display: block;
+              cursor: pointer;
+          }
+          /* Son grup 3 görsel — 3 sütun */
+          .collection-row.campaign-row .collection-hero.composite-grid-campaign.three-col {
+              grid-template-columns: repeat(3, 1fr);
           }
 
           /* ===== COMPOSITE GRID — 4 görsel tek hücrede 2x2 ===== */
@@ -1343,7 +1377,7 @@
           </div>
      </div>
      
-     <!-- ===== LOOKS — 6 görsel tek composite, cover boyutunda, 0 boşluk ===== -->
+     <!-- ===== LOOKS — 6 görsel tek composite, 2148×1598 oranı, 0 boşluk ===== -->
      <div class="calik-data">
           <h3 class="calik-data-title">Looks</h3>
      </div>
@@ -1358,68 +1392,46 @@
           </div>
      </div>
      
-     <!-- ===== CAMPAIGN — c-15 → c-1 sırayla, 2 sütun ===== -->
+     <!-- ===== CAMPAIGN — c-15 → c-1, 4'lü composite'ler ===== -->
      <div class="calik-data">
           <h3 class="calik-data-title">Campaign</h3>
      </div>
-     <div class="collection-row">
-          <div class="collection-hero">
+     
+     <!-- Composite 1: c-15, c-14, c-13, c-12 -->
+     <div class="collection-row campaign-row">
+          <div class="collection-hero composite-grid-campaign">
                <img src="c-%2015.jpg" alt="Çalık Denim - Campaign 15">
-          </div>
-          <div class="collection-hero">
                <img src="c-%2014.jpg" alt="Çalık Denim - Campaign 14">
-          </div>
-     </div>
-     <div class="collection-row">
-          <div class="collection-hero">
                <img src="c-%2013.jpg" alt="Çalık Denim - Campaign 13">
-          </div>
-          <div class="collection-hero">
                <img src="c-%2012.jpg" alt="Çalık Denim - Campaign 12">
           </div>
      </div>
-     <div class="collection-row">
-          <div class="collection-hero">
+     
+     <!-- Composite 2: c-11, c-10, c-9, c-8 -->
+     <div class="collection-row campaign-row">
+          <div class="collection-hero composite-grid-campaign">
                <img src="c-%2011.jpg" alt="Çalık Denim - Campaign 11">
-          </div>
-          <div class="collection-hero">
                <img src="c-%2010.jpg" alt="Çalık Denim - Campaign 10">
-          </div>
-     </div>
-     <div class="collection-row">
-          <div class="collection-hero">
                <img src="c-%209.jpg" alt="Çalık Denim - Campaign 9">
-          </div>
-          <div class="collection-hero">
                <img src="c-%208.jpg" alt="Çalık Denim - Campaign 8">
           </div>
      </div>
-     <div class="collection-row">
-          <div class="collection-hero">
+     
+     <!-- Composite 3: c-7, c-6, c-5, c-4 -->
+     <div class="collection-row campaign-row">
+          <div class="collection-hero composite-grid-campaign">
                <img src="c-%207.jpg" alt="Çalık Denim - Campaign 7">
-          </div>
-          <div class="collection-hero">
                <img src="c-%206.jpg" alt="Çalık Denim - Campaign 6">
-          </div>
-     </div>
-     <div class="collection-row">
-          <div class="collection-hero">
                <img src="c-%205.jpg" alt="Çalık Denim - Campaign 5">
-          </div>
-          <div class="collection-hero">
                <img src="c-%204.jpg" alt="Çalık Denim - Campaign 4">
           </div>
      </div>
-     <div class="collection-row">
-          <div class="collection-hero">
+     
+     <!-- Composite 4: c-3, c-2, c-1 (3 görsel, 3 sütun) -->
+     <div class="collection-row campaign-row">
+          <div class="collection-hero composite-grid-campaign three-col">
                <img src="c-%203.jpg" alt="Çalık Denim - Campaign 3">
-          </div>
-          <div class="collection-hero">
                <img src="c-%202.jpg" alt="Çalık Denim - Campaign 2">
-          </div>
-     </div>
-     <div class="collection-row">
-          <div class="collection-hero">
                <img src="c-%201.jpg" alt="Çalık Denim - Campaign 1">
           </div>
      </div>
@@ -1762,327 +1774,4 @@
      });
 
      document.querySelectorAll('.back-button').forEach(btn => {
-          btn.addEventListener('click', () => {
-               const section = btn.closest('.project-section');
-               if (section) {
-                    section.classList.remove('active');
-                    section.scrollTop = 0;
-               }
-          });
-     });
-
-     document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') {
-               closeAllProjects();
-          }
-     });
-
-     document.querySelectorAll('.read-more-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-               const targetId = btn.dataset.target;
-               const target = document.getElementById(targetId);
-               if (!target) return;
-               const isOpen = target.classList.toggle('open');
-               btn.classList.toggle('open', isOpen);
-               const label = btn.querySelector('.label');
-               if (label) label.textContent = isOpen ? 'Read less' : 'Read more';
-          });
-     });
-
-     /* ===== HERO-CROP — HOVER'DA AÇ ===== */
-     document.querySelectorAll('.collection-hero.hero-crop').forEach(cropHero => {
-          const img = cropHero.querySelector('img');
-          if (!img) return;
-          const baseHeight = () => window.innerWidth <= 600 ? 200 : 300;
-
-          const expand = () => {
-               if (img.complete && img.naturalWidth) {
-                    const containerWidth = cropHero.offsetWidth;
-                    const fullHeight = Math.round(containerWidth * img.naturalHeight / img.naturalWidth);
-                    cropHero.style.height = fullHeight + 'px';
-               }
-          };
-
-          const collapse = () => {
-               cropHero.style.height = baseHeight() + 'px';
-          };
-
-          cropHero.addEventListener('mouseenter', expand);
-          cropHero.addEventListener('mouseleave', collapse);
-
-          window.addEventListener('resize', () => {
-               if (cropHero.matches(':hover')) expand();
-               else cropHero.style.height = baseHeight() + 'px';
-          });
-     });
-
-     /* ===== COMPOSITE — kardeş hücrelerle aynı yüksekliğe getir ===== */
-     function syncCompositeHeight() {
-          document.querySelectorAll('.collection-row').forEach(row => {
-               // LOOKS ROW: cover görseliyle aynı boyut — calik1.jpg referans
-               if (row.classList.contains('looks-row')) {
-                    const refImg = document.querySelector('img[src="calik1.jpg"]');
-                    if (refImg && refImg.complete && refImg.naturalWidth) {
-                         row.querySelectorAll('.composite-grid-looks').forEach(c => {
-                              c.style.aspectRatio = `${refImg.naturalWidth} / ${refImg.naturalHeight}`;
-                         });
-                    }
-                    return;
-               }
-
-               // Materyal satırını atla — kare hücreler kendi boyutunu belirliyor
-               if (row.classList.contains('material-row')) return;
-
-               const composites = row.querySelectorAll('.composite-grid, .composite-grid-2, .composite-grid-6');
-               if (!composites.length) return;
-
-               composites.forEach(c => {
-                    c.style.aspectRatio = '';
-                    c.style.height = '';
-               });
-
-               let targetRatio = null;
-               let maxHeight = 0;
-
-               row.querySelectorAll(':scope > .collection-hero:not(.composite-grid):not(.composite-grid-2):not(.composite-grid-6)').forEach(cell => {
-                    const img = cell.querySelector('img');
-                    if (!img || !img.complete || !img.naturalWidth) return;
-
-                    const cellW = cell.offsetWidth;
-                    if (cellW > 0) {
-                         const h = cellW * (img.naturalHeight / img.naturalWidth);
-                         if (h > maxHeight) {
-                              maxHeight = h;
-                              targetRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
-                         }
-                    }
-               });
-
-               if (!targetRatio) {
-                    const firstImg = row.querySelector('.composite-grid img, .composite-grid-2 img, .composite-grid-6 img');
-                    if (firstImg && firstImg.complete && firstImg.naturalWidth) {
-                         targetRatio = `${firstImg.naturalWidth} / ${firstImg.naturalHeight}`;
-                    }
-               }
-
-               if (targetRatio) {
-                    composites.forEach(c => {
-                         c.style.aspectRatio = targetRatio;
-                    });
-               }
-          });
-     }
-
-     window.addEventListener('load', syncCompositeHeight);
-     window.addEventListener('resize', syncCompositeHeight);
-     window.addEventListener('orientationchange', syncCompositeHeight);
-
-     syncCompositeHeight();
-     setTimeout(syncCompositeHeight, 100);
-     setTimeout(syncCompositeHeight, 500);
-     setTimeout(syncCompositeHeight, 1500);
-
-     document.querySelectorAll('.collection-row img').forEach(img => {
-          if (img.complete && img.naturalWidth) {
-               syncCompositeHeight();
-          } else {
-               img.addEventListener('load', syncCompositeHeight);
-          }
-     });
-
-     // Cover görseli yüklenince looks composite'i de senkronize et
-     const coverImg = document.querySelector('img[src="calik1.jpg"]');
-     if (coverImg) {
-          if (coverImg.complete && coverImg.naturalWidth) {
-               syncCompositeHeight();
-          } else {
-               coverImg.addEventListener('load', syncCompositeHeight);
-          }
-     }
-
-     /* ===== KOLAJMOSTRO BÜYÜTEÇ EFEKTİ ===== */
-     function initMagnifier() {
-          const img = document.getElementById('kolajMostro');
-          const lens = document.getElementById('zoomLens');
-          if (!img || !lens) return;
-          if (img.dataset.magnifierReady) return;
-          img.dataset.magnifierReady = '1';
-
-          const zoom = 2.5;
-          let rect = null;
-
-          function updateLens(e) {
-               if (!rect) rect = img.getBoundingClientRect();
-               const x = e.clientX - rect.left;
-               const y = e.clientY - rect.top;
-
-               if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
-                    lens.style.display = 'none';
-                    return;
-               }
-
-               lens.style.display = 'block';
-               lens.style.left = (e.clientX - lens.offsetWidth / 2) + 'px';
-               lens.style.top = (e.clientY - lens.offsetHeight / 2) + 'px';
-               lens.style.backgroundImage = `url("${img.src}")`;
-               lens.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
-               lens.style.backgroundPosition = `${-x * zoom + lens.offsetWidth / 2}px ${-y * zoom + lens.offsetHeight / 2}px`;
-          }
-
-          img.addEventListener('mouseenter', () => {
-               rect = img.getBoundingClientRect();
-          });
-          img.addEventListener('mousemove', updateLens);
-          img.addEventListener('mouseleave', () => {
-               lens.style.display = 'none';
-          });
-
-          window.addEventListener('resize', () => {
-               rect = img.getBoundingClientRect();
-          });
-          window.addEventListener('scroll', () => {
-               rect = img.getBoundingClientRect();
-          }, { passive: true });
-     }
-
-     // Proje açıldığında büyüteci başlat
-     document.querySelectorAll('.collab-item').forEach(item => {
-          item.addEventListener('click', () => {
-               setTimeout(initMagnifier, 150);
-          });
-     });
-
-     // Sayfa yüklendiğinde de dene (kolajmostro zaten varsa)
-     window.addEventListener('load', () => {
-          setTimeout(initMagnifier, 200);
-     });
-</script>
-
-<script>
-(function() {
-     document.addEventListener('contextmenu', function(e) {
-          e.preventDefault();
-          return false;
-     });
-
-     document.addEventListener('dragstart', function(e) {
-          if (e.target.tagName === 'IMG') {
-               e.preventDefault();
-               return false;
-          }
-     });
-
-     document.addEventListener('keydown', function(e) {
-          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
-               e.preventDefault();
-               return false;
-          }
-          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'u') {
-               e.preventDefault();
-               return false;
-          }
-          if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'i') {
-               e.preventDefault();
-               return false;
-          }
-          if (e.key === 'F12') {
-               e.preventDefault();
-               return false;
-          }
-          if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'c') {
-               e.preventDefault();
-               return false;
-          }
-     });
-})();
-</script>
-
-<script>
-(function() {
-     const overlay = document.getElementById('materialLightbox');
-     const lightboxImg = document.getElementById('materialLightboxImg');
-     const closeBtn = overlay.querySelector('.lightbox-close');
-
-     let currentCollectionImages = [];
-     let currentCollectionIndex = -1;
-
-     document.querySelectorAll('.project-section').forEach(section => {
-          const images = Array.from(
-               section.querySelectorAll('.collection-row .collection-hero img, .final-thumbs img')
-          );
-          if (!images.length) return;
-
-          images.forEach((img, index) => {
-               img.addEventListener('click', () => {
-                    currentCollectionImages = images;
-                    currentCollectionIndex = index;
-                    lightboxImg.src = img.src;
-                    lightboxImg.alt = img.alt;
-                    overlay.classList.add('active');
-               });
-          });
-     });
-
-     function closeLightbox() {
-          overlay.classList.remove('active');
-          lightboxImg.src = '';
-          currentCollectionIndex = -1;
-     }
-
-     function showCollectionImage(index) {
-          currentCollectionIndex = index;
-          lightboxImg.src = currentCollectionImages[index].src;
-          lightboxImg.alt = currentCollectionImages[index].alt;
-     }
-
-     overlay.addEventListener('click', (e) => {
-          if (e.target === closeBtn) return;
-
-          if (currentCollectionIndex >= 0 && currentCollectionImages.length > 0) {
-               const rect = overlay.getBoundingClientRect();
-               const x = e.clientX - rect.left;
-               const third = rect.width / 3;
-
-               if (x < third) {
-                    const prev = (currentCollectionIndex - 1 + currentCollectionImages.length) % currentCollectionImages.length;
-                    showCollectionImage(prev);
-               } else if (x > rect.width * 2 / 3) {
-                    const next = (currentCollectionIndex + 1) % currentCollectionImages.length;
-                    showCollectionImage(next);
-               } else {
-                    closeLightbox();
-               }
-          } else {
-               closeLightbox();
-          }
-     });
-
-     closeBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          closeLightbox();
-     });
-
-     document.addEventListener('keydown', (e) => {
-          if (!overlay.classList.contains('active')) return;
-
-          if (e.key === 'Escape') {
-               closeLightbox();
-               return;
-          }
-
-          if (currentCollectionIndex >= 0 && currentCollectionImages.length > 0) {
-               if (e.key === 'ArrowLeft') {
-                    e.preventDefault();
-                    const prev = (currentCollectionIndex - 1 + currentCollectionImages.length) % currentCollectionImages.length;
-                    showCollectionImage(prev);
-               } else if (e.key === 'ArrowRight') {
-                    e.preventDefault();
-                    const next = (currentCollectionIndex + 1) % currentCollectionImages.length;
-                    showCollectionImage(next);
-               }
-          }
-     });
-})();
-</script>
-</body>
-</html>
+          btn.addEventListener('

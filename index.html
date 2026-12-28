@@ -465,7 +465,7 @@
               grid-template-columns: repeat(3, 1fr);
           }
 
-          /* ===== LOOKS CAROUSEL ===== */
+          /* ===== LOOKS CAROUSEL — doğal oran, kırpma yok, 3 sığar ===== */
           .collection-row.looks-row {
               grid-template-columns: 1fr;
               align-items: stretch;
@@ -484,23 +484,20 @@
               -webkit-overflow-scrolling: touch;
               scrollbar-width: none;
               -ms-overflow-style: none;
+              align-items: flex-start;
           }
           .looks-carousel::-webkit-scrollbar {
               display: none;
           }
           .looks-slide {
               flex: 0 0 calc((100% - 16px) / 3);
-              aspect-ratio: 3 / 4;
               scroll-snap-align: start;
               position: relative;
               overflow: hidden;
-              background: #000;
           }
           .looks-slide img {
               width: 100%;
-              height: 100%;
-              object-fit: contain;
-              object-position: center;
+              height: auto;
               display: block;
               cursor: pointer;
               transition: filter 0.4s ease;
@@ -568,6 +565,10 @@
               min-height: 0;
               display: block;
               cursor: pointer;
+          }
+          /* c- 4'lü composite'ler — çok az boşluk (ana 6px'ten az) */
+          #project-1 .collection-row .collection-hero.composite-grid {
+              gap: 2px;
           }
 
           /* ===== COMPOSITE GRID — 2 görsel tek hücrede 1x2 ===== */
@@ -1417,7 +1418,7 @@
           </div>
      </div>
      
-     <!-- ===== LOOKS — YATAY CAROUSEL, 3 sığar, oklarla gezilir, kırpma yok ===== -->
+     <!-- ===== LOOKS — YATAY CAROUSEL, 3 sığar, oklarla gezilir, kırpma yok, doğal oran ===== -->
      <div class="collection-row looks-row">
           <div class="looks-carousel-wrap">
                <button class="looks-arrow looks-arrow-left" id="looksArrowLeft" type="button" aria-label="Previous look">‹</button>
@@ -1445,7 +1446,7 @@
           </div>
      </div>
      
-     <!-- ===== c- GÖRSELLER — 4'lü composite hücreler, 2 sütun yanyana ===== -->
+     <!-- ===== c- GÖRSELLER — 4'lü composite hücreler, 2 sütun yanyana, 2px aralık ===== -->
      <div class="collection-row">
           <div class="collection-hero composite-grid">
                <img src="c-%201.jpg" alt="Çalık Denim - c 1">
@@ -1901,10 +1902,7 @@
      /* ===== COMPOSITE — kardeş hücrelerle aynı yüksekliğe getir ===== */
      function syncCompositeHeight() {
           document.querySelectorAll('.collection-row').forEach(row => {
-               // LOOKS ROW: carousel, not composites
                if (row.classList.contains('looks-row')) return;
-
-               // MATERYAL ROW: skip (square cells)
                if (row.classList.contains('material-row')) return;
 
                const composites = row.querySelectorAll('.composite-grid, .composite-grid-2, .composite-grid-6');

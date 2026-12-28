@@ -469,31 +469,97 @@
           .collection-row.full-width-row {
               grid-template-columns: 1fr;
           }
-          /* 4-up full-width → aspect-ratio 4:1 */
           .collection-row.full-width-row .collection-hero.composite-grid-4up {
               aspect-ratio: 4 / 1;
           }
-          /* 3-up full-width → aspect-ratio 3:1 */
           .collection-row.full-width-row .collection-hero.composite-grid-4up.composite-grid-3up {
               aspect-ratio: 3 / 1;
           }
 
-          /* ===== LOOKS COMPOSITE — 6 görsel 3x2, boşluksuz ===== */
-          .collection-row .collection-hero.composite-grid-looks {
-              display: grid;
-              grid-template-columns: repeat(3, 1fr);
-              grid-template-rows: repeat(2, 1fr);
-              gap: 0;
+          /* ===== LOOKS CAROUSEL ===== */
+          .collection-row.looks-row {
+              grid-template-columns: 1fr;
+              align-items: stretch;
           }
-          .collection-row .collection-hero.composite-grid-looks img {
+          .looks-carousel-wrap {
+              position: relative;
+              width: 100%;
+              overflow: hidden;
+          }
+          .looks-carousel {
+              display: flex;
+              gap: 6px;
+              overflow-x: auto;
+              scroll-snap-type: x mandatory;
+              scroll-behavior: smooth;
+              -webkit-overflow-scrolling: touch;
+              scrollbar-width: none;
+              -ms-overflow-style: none;
+          }
+          .looks-carousel::-webkit-scrollbar {
+              display: none;
+          }
+          .looks-slide {
+              flex: 0 0 calc(50% - 3px);
+              scroll-snap-align: start;
+              position: relative;
+              overflow: hidden;
+              background: #000;
+          }
+          .looks-slide img {
               width: 100%;
               height: 100%;
               object-fit: cover;
               object-position: center;
-              min-width: 0;
-              min-height: 0;
               display: block;
               cursor: pointer;
+              transition: filter 0.4s ease;
+          }
+          .looks-slide img:hover {
+              filter: brightness(1.08);
+          }
+          .looks-slide::after {
+              content: '';
+              position: absolute;
+              inset: 0;
+              background: rgba(200, 230, 255, 0.08);
+              pointer-events: none;
+              z-index: 2;
+          }
+          .looks-arrow {
+              position: absolute;
+              top: 50%;
+              transform: translateY(-50%);
+              background: rgba(255, 255, 255, 0.94);
+              border: 1px solid rgba(26, 43, 74, 0.2);
+              color: #0f1e3d;
+              width: 44px;
+              height: 44px;
+              cursor: pointer;
+              z-index: 10;
+              font-size: 24px;
+              line-height: 1;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              transition: all 0.2s;
+              font-family: 'IBM Plex Mono', monospace;
+              padding: 0;
+          }
+          .looks-arrow:hover {
+              background: #0f1e3d;
+              color: #ffffff;
+          }
+          .looks-arrow:disabled {
+              opacity: 0.25;
+              cursor: default;
+              pointer-events: none;
+          }
+          .looks-arrow-left {
+              left: 10px;
+          }
+          .looks-arrow-right {
+              right: 10px;
           }
 
           /* ===== COMPOSITE GRID — 4 görsel yan yana ===== */
@@ -586,7 +652,6 @@
               display: block;
               cursor: pointer;
           }
-          /* Materyal satırındaki hücrelerin genişliğini daralt */
           .collection-row.material-row {
               gap: 20px 16px;
           }
@@ -743,11 +808,9 @@
               pointer-events: none;
               z-index: 2;
           }
-          /* İlk kapak (project-1) — filtre yok */
           #project-1 .collection-hero.hero-crop::after {
               display: none;
           }
-          /* Materyal composite'leri — filtre yok, tamamen orijinal */
           .collection-hero.material-composite::after {
               display: none;
           }
@@ -1021,6 +1084,15 @@
               .calik-data-title {
                   font-size: 10px;
                   letter-spacing: 1.5px;
+              }
+
+              .looks-slide {
+                  flex: 0 0 calc(100% - 0px);
+              }
+              .looks-arrow {
+                  width: 36px;
+                  height: 36px;
+                  font-size: 18px;
               }
 
               .fabric-table-section {
@@ -1373,48 +1445,67 @@
           </div>
      </div>
      
-     <!-- ===== LOOKS + c- yan yana (looks-row) ===== -->
+     <!-- ===== LOOKS — YATAY CAROUSEL, calik-1 boyutunda, oklarla gezilebilir ===== -->
      <div class="collection-row looks-row">
-          <div class="collection-hero composite-grid-looks">
-               <img src="calik%20-%20look%20-%201.jpg" alt="Çalık Denim - Look 1">
-               <img src="calik%20-%20look%20-%202.jpg" alt="Çalık Denim - Look 2">
-               <img src="calik%20-%20look%20-%203.jpg" alt="Çalık Denim - Look 3">
-               <img src="calik%20-%20look%20-%204.jpg" alt="Çalık Denim - Look 4">
-               <img src="calik%20-%20look%20-%205.jpg" alt="Çalık Denim - Look 5">
-               <img src="calik%20-%20look%20-%206.jpg" alt="Çalık Denim - Look 6">
-          </div>
-          <div class="collection-hero composite-grid">
-               <img src="c-%2015.jpg" alt="Çalık Denim - Campaign 15">
-               <img src="c-%2014.jpg" alt="Çalık Denim - Campaign 14">
-               <img src="c-%2013.jpg" alt="Çalık Denim - Campaign 13">
-               <img src="c-%2012.jpg" alt="Çalık Denim - Campaign 12">
+          <div class="looks-carousel-wrap">
+               <button class="looks-arrow looks-arrow-left" id="looksArrowLeft" type="button" aria-label="Previous look">‹</button>
+               <div class="looks-carousel" id="looksCarousel">
+                    <div class="looks-slide">
+                         <img src="calik%20-%20look%20-%201.jpg" alt="Çalık Denim - Look 1">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="calik%20-%20look%20-%202.jpg" alt="Çalık Denim - Look 2">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="calik%20-%20look%20-%203.jpg" alt="Çalık Denim - Look 3">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="calik%20-%20look%20-%204.jpg" alt="Çalık Denim - Look 4">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="calik%20-%20look%20-%205.jpg" alt="Çalık Denim - Look 5">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="calik%20-%20look%20-%206.jpg" alt="Çalık Denim - Look 6">
+                    </div>
+               </div>
+               <button class="looks-arrow looks-arrow-right" id="looksArrowRight" type="button" aria-label="Next look">›</button>
           </div>
      </div>
      
-     <!-- ===== FULL-WIDTH 4-UP (sayfayı 4'e böl) ===== -->
+     <!-- ===== c- GÖRSELLER — 4'LÜ, c-1'den c-15'e, sayfa 4'e bölünmüş ===== -->
      <div class="collection-row full-width-row">
           <div class="collection-hero composite-grid-4up">
-               <img src="c-%2011.jpg" alt="Çalık Denim - Campaign 11">
-               <img src="c-%2010.jpg" alt="Çalık Denim - Campaign 10">
-               <img src="c-%209.jpg" alt="Çalık Denim - Campaign 9">
-               <img src="c-%208.jpg" alt="Çalık Denim - Campaign 8">
+               <img src="c-%201.jpg" alt="Çalık Denim - c 1">
+               <img src="c-%202.jpg" alt="Çalık Denim - c 2">
+               <img src="c-%203.jpg" alt="Çalık Denim - c 3">
+               <img src="c-%204.jpg" alt="Çalık Denim - c 4">
           </div>
      </div>
      
      <div class="collection-row full-width-row">
           <div class="collection-hero composite-grid-4up">
-               <img src="c-%207.jpg" alt="Çalık Denim - Campaign 7">
-               <img src="c-%206.jpg" alt="Çalık Denim - Campaign 6">
-               <img src="c-%205.jpg" alt="Çalık Denim - Campaign 5">
-               <img src="c-%204.jpg" alt="Çalık Denim - Campaign 4">
+               <img src="c-%205.jpg" alt="Çalık Denim - c 5">
+               <img src="c-%206.jpg" alt="Çalık Denim - c 6">
+               <img src="c-%207.jpg" alt="Çalık Denim - c 7">
+               <img src="c-%208.jpg" alt="Çalık Denim - c 8">
+          </div>
+     </div>
+     
+     <div class="collection-row full-width-row">
+          <div class="collection-hero composite-grid-4up">
+               <img src="c-%209.jpg" alt="Çalık Denim - c 9">
+               <img src="c-%2010.jpg" alt="Çalık Denim - c 10">
+               <img src="c-%2011.jpg" alt="Çalık Denim - c 11">
+               <img src="c-%2012.jpg" alt="Çalık Denim - c 12">
           </div>
      </div>
      
      <div class="collection-row full-width-row">
           <div class="collection-hero composite-grid-4up composite-grid-3up">
-               <img src="c-%203.jpg" alt="Çalık Denim - Campaign 3">
-               <img src="c-%202.jpg" alt="Çalık Denim - Campaign 2">
-               <img src="c-%201.jpg" alt="Çalık Denim - Campaign 1">
+               <img src="c-%2013.jpg" alt="Çalık Denim - c 13">
+               <img src="c-%2014.jpg" alt="Çalık Denim - c 14">
+               <img src="c-%2015.jpg" alt="Çalık Denim - c 15">
           </div>
      </div>
      
@@ -1720,6 +1811,8 @@
                     requestAnimationFrame(syncCompositeHeight);
                     setTimeout(syncCompositeHeight, 100);
                     setTimeout(syncCompositeHeight, 400);
+                    setTimeout(updateLooksAspect, 150);
+                    setTimeout(updateLooksArrows, 150);
                }
 
                if (!target.dataset.wheelBound) {
@@ -1810,35 +1903,58 @@
           });
      });
 
+     /* ===== LOOKS CAROUSEL ===== */
+     const looksCarousel = document.getElementById('looksCarousel');
+     const looksArrowLeft = document.getElementById('looksArrowLeft');
+     const looksArrowRight = document.getElementById('looksArrowRight');
+
+     function updateLooksArrows() {
+          if (!looksCarousel || !looksArrowLeft || !looksArrowRight) return;
+          const sl = looksCarousel.scrollLeft;
+          const max = looksCarousel.scrollWidth - looksCarousel.clientWidth;
+          looksArrowLeft.disabled = sl <= 5;
+          looksArrowRight.disabled = sl >= max - 5;
+     }
+
+     function looksScrollBy(dir) {
+          if (!looksCarousel) return;
+          const slide = looksCarousel.querySelector('.looks-slide');
+          if (!slide) return;
+          const gap = 6;
+          const step = slide.offsetWidth + gap;
+          looksCarousel.scrollBy({ left: dir * step, behavior: 'smooth' });
+     }
+
+     function updateLooksAspect() {
+          const refImg = document.querySelector('img[src="calik-1.jpg"]');
+          if (!refImg || !refImg.complete || !refImg.naturalWidth) return;
+          const ratio = `${refImg.naturalWidth} / ${refImg.naturalHeight}`;
+          document.querySelectorAll('.looks-slide').forEach(slide => {
+               slide.style.aspectRatio = ratio;
+          });
+     }
+
+     if (looksCarousel && looksArrowLeft && looksArrowRight) {
+          looksArrowLeft.addEventListener('click', () => looksScrollBy(-1));
+          looksArrowRight.addEventListener('click', () => looksScrollBy(1));
+          looksCarousel.addEventListener('scroll', updateLooksArrows, { passive: true });
+          window.addEventListener('resize', updateLooksArrows);
+          updateLooksArrows();
+          updateLooksAspect();
+     }
+
      /* ===== COMPOSITE — kardeş hücrelerle aynı yüksekliğe getir ===== */
      function syncCompositeHeight() {
-          const refImg = document.querySelector('img[src="calik-1.jpg"]');
-          const refRatio = (refImg && refImg.complete && refImg.naturalWidth)
-               ? `${refImg.naturalWidth} / ${refImg.naturalHeight}` : null;
-
           document.querySelectorAll('.collection-row').forEach(row => {
-               // FULL-WIDTH ROWS: skip, CSS aspect-ratio (4/1 or 3/1) governs
-               if (row.classList.contains('full-width-row')) {
-                    row.querySelectorAll('.composite-grid-4up').forEach(c => {
-                         c.style.aspectRatio = '';
-                    });
-                    return;
-               }
+               // FULL-WIDTH ROWS: skip (CSS aspect-ratio governs)
+               if (row.classList.contains('full-width-row')) return;
 
-               // LOOKS ROW: calik-1 ratio on looks + neighbor c- 2×2 composite
-               if (row.classList.contains('looks-row')) {
-                    if (refRatio) {
-                         row.querySelectorAll('.composite-grid-looks, .collection-hero.composite-grid').forEach(c => {
-                              c.style.aspectRatio = refRatio;
-                         });
-                    }
-                    return;
-               }
+               // LOOKS ROW: carousel, not composites
+               if (row.classList.contains('looks-row')) return;
 
                // MATERYAL ROW: skip (square cells)
                if (row.classList.contains('material-row')) return;
 
-               // NORMAL: sync composites with sibling cells
                const composites = row.querySelectorAll('.composite-grid, .composite-grid-2, .composite-grid-6');
                if (!composites.length) return;
 
@@ -1850,7 +1966,7 @@
                let targetRatio = null;
                let maxHeight = 0;
 
-               row.querySelectorAll(':scope > .collection-hero:not(.composite-grid):not(.composite-grid-2):not(.composite-grid-6):not(.composite-grid-looks):not(.composite-grid-4up)').forEach(cell => {
+               row.querySelectorAll(':scope > .collection-hero:not(.composite-grid):not(.composite-grid-2):not(.composite-grid-6):not(.composite-grid-4up)').forEach(cell => {
                     const img = cell.querySelector('img');
                     if (!img || !img.complete || !img.naturalWidth) return;
 
@@ -1896,17 +2012,15 @@
           }
      });
 
-     // Referans görsellerin load'unda da senkronize et
-     ['calik1.jpg', 'calik-1.jpg'].forEach(src => {
-          const img = document.querySelector(`img[src="${src}"]`);
-          if (img) {
-               if (img.complete && img.naturalWidth) {
-                    syncCompositeHeight();
-               } else {
-                    img.addEventListener('load', syncCompositeHeight);
-               }
+     // calik-1.jpg yüklenince looks aspect ratio'yu uygula
+     const refImg1 = document.querySelector('img[src="calik-1.jpg"]');
+     if (refImg1) {
+          if (refImg1.complete && refImg1.naturalWidth) {
+               updateLooksAspect();
+          } else {
+               refImg1.addEventListener('load', updateLooksAspect);
           }
-     });
+     }
 
      /* ===== KOLAJMOSTRO BÜYÜTEÇ EFEKTİ ===== */
      function initMagnifier() {
@@ -2014,7 +2128,7 @@
 
      document.querySelectorAll('.project-section').forEach(section => {
           const images = Array.from(
-               section.querySelectorAll('.collection-row .collection-hero img, .final-thumbs img')
+               section.querySelectorAll('.collection-row .collection-hero img, .final-thumbs img, .looks-slide img')
           );
           if (!images.length) return;
 

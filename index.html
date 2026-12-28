@@ -501,6 +501,32 @@
               cursor: pointer;
           }
 
+          /* ===== COMPOSITE GRID — 6 görsel tek hücrede 3x2 ===== */
+          .collection-row .collection-hero.composite-grid-6 {
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              grid-template-rows: repeat(2, 1fr);
+              gap: 0;
+          }
+          .collection-row .collection-hero.composite-grid-6 img {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center;
+              min-width: 0;
+              min-height: 0;
+              display: block;
+              cursor: pointer;
+          }
+          /* Materyal composite — hafif mavi filtre (hover'da kaybolur) */
+          .collection-hero.composite-grid-6.material-tint img {
+              filter: sepia(0.18) hue-rotate(185deg) saturate(1.25) brightness(1.03);
+              transition: filter 0.3s ease;
+          }
+          .collection-hero.composite-grid-6.material-tint img:hover {
+              filter: brightness(1.08);
+          }
+
           /* ===== FINAL ROW — 3 SÜTUN x 2 SATIR GIF + küçük thumb'lar ===== */
           .final-row {
               display: grid;
@@ -660,33 +686,6 @@
               left: 0;
               color: #3d5a80;
           }
-
-          /* ===== MATERIAL GALLERY — 6 SÜTUNLU GRID (collection-row stili) ===== */
-          .material-gallery {
-              display: grid;
-              grid-template-columns: repeat(6, 1fr);
-              gap: 16px 6px;
-              width: 100%;
-              margin: 24px 0;
-              align-items: start;
-          }
-          .material-thumb {
-              width: 100%;
-              height: auto;
-              display: block;
-              cursor: pointer;
-              background: rgba(26, 43, 74, 0.05);
-              /* Hafif MAVİ filtre */
-              filter: sepia(0.18) hue-rotate(185deg) saturate(1.25) brightness(1.03);
-              transition: filter 0.3s ease, opacity 0.2s ease;
-          }
-          .material-thumb:hover {
-              /* Üzerine gelince filtre kalkar */
-              filter: none;
-              opacity: 1;
-          }
-
-          /* ===== FABRIC TABLE (kaldırıldı, artık kullanılmıyor) ===== */
 
           /* ===== LIGHTBOX ===== */
           .lightbox-overlay {
@@ -865,12 +864,6 @@
               .sub-section { margin-bottom: 40px; }
               .sub-title { font-size: 11px; letter-spacing: 1.5px; margin-bottom: 12px; }
               .sub-body { font-size: 12px; line-height: 1.75; }
-
-              .material-gallery {
-                  grid-template-columns: repeat(3, 1fr);
-                  gap: 10px 4px;
-                  margin: 16px 0;
-              }
           }
 
           @media (max-height: 600px) {
@@ -997,23 +990,24 @@
      
      <div class="calik-data">
           <h3 class="calik-data-title">Fabric &amp; Materials</h3>
-          
-          <div class="material-gallery">
-               <img class="material-thumb" src="1.jpg" alt="Material 1">
-               <img class="material-thumb" src="2.jpg" alt="Material 2">
-               <img class="material-thumb" src="3.jpg" alt="Material 3">
-               <img class="material-thumb" src="5.jpg" alt="Material 5">
-               <img class="material-thumb" src="6.jpg" alt="Material 6">
-               <img class="material-thumb" src="7.jpg" alt="Material 7">
-               <img class="material-thumb" src="8.jpg" alt="Material 8">
-               <img class="material-thumb" src="9.jpg" alt="Material 9">
-               <img class="material-thumb" src="10.jpg" alt="Material 10">
-               <img class="material-thumb" src="11.jpg" alt="Material 11">
-               <img class="material-thumb" src="12.jpg" alt="Material 12">
-               <img class="material-thumb" src="13.jpg" alt="Material 13">
-               <img class="material-thumb" src="14.jpg" alt="Material 14">
-               <img class="material-thumb" src="15.jpg" alt="Material 15">
-               <img class="material-thumb" src="16.jpg" alt="Material 16">
+     </div>
+     
+     <!-- ===== MATERYALLER: 6'lı composite grid — çalık fotoları boyutunda ===== -->
+     <div class="collection-row">
+          <div class="collection-hero composite-grid-6 material-tint">
+               <img src="1.jpg" alt="Material 1">
+               <img src="6.jpg" alt="Material 6">
+               <img src="7.jpg" alt="Material 7">
+               <img src="8.jpg" alt="Material 8">
+               <img src="9.jpg" alt="Material 9">
+               <img src="10.jpg" alt="Material 10">
+          </div>
+          <div class="collection-hero composite-grid-6 material-tint">
+               <img src="11.jpg" alt="Material 11">
+               <img src="12.jpg" alt="Material 12">
+               <img src="14.jpg" alt="Material 14">
+               <img src="15.jpg" alt="Material 15">
+               <img src="16.jpg" alt="Material 16">
           </div>
      </div>
      
@@ -1325,7 +1319,7 @@
                target.classList.add('active');
                target.scrollTop = 0;
 
-               if (targetId === 'project-6') {
+               if (targetId === 'project-6' || targetId === 'project-1') {
                     requestAnimationFrame(syncCompositeHeight);
                     setTimeout(syncCompositeHeight, 100);
                     setTimeout(syncCompositeHeight, 400);
@@ -1422,7 +1416,7 @@
      /* ===== COMPOSITE — kardeş hücrelerle aynı yüksekliğe getir ===== */
      function syncCompositeHeight() {
           document.querySelectorAll('.collection-row').forEach(row => {
-               const composites = row.querySelectorAll('.composite-grid, .composite-grid-2');
+               const composites = row.querySelectorAll('.composite-grid, .composite-grid-2, .composite-grid-6');
                if (!composites.length) return;
 
                composites.forEach(c => {
@@ -1433,7 +1427,7 @@
                let targetRatio = null;
                let maxHeight = 0;
 
-               row.querySelectorAll(':scope > .collection-hero:not(.composite-grid):not(.composite-grid-2)').forEach(cell => {
+               row.querySelectorAll(':scope > .collection-hero:not(.composite-grid):not(.composite-grid-2):not(.composite-grid-6)').forEach(cell => {
                     const img = cell.querySelector('img');
                     if (!img || !img.complete || !img.naturalWidth) return;
 
@@ -1448,7 +1442,7 @@
                });
 
                if (!targetRatio) {
-                    const firstImg = row.querySelector('.composite-grid img, .composite-grid-2 img');
+                    const firstImg = row.querySelector('.composite-grid img, .composite-grid-2 img, .composite-grid-6 img');
                     if (firstImg && firstImg.complete && firstImg.naturalWidth) {
                          targetRatio = `${firstImg.naturalWidth} / ${firstImg.naturalHeight}`;
                     }
@@ -1542,16 +1536,6 @@
                     lightboxImg.alt = img.alt;
                     overlay.classList.add('active');
                });
-          });
-     });
-
-     document.querySelectorAll('.material-thumb').forEach(thumb => {
-          thumb.addEventListener('click', () => {
-               currentCollectionImages = [];
-               currentCollectionIndex = -1;
-               lightboxImg.src = thumb.src;
-               lightboxImg.alt = thumb.alt;
-               overlay.classList.add('active');
           });
      });
 

@@ -501,44 +501,42 @@
               cursor: pointer;
           }
 
-          /* ===== COMPOSITE GRID — 6 görsel tek hücrede 3x2 (3 üst, 3 alt) ===== */
+          /* ===== COMPOSITE GRID — 6 görsel tek hücrede 3x2 (KARE HÜCRELER) ===== */
           .collection-row .collection-hero.composite-grid-6 {
               display: grid;
               grid-template-columns: repeat(3, 1fr);
-              grid-template-rows: repeat(2, 1fr);
               gap: 6px;
           }
           .collection-row .collection-hero.composite-grid-6 img {
               width: 100%;
-              height: 100%;
+              height: auto;
+              aspect-ratio: 1 / 1;
               object-fit: cover;
               object-position: center;
-              object-view-box: inset(10%);
               min-width: 0;
-              min-height: 0;
               display: block;
               cursor: pointer;
           }
 
-          /* ===== MATERYAL HÜCRELERİ — BEYAZ ARKA PLAN, GENİŞ BOŞLUK, KÜÇÜK GÖRSEL ===== */
+          /* ===== MATERYAL HÜCRELERİ — BEYAZ ARKA PLAN, GENİŞ BOŞLUK ===== */
           .collection-row .collection-hero.material-composite {
               background: #ffffff;
-              padding: 8px;
-              gap: 10px;
+              padding: 10px;
+              gap: 12px;
           }
           .collection-row .collection-hero.material-composite img {
               width: 100%;
-              height: 100%;
-              object-fit: contain;
-              object-view-box: none;
+              height: auto;
+              aspect-ratio: 1 / 1;
+              object-fit: cover;
+              object-position: center;
               min-width: 0;
-              min-height: 0;
               display: block;
               cursor: pointer;
           }
-          /* Materyal satırındaki hücrelerin genişliğini biraz daralt (görseller küçülsün) */
+          /* Materyal satırındaki hücrelerin genişliğini daralt */
           .collection-row.material-row {
-              gap: 24px 18px;
+              gap: 20px 16px;
           }
           .collection-row.material-row .collection-hero.material-composite {
               max-width: 88%;
@@ -804,6 +802,7 @@
               width: 100%;
               max-width: 720px;
               margin: 10px 0 24px 0;
+              padding: 0 40px;
           }
           .kolajmostro-wrap img {
               width: 100%;
@@ -929,6 +928,7 @@
               }
               .kolajmostro-wrap {
                   max-width: 100%;
+                  padding: 0 20px;
               }
           }
 
@@ -1054,37 +1054,37 @@
           </div>
      </div>
      
-     <div class="calik-data">
-          <h3 class="calik-data-title">Fabric &amp; Materials</h3>
-     </div>
-     
-     <!-- ===== KOLAJMOSTRO + BÜYÜTEÇ EFEKTİ (Fabric & Materials başlığının üstünde) ===== -->
+     <!-- ===== KOLAJMOSTRO (Fabric & Materials başlığının ÜSTÜNDE) ===== -->
      <div class="kolajmostro-wrap">
           <img id="kolajMostro" src="https://raw.githubusercontent.com/importantclothes/fatme/main/kolajmostro.png"
                alt="Kolaj Mostro">
      </div>
      
-     <!-- ===== MATERYALLER: 6'lı (3 üst + 3 alt) + 6'lı (3 üst + 3 alt) ===== -->
+     <div class="calik-data">
+          <h3 class="calik-data-title">Fabric &amp; Materials</h3>
+     </div>
+     
+     <!-- ===== MATERYALLER: sıralı 1,4,5,6,7,8 | 9,10,11,12,14,15 — kare hücreler ===== -->
      <div class="collection-row material-row">
           <div class="collection-hero composite-grid-6 material-composite">
                <img src="1.jpg" alt="Material 1">
+               <img src="4.jpg" alt="Material 4">
+               <img src="5.jpg" alt="Material 5">
                <img src="6.jpg" alt="Material 6">
                <img src="7.jpg" alt="Material 7">
                <img src="8.jpg" alt="Material 8">
-               <img src="9.jpg" alt="Material 9">
-               <img src="10.jpg" alt="Material 10">
           </div>
           <div class="collection-hero composite-grid-6 material-composite">
+               <img src="9.jpg" alt="Material 9">
+               <img src="10.jpg" alt="Material 10">
                <img src="11.jpg" alt="Material 11">
                <img src="12.jpg" alt="Material 12">
                <img src="14.jpg" alt="Material 14">
                <img src="15.jpg" alt="Material 15">
-               <img src="16.jpg" alt="Material 16">
-               <img src="5.jpg" alt="Material 5">
           </div>
      </div>
      
-     <!-- ===== calik-7, calik-6, calik-5 (materyal içeriğinden sonra, 3 sütun) ===== -->
+     <!-- ===== calik-7, calik-6, calik-5 (3 sütun) ===== -->
      <div class="collection-row three-col">
           <div class="collection-hero">
                <img src="calik%20-%207.jpg" alt="Çalık Denim - 7">
@@ -1492,6 +1492,9 @@
      /* ===== COMPOSITE — kardeş hücrelerle aynı yüksekliğe getir ===== */
      function syncCompositeHeight() {
           document.querySelectorAll('.collection-row').forEach(row => {
+               // Materyal satırını atla — kare hücreler kendi boyutunu belirliyor
+               if (row.classList.contains('material-row')) return;
+
                const composites = row.querySelectorAll('.composite-grid, .composite-grid-2, .composite-grid-6');
                if (!composites.length) return;
 
@@ -1516,14 +1519,6 @@
                          }
                     }
                });
-
-               // MATERYAL SATIRI: aspect-ratio'yu calik-1.jpg'nin doğal oranına eşitle
-               if (row.classList.contains('material-row')) {
-                    const refImg = document.querySelector('img[src="calik-1.jpg"]');
-                    if (refImg && refImg.complete && refImg.naturalWidth) {
-                         targetRatio = `${refImg.naturalWidth} / ${refImg.naturalHeight}`;
-                    }
-               }
 
                if (!targetRatio) {
                     const firstImg = row.querySelector('.composite-grid img, .composite-grid-2 img, .composite-grid-6 img');
@@ -1562,6 +1557,8 @@
           const img = document.getElementById('kolajMostro');
           const lens = document.getElementById('zoomLens');
           if (!img || !lens) return;
+          if (img.dataset.magnifierReady) return;
+          img.dataset.magnifierReady = '1';
 
           const zoom = 2.5;
           let rect = null;
@@ -1600,11 +1597,16 @@
           }, { passive: true });
      }
 
-     // Proje açıldığında büyüteci başlat (kolajmostro görünür olduğunda)
+     // Proje açıldığında büyüteci başlat
      document.querySelectorAll('.collab-item').forEach(item => {
           item.addEventListener('click', () => {
                setTimeout(initMagnifier, 150);
           });
+     });
+
+     // Sayfa yüklendiğinde de dene (kolajmostro zaten varsa)
+     window.addEventListener('load', () => {
+          setTimeout(initMagnifier, 200);
      });
 </script>
 

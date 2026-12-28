@@ -1966,4 +1966,123 @@
      });
 
      document.addEventListener('dragstart', function(e) {
-          if (e.target.tag
+          if (e.target.tagName === 'IMG') {
+               e.preventDefault();
+               return false;
+          }
+     });
+
+     document.addEventListener('keydown', function(e) {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+               e.preventDefault();
+               return false;
+          }
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'u') {
+               e.preventDefault();
+               return false;
+          }
+          if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'i') {
+               e.preventDefault();
+               return false;
+          }
+          if (e.key === 'F12') {
+               e.preventDefault();
+               return false;
+          }
+          if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'c') {
+               e.preventDefault();
+               return false;
+          }
+     });
+})();
+</script>
+
+<script>
+(function() {
+     const overlay = document.getElementById('materialLightbox');
+     const lightboxImg = document.getElementById('materialLightboxImg');
+     const closeBtn = overlay.querySelector('.lightbox-close');
+
+     let currentCollectionImages = [];
+     let currentCollectionIndex = -1;
+
+     document.querySelectorAll('.project-section').forEach(section => {
+          const images = Array.from(
+               section.querySelectorAll('.collection-row .collection-hero img, .final-thumbs img')
+          );
+          if (!images.length) return;
+
+          images.forEach((img, index) => {
+               img.addEventListener('click', () => {
+                    currentCollectionImages = images;
+                    currentCollectionIndex = index;
+                    lightboxImg.src = img.src;
+                    lightboxImg.alt = img.alt;
+                    overlay.classList.add('active');
+               });
+          });
+     });
+
+     function closeLightbox() {
+          overlay.classList.remove('active');
+          lightboxImg.src = '';
+          currentCollectionIndex = -1;
+     }
+
+     function showCollectionImage(index) {
+          currentCollectionIndex = index;
+          lightboxImg.src = currentCollectionImages[index].src;
+          lightboxImg.alt = currentCollectionImages[index].alt;
+     }
+
+     overlay.addEventListener('click', (e) => {
+          if (e.target === closeBtn) return;
+
+          if (currentCollectionIndex >= 0 && currentCollectionImages.length > 0) {
+               const rect = overlay.getBoundingClientRect();
+               const x = e.clientX - rect.left;
+               const third = rect.width / 3;
+
+               if (x < third) {
+                    const prev = (currentCollectionIndex - 1 + currentCollectionImages.length) % currentCollectionImages.length;
+                    showCollectionImage(prev);
+               } else if (x > rect.width * 2 / 3) {
+                    const next = (currentCollectionIndex + 1) % currentCollectionImages.length;
+                    showCollectionImage(next);
+               } else {
+                    closeLightbox();
+               }
+          } else {
+               closeLightbox();
+          }
+     });
+
+     closeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          closeLightbox();
+     });
+
+     document.addEventListener('keydown', (e) => {
+          if (!overlay.classList.contains('active')) return;
+
+          if (e.key === 'Escape') {
+               closeLightbox();
+               return;
+          }
+
+          if (currentCollectionIndex >= 0 && currentCollectionImages.length > 0) {
+               if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    const prev = (currentCollectionIndex - 1 + currentCollectionImages.length) % currentCollectionImages.length;
+                    showCollectionImage(prev);
+               } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    const next = (currentCollectionIndex + 1) % currentCollectionImages.length;
+                    showCollectionImage(next);
+               }
+          }
+     });
+})();
+</script>
+</body>
+</html>

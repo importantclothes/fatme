@@ -465,17 +465,6 @@
               grid-template-columns: repeat(3, 1fr);
           }
 
-          /* ===== FULL-WIDTH ROW — tek composite tüm sayfa genişliğinde ===== */
-          .collection-row.full-width-row {
-              grid-template-columns: 1fr;
-          }
-          .collection-row.full-width-row .collection-hero.composite-grid-4up {
-              aspect-ratio: 4 / 1;
-          }
-          .collection-row.full-width-row .collection-hero.composite-grid-4up.composite-grid-3up {
-              aspect-ratio: 3 / 1;
-          }
-
           /* ===== LOOKS CAROUSEL ===== */
           .collection-row.looks-row {
               grid-template-columns: 1fr;
@@ -488,7 +477,7 @@
           }
           .looks-carousel {
               display: flex;
-              gap: 6px;
+              gap: 8px;
               overflow-x: auto;
               scroll-snap-type: x mandatory;
               scroll-behavior: smooth;
@@ -500,7 +489,8 @@
               display: none;
           }
           .looks-slide {
-              flex: 0 0 calc(50% - 3px);
+              flex: 0 0 calc((100% - 16px) / 3);
+              aspect-ratio: 3 / 4;
               scroll-snap-align: start;
               position: relative;
               overflow: hidden;
@@ -509,7 +499,7 @@
           .looks-slide img {
               width: 100%;
               height: 100%;
-              object-fit: cover;
+              object-fit: contain;
               object-position: center;
               display: block;
               cursor: pointer;
@@ -560,27 +550,6 @@
           }
           .looks-arrow-right {
               right: 10px;
-          }
-
-          /* ===== COMPOSITE GRID — 4 görsel yan yana ===== */
-          .collection-row .collection-hero.composite-grid-4up {
-              display: grid;
-              grid-template-columns: repeat(4, 1fr);
-              grid-template-rows: 1fr;
-              gap: 0;
-          }
-          .collection-row .collection-hero.composite-grid-4up.composite-grid-3up {
-              grid-template-columns: repeat(3, 1fr);
-          }
-          .collection-row .collection-hero.composite-grid-4up img {
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center;
-              min-width: 0;
-              min-height: 0;
-              display: block;
-              cursor: pointer;
           }
 
           /* ===== COMPOSITE GRID — 4 görsel tek hücrede 2x2 ===== */
@@ -1086,8 +1055,11 @@
                   letter-spacing: 1.5px;
               }
 
+              .looks-carousel {
+                  gap: 6px;
+              }
               .looks-slide {
-                  flex: 0 0 calc(100% - 0px);
+                  flex: 0 0 calc((100% - 6px) / 2);
               }
               .looks-arrow {
                   width: 36px;
@@ -1445,7 +1417,7 @@
           </div>
      </div>
      
-     <!-- ===== LOOKS — YATAY CAROUSEL, calik-1 boyutunda, oklarla gezilebilir ===== -->
+     <!-- ===== LOOKS — YATAY CAROUSEL, 3 sığar, oklarla gezilir, kırpma yok ===== -->
      <div class="collection-row looks-row">
           <div class="looks-carousel-wrap">
                <button class="looks-arrow looks-arrow-left" id="looksArrowLeft" type="button" aria-label="Previous look">‹</button>
@@ -1473,18 +1445,15 @@
           </div>
      </div>
      
-     <!-- ===== c- GÖRSELLER — 4'LÜ, c-1'den c-15'e, sayfa 4'e bölünmüş ===== -->
-     <div class="collection-row full-width-row">
-          <div class="collection-hero composite-grid-4up">
+     <!-- ===== c- GÖRSELLER — 4'lü composite hücreler, 2 sütun yanyana ===== -->
+     <div class="collection-row">
+          <div class="collection-hero composite-grid">
                <img src="c-%201.jpg" alt="Çalık Denim - c 1">
                <img src="c-%202.jpg" alt="Çalık Denim - c 2">
                <img src="c-%203.jpg" alt="Çalık Denim - c 3">
                <img src="c-%204.jpg" alt="Çalık Denim - c 4">
           </div>
-     </div>
-     
-     <div class="collection-row full-width-row">
-          <div class="collection-hero composite-grid-4up">
+          <div class="collection-hero composite-grid">
                <img src="c-%205.jpg" alt="Çalık Denim - c 5">
                <img src="c-%206.jpg" alt="Çalık Denim - c 6">
                <img src="c-%207.jpg" alt="Çalık Denim - c 7">
@@ -1492,17 +1461,14 @@
           </div>
      </div>
      
-     <div class="collection-row full-width-row">
-          <div class="collection-hero composite-grid-4up">
+     <div class="collection-row">
+          <div class="collection-hero composite-grid">
                <img src="c-%209.jpg" alt="Çalık Denim - c 9">
                <img src="c-%2010.jpg" alt="Çalık Denim - c 10">
                <img src="c-%2011.jpg" alt="Çalık Denim - c 11">
                <img src="c-%2012.jpg" alt="Çalık Denim - c 12">
           </div>
-     </div>
-     
-     <div class="collection-row full-width-row">
-          <div class="collection-hero composite-grid-4up composite-grid-3up">
+          <div class="collection-hero composite-grid">
                <img src="c-%2013.jpg" alt="Çalık Denim - c 13">
                <img src="c-%2014.jpg" alt="Çalık Denim - c 14">
                <img src="c-%2015.jpg" alt="Çalık Denim - c 15">
@@ -1811,7 +1777,6 @@
                     requestAnimationFrame(syncCompositeHeight);
                     setTimeout(syncCompositeHeight, 100);
                     setTimeout(syncCompositeHeight, 400);
-                    setTimeout(updateLooksAspect, 150);
                     setTimeout(updateLooksArrows, 150);
                }
 
@@ -1920,18 +1885,9 @@
           if (!looksCarousel) return;
           const slide = looksCarousel.querySelector('.looks-slide');
           if (!slide) return;
-          const gap = 6;
+          const gap = 8;
           const step = slide.offsetWidth + gap;
           looksCarousel.scrollBy({ left: dir * step, behavior: 'smooth' });
-     }
-
-     function updateLooksAspect() {
-          const refImg = document.querySelector('img[src="calik-1.jpg"]');
-          if (!refImg || !refImg.complete || !refImg.naturalWidth) return;
-          const ratio = `${refImg.naturalWidth} / ${refImg.naturalHeight}`;
-          document.querySelectorAll('.looks-slide').forEach(slide => {
-               slide.style.aspectRatio = ratio;
-          });
      }
 
      if (looksCarousel && looksArrowLeft && looksArrowRight) {
@@ -1940,15 +1896,11 @@
           looksCarousel.addEventListener('scroll', updateLooksArrows, { passive: true });
           window.addEventListener('resize', updateLooksArrows);
           updateLooksArrows();
-          updateLooksAspect();
      }
 
      /* ===== COMPOSITE — kardeş hücrelerle aynı yüksekliğe getir ===== */
      function syncCompositeHeight() {
           document.querySelectorAll('.collection-row').forEach(row => {
-               // FULL-WIDTH ROWS: skip (CSS aspect-ratio governs)
-               if (row.classList.contains('full-width-row')) return;
-
                // LOOKS ROW: carousel, not composites
                if (row.classList.contains('looks-row')) return;
 
@@ -1966,7 +1918,7 @@
                let targetRatio = null;
                let maxHeight = 0;
 
-               row.querySelectorAll(':scope > .collection-hero:not(.composite-grid):not(.composite-grid-2):not(.composite-grid-6):not(.composite-grid-4up)').forEach(cell => {
+               row.querySelectorAll(':scope > .collection-hero:not(.composite-grid):not(.composite-grid-2):not(.composite-grid-6)').forEach(cell => {
                     const img = cell.querySelector('img');
                     if (!img || !img.complete || !img.naturalWidth) return;
 
@@ -2011,16 +1963,6 @@
                img.addEventListener('load', syncCompositeHeight);
           }
      });
-
-     // calik-1.jpg yüklenince looks aspect ratio'yu uygula
-     const refImg1 = document.querySelector('img[src="calik-1.jpg"]');
-     if (refImg1) {
-          if (refImg1.complete && refImg1.naturalWidth) {
-               updateLooksAspect();
-          } else {
-               refImg1.addEventListener('load', updateLooksAspect);
-          }
-     }
 
      /* ===== KOLAJMOSTRO BÜYÜTEÇ EFEKTİ ===== */
      function initMagnifier() {

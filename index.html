@@ -506,7 +506,7 @@
               display: grid;
               grid-template-columns: repeat(3, 1fr);
               grid-template-rows: repeat(2, 1fr);
-              gap: 3px;
+              gap: 6px;
           }
           .collection-row .collection-hero.composite-grid-6 img {
               width: 100%;
@@ -520,23 +520,29 @@
               cursor: pointer;
           }
 
-          /* ===== COMPOSITE GRID — 5 görsel tek hücrede 3x2 (3 üst, 2 alt) ===== */
-          .collection-row .collection-hero.composite-grid-5 {
-              display: grid;
-              grid-template-columns: repeat(3, 1fr);
-              grid-template-rows: repeat(2, 1fr);
-              gap: 3px;
+          /* ===== MATERYAL HÜCRELERİ — BEYAZ ARKA PLAN, GENİŞ BOŞLUK, KÜÇÜK GÖRSEL ===== */
+          .collection-row .collection-hero.material-composite {
+              background: #ffffff;
+              padding: 8px;
+              gap: 10px;
           }
-          .collection-row .collection-hero.composite-grid-5 img {
+          .collection-row .collection-hero.material-composite img {
               width: 100%;
               height: 100%;
-              object-fit: cover;
-              object-position: center;
-              object-view-box: inset(10%);
+              object-fit: contain;
+              object-view-box: none;
               min-width: 0;
               min-height: 0;
               display: block;
               cursor: pointer;
+          }
+          /* Materyal satırındaki hücrelerin genişliğini biraz daralt (görseller küçülsün) */
+          .collection-row.material-row {
+              gap: 24px 18px;
+          }
+          .collection-row.material-row .collection-hero.material-composite {
+              max-width: 88%;
+              margin: 0 auto;
           }
 
           /* ===== FINAL ROW — 3 SÜTUN x 2 SATIR GIF + küçük thumb'lar ===== */
@@ -791,6 +797,36 @@
               transform: rotate(180deg);
           }
 
+          /* ===== KOLAJMOSTRO + BÜYÜTEÇ EFEKTİ ===== */
+          .kolajmostro-wrap {
+              position: relative;
+              display: inline-block;
+              width: 100%;
+              max-width: 720px;
+              margin: 10px 0 24px 0;
+          }
+          .kolajmostro-wrap img {
+              width: 100%;
+              height: auto;
+              display: block;
+              cursor: crosshair;
+          }
+          #zoomLens {
+              position: fixed;
+              width: 180px;
+              height: 180px;
+              border: 2px solid rgba(26, 43, 74, 0.25);
+              border-radius: 0;
+              box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+              background-repeat: no-repeat;
+              pointer-events: none;
+              display: none;
+              z-index: 3000;
+              background-color: #fff;
+              background-size: auto;
+              transition: opacity 0.15s ease;
+          }
+
           /* ===== GÖRSEL KORUMA ===== */
           img, model-viewer {
               -webkit-user-drag: none;
@@ -886,6 +922,14 @@
               .sub-section { margin-bottom: 40px; }
               .sub-title { font-size: 11px; letter-spacing: 1.5px; margin-bottom: 12px; }
               .sub-body { font-size: 12px; line-height: 1.75; }
+
+              #zoomLens {
+                  width: 120px;
+                  height: 120px;
+              }
+              .kolajmostro-wrap {
+                  max-width: 100%;
+              }
           }
 
           @media (max-height: 600px) {
@@ -1012,6 +1056,12 @@
      
      <div class="calik-data">
           <h3 class="calik-data-title">Fabric &amp; Materials</h3>
+     </div>
+     
+     <!-- ===== KOLAJMOSTRO + BÜYÜTEÇ EFEKTİ (Fabric & Materials başlığının üstünde) ===== -->
+     <div class="kolajmostro-wrap">
+          <img id="kolajMostro" src="https://raw.githubusercontent.com/importantclothes/fatme/main/kolajmostro.png"
+               alt="Kolaj Mostro">
      </div>
      
      <!-- ===== MATERYALLER: 6'lı (3 üst + 3 alt) + 6'lı (3 üst + 3 alt) ===== -->
@@ -1251,6 +1301,9 @@
      <img id="materialLightboxImg" src="" alt="Material">
 </div>
 
+<!-- BÜYÜTEÇ LENS (KOLAJMOSTRO) -->
+<div id="zoomLens"></div>
+
 <script>
      (function() {
           const originalTitle = "IMPORTANT CLOTHES — VERY IMPORTANT AND TRULY UNMISSABLE. THEY ARE MAGNIFICENT.";
@@ -1439,7 +1492,7 @@
      /* ===== COMPOSITE — kardeş hücrelerle aynı yüksekliğe getir ===== */
      function syncCompositeHeight() {
           document.querySelectorAll('.collection-row').forEach(row => {
-               const composites = row.querySelectorAll('.composite-grid, .composite-grid-2, .composite-grid-6, .composite-grid-5');
+               const composites = row.querySelectorAll('.composite-grid, .composite-grid-2, .composite-grid-6');
                if (!composites.length) return;
 
                composites.forEach(c => {
@@ -1450,7 +1503,7 @@
                let targetRatio = null;
                let maxHeight = 0;
 
-               row.querySelectorAll(':scope > .collection-hero:not(.composite-grid):not(.composite-grid-2):not(.composite-grid-6):not(.composite-grid-5)').forEach(cell => {
+               row.querySelectorAll(':scope > .collection-hero:not(.composite-grid):not(.composite-grid-2):not(.composite-grid-6)').forEach(cell => {
                     const img = cell.querySelector('img');
                     if (!img || !img.complete || !img.naturalWidth) return;
 
@@ -1473,7 +1526,7 @@
                }
 
                if (!targetRatio) {
-                    const firstImg = row.querySelector('.composite-grid img, .composite-grid-2 img, .composite-grid-6 img, .composite-grid-5 img');
+                    const firstImg = row.querySelector('.composite-grid img, .composite-grid-2 img, .composite-grid-6 img');
                     if (firstImg && firstImg.complete && firstImg.naturalWidth) {
                          targetRatio = `${firstImg.naturalWidth} / ${firstImg.naturalHeight}`;
                     }
@@ -1502,6 +1555,56 @@
           } else {
                img.addEventListener('load', syncCompositeHeight);
           }
+     });
+
+     /* ===== KOLAJMOSTRO BÜYÜTEÇ EFEKTİ ===== */
+     function initMagnifier() {
+          const img = document.getElementById('kolajMostro');
+          const lens = document.getElementById('zoomLens');
+          if (!img || !lens) return;
+
+          const zoom = 2.5;
+          let rect = null;
+
+          function updateLens(e) {
+               if (!rect) rect = img.getBoundingClientRect();
+               const x = e.clientX - rect.left;
+               const y = e.clientY - rect.top;
+
+               if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+                    lens.style.display = 'none';
+                    return;
+               }
+
+               lens.style.display = 'block';
+               lens.style.left = (e.clientX - lens.offsetWidth / 2) + 'px';
+               lens.style.top = (e.clientY - lens.offsetHeight / 2) + 'px';
+               lens.style.backgroundImage = `url("${img.src}")`;
+               lens.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
+               lens.style.backgroundPosition = `${-x * zoom + lens.offsetWidth / 2}px ${-y * zoom + lens.offsetHeight / 2}px`;
+          }
+
+          img.addEventListener('mouseenter', () => {
+               rect = img.getBoundingClientRect();
+          });
+          img.addEventListener('mousemove', updateLens);
+          img.addEventListener('mouseleave', () => {
+               lens.style.display = 'none';
+          });
+
+          window.addEventListener('resize', () => {
+               rect = img.getBoundingClientRect();
+          });
+          window.addEventListener('scroll', () => {
+               rect = img.getBoundingClientRect();
+          }, { passive: true });
+     }
+
+     // Proje açıldığında büyüteci başlat (kolajmostro görünür olduğunda)
+     document.querySelectorAll('.collab-item').forEach(item => {
+          item.addEventListener('click', () => {
+               setTimeout(initMagnifier, 150);
+          });
      });
 </script>
 

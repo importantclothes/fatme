@@ -465,6 +465,28 @@
               grid-template-columns: repeat(3, 1fr);
           }
 
+          /* ===== LOOKS ROW — tek sütun (tam genişlik composite) ===== */
+          .collection-row.looks-row {
+              grid-template-columns: 1fr;
+          }
+          .collection-row.looks-row .collection-hero.composite-grid-looks {
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              grid-template-rows: repeat(2, 1fr);
+              gap: 0;
+              aspect-ratio: 3 / 2;
+          }
+          .collection-row.looks-row .collection-hero.composite-grid-looks img {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center;
+              min-width: 0;
+              min-height: 0;
+              display: block;
+              cursor: pointer;
+          }
+
           /* ===== COMPOSITE GRID — 4 görsel tek hücrede 2x2 ===== */
           .collection-row .collection-hero.composite-grid {
               display: grid;
@@ -1145,7 +1167,6 @@
           <h3 class="calik-data-title">Fabric &amp; Materials</h3>
      </div>
      
-     <!-- Materyaller: sıralı 1,4,5,6,7,8 | 9,10,11,12,14,15 — kare hücreler -->
      <div class="collection-row material-row">
           <div class="collection-hero composite-grid-6 material-composite">
                <img src="1.jpg" alt="Material 1">
@@ -1165,7 +1186,7 @@
           </div>
      </div>
      
-     <!-- ===== FABRIC DATA — kompakt, kaydırılabilir tablo ===== -->
+     <!-- ===== FABRIC DATA ===== -->
      <div class="calik-data">
           <h3 class="calik-data-title">Fabric Data</h3>
      </div>
@@ -1322,30 +1343,84 @@
           </div>
      </div>
      
-     <!-- ===== LOOKS ===== -->
+     <!-- ===== LOOKS — 6 görsel tek composite, cover boyutunda, 0 boşluk ===== -->
      <div class="calik-data">
           <h3 class="calik-data-title">Looks</h3>
      </div>
-     <div class="collection-row three-col">
-          <div class="collection-hero">
+     <div class="collection-row looks-row">
+          <div class="collection-hero composite-grid-looks">
                <img src="calik%20-%20look%20-%201.jpg" alt="Çalık Denim - Look 1">
-          </div>
-          <div class="collection-hero">
                <img src="calik%20-%20look%20-%202.jpg" alt="Çalık Denim - Look 2">
-          </div>
-          <div class="collection-hero">
                <img src="calik%20-%20look%20-%203.jpg" alt="Çalık Denim - Look 3">
+               <img src="calik%20-%20look%20-%204.jpg" alt="Çalık Denim - Look 4">
+               <img src="calik%20-%20look%20-%205.jpg" alt="Çalık Denim - Look 5">
+               <img src="calik%20-%20look%20-%206.jpg" alt="Çalık Denim - Look 6">
           </div>
      </div>
-     <div class="collection-row three-col">
+     
+     <!-- ===== CAMPAIGN — c-15 → c-1 sırayla, 2 sütun ===== -->
+     <div class="calik-data">
+          <h3 class="calik-data-title">Campaign</h3>
+     </div>
+     <div class="collection-row">
           <div class="collection-hero">
-               <img src="calik%20-%20look%20-%204.jpg" alt="Çalık Denim - Look 4">
+               <img src="c-%2015.jpg" alt="Çalık Denim - Campaign 15">
           </div>
           <div class="collection-hero">
-               <img src="calik%20-%20look%20-%205.jpg" alt="Çalık Denim - Look 5">
+               <img src="c-%2014.jpg" alt="Çalık Denim - Campaign 14">
+          </div>
+     </div>
+     <div class="collection-row">
+          <div class="collection-hero">
+               <img src="c-%2013.jpg" alt="Çalık Denim - Campaign 13">
           </div>
           <div class="collection-hero">
-               <img src="calik%20-%20look%20-%206.jpg" alt="Çalık Denim - Look 6">
+               <img src="c-%2012.jpg" alt="Çalık Denim - Campaign 12">
+          </div>
+     </div>
+     <div class="collection-row">
+          <div class="collection-hero">
+               <img src="c-%2011.jpg" alt="Çalık Denim - Campaign 11">
+          </div>
+          <div class="collection-hero">
+               <img src="c-%2010.jpg" alt="Çalık Denim - Campaign 10">
+          </div>
+     </div>
+     <div class="collection-row">
+          <div class="collection-hero">
+               <img src="c-%209.jpg" alt="Çalık Denim - Campaign 9">
+          </div>
+          <div class="collection-hero">
+               <img src="c-%208.jpg" alt="Çalık Denim - Campaign 8">
+          </div>
+     </div>
+     <div class="collection-row">
+          <div class="collection-hero">
+               <img src="c-%207.jpg" alt="Çalık Denim - Campaign 7">
+          </div>
+          <div class="collection-hero">
+               <img src="c-%206.jpg" alt="Çalık Denim - Campaign 6">
+          </div>
+     </div>
+     <div class="collection-row">
+          <div class="collection-hero">
+               <img src="c-%205.jpg" alt="Çalık Denim - Campaign 5">
+          </div>
+          <div class="collection-hero">
+               <img src="c-%204.jpg" alt="Çalık Denim - Campaign 4">
+          </div>
+     </div>
+     <div class="collection-row">
+          <div class="collection-hero">
+               <img src="c-%203.jpg" alt="Çalık Denim - Campaign 3">
+          </div>
+          <div class="collection-hero">
+               <img src="c-%202.jpg" alt="Çalık Denim - Campaign 2">
+          </div>
+     </div>
+     <div class="collection-row">
+          <div class="collection-hero">
+               <img src="c-%201.jpg" alt="Çalık Denim - Campaign 1">
           </div>
      </div>
      
@@ -1744,6 +1819,17 @@
      /* ===== COMPOSITE — kardeş hücrelerle aynı yüksekliğe getir ===== */
      function syncCompositeHeight() {
           document.querySelectorAll('.collection-row').forEach(row => {
+               // LOOKS ROW: cover görseliyle aynı boyut — calik1.jpg referans
+               if (row.classList.contains('looks-row')) {
+                    const refImg = document.querySelector('img[src="calik1.jpg"]');
+                    if (refImg && refImg.complete && refImg.naturalWidth) {
+                         row.querySelectorAll('.composite-grid-looks').forEach(c => {
+                              c.style.aspectRatio = `${refImg.naturalWidth} / ${refImg.naturalHeight}`;
+                         });
+                    }
+                    return;
+               }
+
                // Materyal satırını atla — kare hücreler kendi boyutunu belirliyor
                if (row.classList.contains('material-row')) return;
 
@@ -1803,6 +1889,16 @@
                img.addEventListener('load', syncCompositeHeight);
           }
      });
+
+     // Cover görseli yüklenince looks composite'i de senkronize et
+     const coverImg = document.querySelector('img[src="calik1.jpg"]');
+     if (coverImg) {
+          if (coverImg.complete && coverImg.naturalWidth) {
+               syncCompositeHeight();
+          } else {
+               coverImg.addEventListener('load', syncCompositeHeight);
+          }
+     }
 
      /* ===== KOLAJMOSTRO BÜYÜTEÇ EFEKTİ ===== */
      function initMagnifier() {
@@ -1870,123 +1966,4 @@
      });
 
      document.addEventListener('dragstart', function(e) {
-          if (e.target.tagName === 'IMG') {
-               e.preventDefault();
-               return false;
-          }
-     });
-
-     document.addEventListener('keydown', function(e) {
-          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
-               e.preventDefault();
-               return false;
-          }
-          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'u') {
-               e.preventDefault();
-               return false;
-          }
-          if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'i') {
-               e.preventDefault();
-               return false;
-          }
-          if (e.key === 'F12') {
-               e.preventDefault();
-               return false;
-          }
-          if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'c') {
-               e.preventDefault();
-               return false;
-          }
-     });
-})();
-</script>
-
-<script>
-(function() {
-     const overlay = document.getElementById('materialLightbox');
-     const lightboxImg = document.getElementById('materialLightboxImg');
-     const closeBtn = overlay.querySelector('.lightbox-close');
-
-     let currentCollectionImages = [];
-     let currentCollectionIndex = -1;
-
-     document.querySelectorAll('.project-section').forEach(section => {
-          const images = Array.from(
-               section.querySelectorAll('.collection-row .collection-hero img, .final-thumbs img')
-          );
-          if (!images.length) return;
-
-          images.forEach((img, index) => {
-               img.addEventListener('click', () => {
-                    currentCollectionImages = images;
-                    currentCollectionIndex = index;
-                    lightboxImg.src = img.src;
-                    lightboxImg.alt = img.alt;
-                    overlay.classList.add('active');
-               });
-          });
-     });
-
-     function closeLightbox() {
-          overlay.classList.remove('active');
-          lightboxImg.src = '';
-          currentCollectionIndex = -1;
-     }
-
-     function showCollectionImage(index) {
-          currentCollectionIndex = index;
-          lightboxImg.src = currentCollectionImages[index].src;
-          lightboxImg.alt = currentCollectionImages[index].alt;
-     }
-
-     overlay.addEventListener('click', (e) => {
-          if (e.target === closeBtn) return;
-
-          if (currentCollectionIndex >= 0 && currentCollectionImages.length > 0) {
-               const rect = overlay.getBoundingClientRect();
-               const x = e.clientX - rect.left;
-               const third = rect.width / 3;
-
-               if (x < third) {
-                    const prev = (currentCollectionIndex - 1 + currentCollectionImages.length) % currentCollectionImages.length;
-                    showCollectionImage(prev);
-               } else if (x > rect.width * 2 / 3) {
-                    const next = (currentCollectionIndex + 1) % currentCollectionImages.length;
-                    showCollectionImage(next);
-               } else {
-                    closeLightbox();
-               }
-          } else {
-               closeLightbox();
-          }
-     });
-
-     closeBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          closeLightbox();
-     });
-
-     document.addEventListener('keydown', (e) => {
-          if (!overlay.classList.contains('active')) return;
-
-          if (e.key === 'Escape') {
-               closeLightbox();
-               return;
-          }
-
-          if (currentCollectionIndex >= 0 && currentCollectionImages.length > 0) {
-               if (e.key === 'ArrowLeft') {
-                    e.preventDefault();
-                    const prev = (currentCollectionIndex - 1 + currentCollectionImages.length) % currentCollectionImages.length;
-                    showCollectionImage(prev);
-               } else if (e.key === 'ArrowRight') {
-                    e.preventDefault();
-                    const next = (currentCollectionIndex + 1) % currentCollectionImages.length;
-                    showCollectionImage(next);
-               }
-          }
-     });
-})();
-</script>
-</body>
-</html>
+          if (e.target.tag

@@ -1750,4 +1750,616 @@
                <img src="LOOK2-2.jpg" alt="Look 2-2">
                <img src="LOOK2-3.jpg" alt="Look 2-3">
                <img src="LOOK2-4.jpg" alt="Look 2-4">
-               <img src="LOOK1
+               <img src="LOOK1.jpg" alt="Look 1">
+          </div>
+     </div>
+
+     <!-- ===== LOOK: LOOK3/LOOK4 SERİSİ + LOOK1-1 4'lü GRID + LOOK-4-1 TEKLİ ===== -->
+     <div class="collection-row">
+          <div class="collection-hero composite-grid">
+               <img src="LOOK3.jpg" alt="Look 3">
+               <img src="LOOK-3-1.jpg" alt="Look 3-1">
+               <img src="LOOK-4.jpg" alt="Look 4">
+               <img src="LOOK1-1.jpg" alt="Look 1-1">
+          </div>
+          <div class="collection-hero">
+               <img src="LOOK-4-1.jpg" alt="Look 4-1">
+          </div>
+     </div>
+
+     <!-- ===== LOOK: LOOK1-2 TEKLİ + LOOK6 4'lü GRID ===== -->
+     <div class="collection-row">
+          <div class="collection-hero">
+               <img src="LOOK1-2.jpg" alt="Look 1-2">
+          </div>
+          <div class="collection-hero composite-grid">
+               <img src="LOOK6-6.jpg" alt="Look 6-6">
+               <img src="LOOK6-3.jpg" alt="Look 6-3">
+               <img src="LOOK6-2.jpg" alt="Look 6-2">
+               <img src="LOOK6-1.jpg" alt="Look 6-1">
+          </div>
+     </div>
+
+     <!-- ===== FINAL: 3 SÜTUN x 2 SATIR GIF ===== -->
+     <div class="final-row">
+          <div class="final-col">
+               <img class="final-gif" src="f-final-1-4.gif" alt="Final 1">
+               <div class="final-thumbs">
+                    <img src="f-final-1-1.jpg" alt="Final 1-1">
+                    <img src="f-final-1-2.jpg" alt="Final 1-2">
+                    <img src="f-final-1-6.jpg" alt="Final 1-6">
+                    <img src="f-final-1-3.jpg" alt="Final 1-3">
+               </div>
+          </div>
+          <div class="final-col">
+               <img class="final-gif" src="f-final-2-1.gif" alt="Final 2">
+               <div class="final-thumbs">
+                    <img src="f-final-2-5.jpg" alt="Final 2-5">
+                    <img src="f-final-2-4.jpg" alt="Final 2-4">
+                    <img src="f-final-2-3.jpg" alt="Final 2-3">
+                    <img src="f-final-2-2.jpg" alt="Final 2-2">
+               </div>
+          </div>
+          <div class="final-col">
+               <img class="final-gif" src="f-final-3-1.gif" alt="Final 3">
+               <div class="final-thumbs">
+                    <img src="f-final-3-6.jpg" alt="Final 3-6">
+                    <img src="f-final-3-5.jpg" alt="Final 3-5">
+                    <img src="f-final-3-4.jpg" alt="Final 3-4">
+                    <img src="f-final-3-2.jpg" alt="Final 3-2">
+               </div>
+          </div>
+          <div class="final-col">
+               <img class="final-gif" src="f-final-4-1.gif" alt="Final 4">
+               <div class="final-thumbs">
+                    <img src="f-final-4-2.jpg" alt="Final 4-2">
+                    <img src="f-final-4-3.jpg" alt="Final 4-3">
+                    <img src="f-final-4-4.jpg" alt="Final 4-4">
+                    <img src="f-final-4-5.jpg" alt="Final 4-5">
+               </div>
+          </div>
+          <div class="final-col">
+               <img class="final-gif" src="f-final-5-1.gif" alt="Final 5">
+               <div class="final-thumbs">
+                    <img src="f-final-5-5.jpg" alt="Final 5-5">
+                    <img src="f-final-5-4.jpg" alt="Final 5-4">
+                    <img src="f-final-5-3.jpg" alt="Final 5-3">
+                    <img src="f-final-5-2.jpg" alt="Final 5-2">
+               </div>
+          </div>
+          <div class="final-col">
+               <img class="final-gif" src="f-final-6-1.gif" alt="Final 6">
+               <div class="final-thumbs">
+                    <img src="f-final-6-5.jpg" alt="Final 6-5">
+                    <img src="f-final-6-4.jpg" alt="Final 6-4">
+                    <img src="f-final-6-3.jpg" alt="Final 6-3">
+                    <img src="f-final-6-2.jpg" alt="Final 6-2">
+               </div>
+          </div>
+     </div>
+
+     <button class="back-button" type="button">↑ Back</button>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="materialLightbox" class="lightbox-overlay">
+     <button class="lightbox-close" type="button" aria-label="Close">×</button>
+     <img id="materialLightboxImg" src="" alt="Material">
+</div>
+
+<!-- CC PAIR LIGHTBOX -->
+<div id="ccLightbox" class="cc-lightbox">
+     <button class="cc-lightbox-close" id="ccLightboxClose" type="button" aria-label="Close">×</button>
+     <div class="cc-lightbox-content" id="ccLightboxContent"></div>
+</div>
+
+<!-- BÜYÜTEÇ LENS (KOLAJMOSTRO) -->
+<div id="zoomLens"></div>
+
+<script>
+     (function() {
+          const originalTitle = "IMPORTANT CLOTHES — VERY IMPORTANT AND TRULY UNMISSABLE. THEY ARE MAGNIFICENT.";
+          let animatedTitle = originalTitle;
+          setInterval(() => {
+               animatedTitle = animatedTitle.substring(1) + animatedTitle.substring(0, 1);
+               document.title = animatedTitle;
+          }, 250);
+     })();
+
+     const jacket = document.querySelector('#jacket');
+     const pant = document.querySelector('#pant');
+     const rose = document.querySelector('#rose');
+
+     const sync = (source, targets) => {
+          source.addEventListener('camera-change', (event) => {
+               if (event.detail.source === "user-interaction") {
+                    const orbit = source.getCameraOrbit();
+                    targets.forEach(target => {
+                         const targetRadius = target.getCameraOrbit().radius;
+                         target.cameraOrbit = `${orbit.theta}rad ${orbit.phi}rad ${targetRadius}m`;
+                    });
+               }
+          });
+     };
+
+     sync(jacket, [pant, rose]);
+     sync(pant, [jacket, rose]);
+
+     const handleZoomClick = () => {
+          const currentOrbit = jacket.getCameraOrbit();
+          let newRadius = currentOrbit.radius * 0.6;
+          if (newRadius < 0.05) newRadius = 0.05;
+          const targetOrbit = `${currentOrbit.theta}rad ${currentOrbit.phi}rad ${newRadius}m`;
+          jacket.cameraOrbit = targetOrbit;
+          pant.cameraOrbit = targetOrbit;
+          rose.cameraOrbit = `${currentOrbit.theta}rad ${currentOrbit.phi}rad ${newRadius * 1.57}m`;
+     };
+
+     jacket.addEventListener('click', handleZoomClick);
+     pant.addEventListener('click', handleZoomClick);
+
+     window.addEventListener('dblclick', () => {
+          jacket.cameraOrbit = `0deg 75deg 3.5m`;
+          pant.cameraOrbit = `0deg 85deg 3.5m`;
+          rose.cameraOrbit = `0deg 75deg 5.5m`;
+     });
+
+     const aboutWrapper = document.querySelector('.about-wrapper');
+     const contactWrapper = document.querySelector('.contact-wrapper');
+     const aboutLink = document.getElementById('aboutLink');
+     const contactLink = document.getElementById('contactLink');
+
+     aboutLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          aboutWrapper.classList.toggle('touch-open');
+          contactWrapper.classList.remove('touch-open');
+     });
+
+     contactLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          contactWrapper.classList.toggle('touch-open');
+          aboutWrapper.classList.remove('touch-open');
+     });
+
+     document.addEventListener('click', (e) => {
+          if (!aboutWrapper.contains(e.target)) {
+               aboutWrapper.classList.remove('touch-open');
+          }
+          if (!contactWrapper.contains(e.target)) {
+               contactWrapper.classList.remove('touch-open');
+          }
+     });
+
+     /* ===== PROJELERİ AÇ / KAPAT ===== */
+     function closeAllProjects() {
+          document.querySelectorAll('.project-section').forEach(p => {
+               p.classList.remove('active');
+               p.scrollTop = 0;
+          });
+     }
+
+     document.querySelectorAll('.collab-item').forEach(item => {
+          item.addEventListener('click', () => {
+               const targetId = item.dataset.target;
+               const target = document.getElementById(targetId);
+               if (!target) return;
+               closeAllProjects();
+               target.classList.add('active');
+               target.scrollTop = 0;
+
+               if (targetId === 'project-6' || targetId === 'project-1') {
+                    requestAnimationFrame(syncCompositeHeight);
+                    setTimeout(syncCompositeHeight, 100);
+                    setTimeout(syncCompositeHeight, 400);
+                    setTimeout(() => { updateLooksArrows(); updateCArrows(); }, 150);
+               }
+
+               if (!target.dataset.wheelBound) {
+                    target.dataset.wheelBound = '1';
+                    target.addEventListener('wheel', (e) => {
+                         if (!target.classList.contains('active')) return;
+                         if (target.scrollTop <= 0 && e.deltaY < 0) {
+                              target.classList.remove('active');
+                              target.scrollTop = 0;
+                         }
+                    }, { passive: true });
+               }
+
+               if (!target.dataset.touchBound) {
+                    target.dataset.touchBound = '1';
+                    let touchStartY = 0;
+                    target.addEventListener('touchstart', (e) => {
+                         if (e.touches.length === 1) {
+                              touchStartY = e.touches[0].clientY;
+                         }
+                    }, { passive: true });
+                    target.addEventListener('touchmove', (e) => {
+                         if (!target.classList.contains('active')) return;
+                         if (e.touches.length !== 1) return;
+                         const deltaY = e.touches[0].clientY - touchStartY;
+                         if (target.scrollTop <= 0 && deltaY > 80) {
+                              target.classList.remove('active');
+                              target.scrollTop = 0;
+                              touchStartY = 0;
+                         }
+                    }, { passive: true });
+               }
+          });
+     });
+
+     document.querySelectorAll('.back-button').forEach(btn => {
+          btn.addEventListener('click', () => {
+               const section = btn.closest('.project-section');
+               if (section) {
+                    section.classList.remove('active');
+                    section.scrollTop = 0;
+               }
+          });
+     });
+
+     document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+               const ccLb = document.getElementById('ccLightbox');
+               if (ccLb && ccLb.classList.contains('active')) {
+                    ccLb.classList.remove('active');
+                    return;
+               }
+               closeAllProjects();
+          }
+     });
+
+     document.querySelectorAll('.read-more-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+               const targetId = btn.dataset.target;
+               const target = document.getElementById(targetId);
+               if (!target) return;
+               const isOpen = target.classList.toggle('open');
+               btn.classList.toggle('open', isOpen);
+               const label = btn.querySelector('.label');
+               if (label) label.textContent = isOpen ? 'Read less' : 'Read more';
+          });
+     });
+
+     /* ===== HERO-CROP — HOVER'DA AÇ ===== */
+     document.querySelectorAll('.collection-hero.hero-crop').forEach(cropHero => {
+          const img = cropHero.querySelector('img');
+          if (!img) return;
+          const baseHeight = () => window.innerWidth <= 600 ? 200 : 300;
+
+          const expand = () => {
+               if (img.complete && img.naturalWidth) {
+                    const containerWidth = cropHero.offsetWidth;
+                    const fullHeight = Math.round(containerWidth * img.naturalHeight / img.naturalWidth);
+                    cropHero.style.height = fullHeight + 'px';
+               }
+          };
+
+          const collapse = () => {
+               cropHero.style.height = baseHeight() + 'px';
+          };
+
+          cropHero.addEventListener('mouseenter', expand);
+          cropHero.addEventListener('mouseleave', collapse);
+
+          window.addEventListener('resize', () => {
+               if (cropHero.matches(':hover')) expand();
+               else cropHero.style.height = baseHeight() + 'px';
+          });
+     });
+
+     /* ===== CAROUSEL INIT ===== */
+     function initCarousel(carouselId, leftId, rightId) {
+          const carousel = document.getElementById(carouselId);
+          const arrowLeft = document.getElementById(leftId);
+          const arrowRight = document.getElementById(rightId);
+          if (!carousel || !arrowLeft || !arrowRight) return function() {};
+
+          function updateArrows() {
+               const sl = carousel.scrollLeft;
+               const max = carousel.scrollWidth - carousel.clientWidth;
+               arrowLeft.disabled = sl <= 5;
+               arrowRight.disabled = sl >= max - 5;
+          }
+
+          function scrollBy(dir) {
+               const slide = carousel.querySelector('.looks-slide');
+               if (!slide) return;
+               const gap = window.innerWidth <= 600 ? 6 : 8;
+               const step = slide.offsetWidth + gap;
+               carousel.scrollBy({ left: dir * step, behavior: 'smooth' });
+          }
+
+          arrowLeft.addEventListener('click', () => scrollBy(-1));
+          arrowRight.addEventListener('click', () => scrollBy(1));
+          carousel.addEventListener('scroll', updateArrows, { passive: true });
+          window.addEventListener('resize', updateArrows);
+          updateArrows();
+
+          return updateArrows;
+     }
+
+     const updateLooksArrows = initCarousel('looksCarousel', 'looksArrowLeft', 'looksArrowRight');
+     const updateCArrows = initCarousel('cCarousel', 'cArrowLeft', 'cArrowRight');
+
+     /* ===== CC PAIR LIGHTBOX ===== */
+     const ccLightbox = document.getElementById('ccLightbox');
+     const ccLightboxContent = document.getElementById('ccLightboxContent');
+     const ccLightboxClose = document.getElementById('ccLightboxClose');
+
+     document.querySelectorAll('.cc-item').forEach(item => {
+          item.addEventListener('click', (e) => {
+               e.stopPropagation();
+               const main = item.dataset.main;
+               const altsStr = item.dataset.alts || '';
+               const alts = altsStr ? altsStr.split('|').filter(Boolean) : [];
+               const allImages = [main, ...alts];
+
+               ccLightboxContent.innerHTML = '';
+               allImages.forEach(src => {
+                    const img = document.createElement('img');
+                    img.src = src;
+                    ccLightboxContent.appendChild(img);
+               });
+               ccLightbox.classList.add('active');
+          });
+     });
+
+     ccLightboxClose.addEventListener('click', () => {
+          ccLightbox.classList.remove('active');
+     });
+
+     ccLightbox.addEventListener('click', (e) => {
+          if (e.target === ccLightbox) {
+               ccLightbox.classList.remove('active');
+          }
+     });
+
+     /* ===== COMPOSITE — kardeş hücrelerle aynı yüksekliğe getir ===== */
+     function syncCompositeHeight() {
+          document.querySelectorAll('.collection-row').forEach(row => {
+               if (row.classList.contains('looks-row')) return;
+               if (row.classList.contains('c-row')) return;
+               if (row.classList.contains('material-row')) return;
+               if (row.classList.contains('cc-row')) return;
+
+               const composites = row.querySelectorAll('.composite-grid, .composite-grid-2, .composite-grid-6');
+               if (!composites.length) return;
+
+               composites.forEach(c => {
+                    c.style.aspectRatio = '';
+                    c.style.height = '';
+               });
+
+               let targetRatio = null;
+               let maxHeight = 0;
+
+               row.querySelectorAll(':scope > .collection-hero:not(.composite-grid):not(.composite-grid-2):not(.composite-grid-6)').forEach(cell => {
+                    const img = cell.querySelector('img');
+                    if (!img || !img.complete || !img.naturalWidth) return;
+
+                    const cellW = cell.offsetWidth;
+                    if (cellW > 0) {
+                         const h = cellW * (img.naturalHeight / img.naturalWidth);
+                         if (h > maxHeight) {
+                              maxHeight = h;
+                              targetRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+                         }
+                    }
+               });
+
+               if (!targetRatio) {
+                    const firstImg = row.querySelector('.composite-grid img, .composite-grid-2 img, .composite-grid-6 img');
+                    if (firstImg && firstImg.complete && firstImg.naturalWidth) {
+                         targetRatio = `${firstImg.naturalWidth} / ${firstImg.naturalHeight}`;
+                    }
+               }
+
+               if (targetRatio) {
+                    composites.forEach(c => {
+                         c.style.aspectRatio = targetRatio;
+                    });
+               }
+          });
+     }
+
+     window.addEventListener('load', syncCompositeHeight);
+     window.addEventListener('resize', syncCompositeHeight);
+     window.addEventListener('orientationchange', syncCompositeHeight);
+
+     syncCompositeHeight();
+     setTimeout(syncCompositeHeight, 100);
+     setTimeout(syncCompositeHeight, 500);
+     setTimeout(syncCompositeHeight, 1500);
+
+     document.querySelectorAll('.collection-row img').forEach(img => {
+          if (img.complete && img.naturalWidth) {
+               syncCompositeHeight();
+          } else {
+               img.addEventListener('load', syncCompositeHeight);
+          }
+     });
+
+     /* ===== KOLAJMOSTRO BÜYÜTEÇ EFEKTİ ===== */
+     function initMagnifier() {
+          const img = document.getElementById('kolajMostro');
+          const lens = document.getElementById('zoomLens');
+          if (!img || !lens) return;
+          if (img.dataset.magnifierReady) return;
+          img.dataset.magnifierReady = '1';
+
+          const zoom = 2.5;
+          let rect = null;
+
+          function updateLens(e) {
+               if (!rect) rect = img.getBoundingClientRect();
+               const x = e.clientX - rect.left;
+               const y = e.clientY - rect.top;
+
+               if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+                    lens.style.display = 'none';
+                    return;
+               }
+
+               lens.style.display = 'block';
+               lens.style.left = (e.clientX - lens.offsetWidth / 2) + 'px';
+               lens.style.top = (e.clientY - lens.offsetHeight / 2) + 'px';
+               lens.style.backgroundImage = `url("${img.src}")`;
+               lens.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
+               lens.style.backgroundPosition = `${-x * zoom + lens.offsetWidth / 2}px ${-y * zoom + lens.offsetHeight / 2}px`;
+          }
+
+          img.addEventListener('mouseenter', () => {
+               rect = img.getBoundingClientRect();
+          });
+          img.addEventListener('mousemove', updateLens);
+          img.addEventListener('mouseleave', () => {
+               lens.style.display = 'none';
+          });
+
+          window.addEventListener('resize', () => {
+               rect = img.getBoundingClientRect();
+          });
+          window.addEventListener('scroll', () => {
+               rect = img.getBoundingClientRect();
+          }, { passive: true });
+     }
+
+     document.querySelectorAll('.collab-item').forEach(item => {
+          item.addEventListener('click', () => {
+               setTimeout(initMagnifier, 150);
+          });
+     });
+
+     window.addEventListener('load', () => {
+          setTimeout(initMagnifier, 200);
+     });
+</script>
+
+<script>
+(function() {
+     document.addEventListener('contextmenu', function(e) {
+          e.preventDefault();
+          return false;
+     });
+
+     document.addEventListener('dragstart', function(e) {
+          if (e.target.tagName === 'IMG') {
+               e.preventDefault();
+               return false;
+          }
+     });
+
+     document.addEventListener('keydown', function(e) {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+               e.preventDefault();
+               return false;
+          }
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'u') {
+               e.preventDefault();
+               return false;
+          }
+          if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'i') {
+               e.preventDefault();
+               return false;
+          }
+          if (e.key === 'F12') {
+               e.preventDefault();
+               return false;
+          }
+          if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'c') {
+               e.preventDefault();
+               return false;
+          }
+     });
+})();
+</script>
+
+<script>
+(function() {
+     const overlay = document.getElementById('materialLightbox');
+     const lightboxImg = document.getElementById('materialLightboxImg');
+     const closeBtn = overlay.querySelector('.lightbox-close');
+
+     let currentCollectionImages = [];
+     let currentCollectionIndex = -1;
+
+     document.querySelectorAll('.project-section').forEach(section => {
+          const images = Array.from(
+               section.querySelectorAll('.collection-row .collection-hero img, .final-thumbs img, .looks-slide img')
+          );
+          if (!images.length) return;
+
+          images.forEach((img, index) => {
+               img.addEventListener('click', () => {
+                    currentCollectionImages = images;
+                    currentCollectionIndex = index;
+                    lightboxImg.src = img.src;
+                    lightboxImg.alt = img.alt;
+                    overlay.classList.add('active');
+               });
+          });
+     });
+
+     function closeLightbox() {
+          overlay.classList.remove('active');
+          lightboxImg.src = '';
+          currentCollectionIndex = -1;
+     }
+
+     function showCollectionImage(index) {
+          currentCollectionIndex = index;
+          lightboxImg.src = currentCollectionImages[index].src;
+          lightboxImg.alt = currentCollectionImages[index].alt;
+     }
+
+     overlay.addEventListener('click', (e) => {
+          if (e.target === closeBtn) return;
+
+          if (currentCollectionIndex >= 0 && currentCollectionImages.length > 0) {
+               const rect = overlay.getBoundingClientRect();
+               const x = e.clientX - rect.left;
+               const third = rect.width / 3;
+
+               if (x < third) {
+                    const prev = (currentCollectionIndex - 1 + currentCollectionImages.length) % currentCollectionImages.length;
+                    showCollectionImage(prev);
+               } else if (x > rect.width * 2 / 3) {
+                    const next = (currentCollectionIndex + 1) % currentCollectionImages.length;
+                    showCollectionImage(next);
+               } else {
+                    closeLightbox();
+               }
+          } else {
+               closeLightbox();
+          }
+     });
+
+     closeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          closeLightbox();
+     });
+
+     document.addEventListener('keydown', (e) => {
+          if (!overlay.classList.contains('active')) return;
+
+          if (e.key === 'Escape') {
+               closeLightbox();
+               return;
+          }
+
+          if (currentCollectionIndex >= 0 && currentCollectionImages.length > 0) {
+               if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    const prev = (currentCollectionIndex - 1 + currentCollectionImages.length) % currentCollectionImages.length;
+                    showCollectionImage(prev);
+               } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    const next = (currentCollectionIndex + 1) % currentCollectionImages.length;
+                    showCollectionImage(next);
+               }
+          }
+     });
+})();
+</script>
+</body>
+</html>

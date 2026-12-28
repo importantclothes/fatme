@@ -501,9 +501,10 @@
               z-index: 2;
           }
 
-          /* ===== CAROUSEL (looks + c-) ===== */
+          /* ===== CAROUSEL (looks + c- + process) ===== */
           .collection-row.looks-row,
-          .collection-row.c-row {
+          .collection-row.c-row,
+          .collection-row.process-row {
               grid-template-columns: 1fr;
               align-items: stretch;
           }
@@ -639,21 +640,27 @@
               cursor: pointer;
           }
 
-          /* ===== MATERYAL HÜCRELERİ ===== */
+          /* ===== MATERYAL HÜCRELERİ — zoom'lu kırpma, boyut aynı ===== */
           .collection-row .collection-hero.material-composite {
               background: #ffffff;
               padding: 10px;
               gap: 12px;
           }
+          .collection-row .collection-hero.material-composite .mat-cell {
+              overflow: hidden;
+              aspect-ratio: 1 / 1;
+              position: relative;
+              min-width: 0;
+          }
           .collection-row .collection-hero.material-composite img {
               width: 100%;
-              height: auto;
-              aspect-ratio: 1 / 1;
+              height: 100%;
               object-fit: cover;
               object-position: center;
-              min-width: 0;
+              transform: scale(1.12);
               display: block;
               cursor: pointer;
+              transition: filter 0.4s ease;
           }
           .collection-row.material-row {
               gap: 20px 16px;
@@ -1331,20 +1338,20 @@
      
      <div class="collection-row material-row">
           <div class="collection-hero composite-grid-6 material-composite">
-               <img src="1.jpg" alt="Material 1">
-               <img src="4.jpg" alt="Material 4">
-               <img src="5.jpg" alt="Material 5">
-               <img src="6.jpg" alt="Material 6">
-               <img src="7.jpg" alt="Material 7">
-               <img src="8.jpg" alt="Material 8">
+               <div class="mat-cell"><img src="1.jpg" alt="Material 1"></div>
+               <div class="mat-cell"><img src="4.jpg" alt="Material 4"></div>
+               <div class="mat-cell"><img src="5.jpg" alt="Material 5"></div>
+               <div class="mat-cell"><img src="6.jpg" alt="Material 6"></div>
+               <div class="mat-cell"><img src="7.jpg" alt="Material 7"></div>
+               <div class="mat-cell"><img src="8.jpg" alt="Material 8"></div>
           </div>
           <div class="collection-hero composite-grid-6 material-composite">
-               <img src="9.jpg" alt="Material 9">
-               <img src="10.jpg" alt="Material 10">
-               <img src="11.jpg" alt="Material 11">
-               <img src="12.jpg" alt="Material 12">
-               <img src="14.jpg" alt="Material 14">
-               <img src="15.jpg" alt="Material 15">
+               <div class="mat-cell"><img src="9.jpg" alt="Material 9"></div>
+               <div class="mat-cell"><img src="10.jpg" alt="Material 10"></div>
+               <div class="mat-cell"><img src="11.jpg" alt="Material 11"></div>
+               <div class="mat-cell"><img src="12.jpg" alt="Material 12"></div>
+               <div class="mat-cell"><img src="14.jpg" alt="Material 14"></div>
+               <div class="mat-cell"><img src="15.jpg" alt="Material 15"></div>
           </div>
      </div>
      
@@ -1489,19 +1496,31 @@
           </div>
      </div>
      
-     <!-- ===== PROCESS ===== -->
+     <!-- ===== PROCESS — CAROUSEL (5, 6, 7, 8, 9) ===== -->
      <div class="calik-data">
           <h3 class="calik-data-title">Process</h3>
      </div>
-     <div class="collection-row three-col">
-          <div class="collection-hero">
-               <img src="calik%20-%207.jpg" alt="Çalık Denim - Process 7">
-          </div>
-          <div class="collection-hero">
-               <img src="calik%20-%206.jpg" alt="Çalık Denim - Process 6">
-          </div>
-          <div class="collection-hero">
-               <img src="calik%20-%205.jpg" alt="Çalık Denim - Process 5">
+     <div class="collection-row looks-row process-row">
+          <div class="looks-carousel-wrap">
+               <button class="looks-arrow looks-arrow-left" id="processArrowLeft" type="button" aria-label="Previous process image">‹</button>
+               <div class="looks-carousel" id="processCarousel">
+                    <div class="looks-slide">
+                         <img src="calik%20-%205.jpg" alt="Çalık Denim - Process 5">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="calik%20-%206.jpg" alt="Çalık Denim - Process 6">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="calik%20-%207.jpg" alt="Çalık Denim - Process 7">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="calik%20-%208.jpg" alt="Çalık Denim - Process 8">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="calik%20-%209.jpg" alt="Çalık Denim - Process 9">
+                    </div>
+               </div>
+               <button class="looks-arrow looks-arrow-right" id="processArrowRight" type="button" aria-label="Next process image">›</button>
           </div>
      </div>
      
@@ -1951,7 +1970,7 @@
                     requestAnimationFrame(syncCompositeHeight);
                     setTimeout(syncCompositeHeight, 100);
                     setTimeout(syncCompositeHeight, 400);
-                    setTimeout(() => { updateLooksArrows(); updateCArrows(); }, 150);
+                    setTimeout(() => { updateLooksArrows(); updateCArrows(); updateProcessArrows(); }, 150);
                }
 
                if (!target.dataset.wheelBound) {
@@ -2080,6 +2099,7 @@
 
      const updateLooksArrows = initCarousel('looksCarousel', 'looksArrowLeft', 'looksArrowRight');
      const updateCArrows = initCarousel('cCarousel', 'cArrowLeft', 'cArrowRight');
+     const updateProcessArrows = initCarousel('processCarousel', 'processArrowLeft', 'processArrowRight');
 
      /* ===== CC PAIR LIGHTBOX ===== */
      const ccLightbox = document.getElementById('ccLightbox');
@@ -2119,6 +2139,7 @@
           document.querySelectorAll('.collection-row').forEach(row => {
                if (row.classList.contains('looks-row')) return;
                if (row.classList.contains('c-row')) return;
+               if (row.classList.contains('process-row')) return;
                if (row.classList.contains('material-row')) return;
                if (row.classList.contains('cc-row')) return;
 

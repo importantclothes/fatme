@@ -501,11 +501,11 @@
               cursor: pointer;
           }
 
-          /* ===== COMPOSITE GRID — 6 görsel tek hücrede 3x2 ===== */
+          /* ===== COMPOSITE GRID — 6 görsel tek hücrede 6x1 (YAN YANA) ===== */
           .collection-row .collection-hero.composite-grid-6 {
               display: grid;
-              grid-template-columns: repeat(3, 1fr);
-              grid-template-rows: repeat(2, 1fr);
+              grid-template-columns: repeat(6, 1fr);
+              grid-template-rows: 1fr;
               gap: 0;
           }
           .collection-row .collection-hero.composite-grid-6 img {
@@ -518,13 +518,23 @@
               display: block;
               cursor: pointer;
           }
-          /* Materyal composite — hafif mavi filtre (hover'da kaybolur) */
-          .collection-hero.composite-grid-6.material-tint img {
-              filter: sepia(0.18) hue-rotate(185deg) saturate(1.25) brightness(1.03);
-              transition: filter 0.3s ease;
+
+          /* ===== COMPOSITE GRID — 5 görsel tek hücrede 5x1 (YAN YANA) ===== */
+          .collection-row .collection-hero.composite-grid-5 {
+              display: grid;
+              grid-template-columns: repeat(5, 1fr);
+              grid-template-rows: 1fr;
+              gap: 0;
           }
-          .collection-hero.composite-grid-6.material-tint img:hover {
-              filter: brightness(1.08);
+          .collection-row .collection-hero.composite-grid-5 img {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center;
+              min-width: 0;
+              min-height: 0;
+              display: block;
+              cursor: pointer;
           }
 
           /* ===== FINAL ROW — 3 SÜTUN x 2 SATIR GIF + küçük thumb'lar ===== */
@@ -617,6 +627,16 @@
           /* İlk kapak (project-1) — filtre yok */
           #project-1 .collection-hero.hero-crop::after {
               display: none;
+          }
+          /* Materyal composite'leri — filtre yok, tamamen orijinal */
+          .collection-hero.material-composite::after {
+              display: none;
+          }
+          .collection-hero.material-composite img {
+              filter: none;
+          }
+          .collection-hero.material-composite img:hover {
+              filter: brightness(1.08);
           }
 
           #project-6 .back-button,
@@ -992,9 +1012,9 @@
           <h3 class="calik-data-title">Fabric &amp; Materials</h3>
      </div>
      
-     <!-- ===== MATERYALLER: 6'lı composite grid — çalık fotoları boyutunda ===== -->
-     <div class="collection-row">
-          <div class="collection-hero composite-grid-6 material-tint">
+     <!-- ===== MATERYALLER: 6'lı + 5'li composite — calik-1 boyutunda ===== -->
+     <div class="collection-row material-row">
+          <div class="collection-hero composite-grid-6 material-composite">
                <img src="1.jpg" alt="Material 1">
                <img src="6.jpg" alt="Material 6">
                <img src="7.jpg" alt="Material 7">
@@ -1002,7 +1022,7 @@
                <img src="9.jpg" alt="Material 9">
                <img src="10.jpg" alt="Material 10">
           </div>
-          <div class="collection-hero composite-grid-6 material-tint">
+          <div class="collection-hero composite-grid-5 material-composite">
                <img src="11.jpg" alt="Material 11">
                <img src="12.jpg" alt="Material 12">
                <img src="14.jpg" alt="Material 14">
@@ -1416,7 +1436,7 @@
      /* ===== COMPOSITE — kardeş hücrelerle aynı yüksekliğe getir ===== */
      function syncCompositeHeight() {
           document.querySelectorAll('.collection-row').forEach(row => {
-               const composites = row.querySelectorAll('.composite-grid, .composite-grid-2, .composite-grid-6');
+               const composites = row.querySelectorAll('.composite-grid, .composite-grid-2, .composite-grid-6, .composite-grid-5');
                if (!composites.length) return;
 
                composites.forEach(c => {
@@ -1427,7 +1447,7 @@
                let targetRatio = null;
                let maxHeight = 0;
 
-               row.querySelectorAll(':scope > .collection-hero:not(.composite-grid):not(.composite-grid-2):not(.composite-grid-6)').forEach(cell => {
+               row.querySelectorAll(':scope > .collection-hero:not(.composite-grid):not(.composite-grid-2):not(.composite-grid-6):not(.composite-grid-5)').forEach(cell => {
                     const img = cell.querySelector('img');
                     if (!img || !img.complete || !img.naturalWidth) return;
 
@@ -1441,8 +1461,16 @@
                     }
                });
 
+               // MATERYAL SATIRI: aspect-ratio'yu calik-1.jpg'nin doğal oranına eşitle
+               if (row.classList.contains('material-row')) {
+                    const refImg = document.querySelector('img[src="calik-1.jpg"]');
+                    if (refImg && refImg.complete && refImg.naturalWidth) {
+                         targetRatio = `${refImg.naturalWidth} / ${refImg.naturalHeight}`;
+                    }
+               }
+
                if (!targetRatio) {
-                    const firstImg = row.querySelector('.composite-grid img, .composite-grid-2 img, .composite-grid-6 img');
+                    const firstImg = row.querySelector('.composite-grid img, .composite-grid-2 img, .composite-grid-6 img, .composite-grid-5 img');
                     if (firstImg && firstImg.complete && firstImg.naturalWidth) {
                          targetRatio = `${firstImg.naturalWidth} / ${firstImg.naturalHeight}`;
                     }

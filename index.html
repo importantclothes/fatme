@@ -465,8 +465,9 @@
               grid-template-columns: repeat(3, 1fr);
           }
 
-          /* ===== LOOKS CAROUSEL — doğal oran, kırpma yok, 3 sığar ===== */
-          .collection-row.looks-row {
+          /* ===== CAROUSEL (looks + c-) — doğal oran, kırpma yok, 3 sığar ===== */
+          .collection-row.looks-row,
+          .collection-row.c-row {
               grid-template-columns: 1fr;
               align-items: stretch;
           }
@@ -565,10 +566,6 @@
               min-height: 0;
               display: block;
               cursor: pointer;
-          }
-          /* c- 4'lü composite'ler — çok az boşluk (ana 6px'ten az) */
-          #project-1 .collection-row .collection-hero.composite-grid {
-              gap: 2px;
           }
 
           /* ===== COMPOSITE GRID — 2 görsel tek hücrede 1x2 ===== */
@@ -1418,7 +1415,7 @@
           </div>
      </div>
      
-     <!-- ===== LOOKS — YATAY CAROUSEL, 3 sığar, oklarla gezilir, kırpma yok, doğal oran ===== -->
+     <!-- ===== LOOKS — YATAY CAROUSEL, 3 sığar, oklarla gezilir ===== -->
      <div class="collection-row looks-row">
           <div class="looks-carousel-wrap">
                <button class="looks-arrow looks-arrow-left" id="looksArrowLeft" type="button" aria-label="Previous look">‹</button>
@@ -1446,33 +1443,58 @@
           </div>
      </div>
      
-     <!-- ===== c- GÖRSELLER — 4'lü composite hücreler, 2 sütun yanyana, 2px aralık ===== -->
-     <div class="collection-row">
-          <div class="collection-hero composite-grid">
-               <img src="c-%201.jpg" alt="Çalık Denim - c 1">
-               <img src="c-%202.jpg" alt="Çalık Denim - c 2">
-               <img src="c-%203.jpg" alt="Çalık Denim - c 3">
-               <img src="c-%204.jpg" alt="Çalık Denim - c 4">
-          </div>
-          <div class="collection-hero composite-grid">
-               <img src="c-%205.jpg" alt="Çalık Denim - c 5">
-               <img src="c-%206.jpg" alt="Çalık Denim - c 6">
-               <img src="c-%207.jpg" alt="Çalık Denim - c 7">
-               <img src="c-%208.jpg" alt="Çalık Denim - c 8">
-          </div>
-     </div>
-     
-     <div class="collection-row">
-          <div class="collection-hero composite-grid">
-               <img src="c-%209.jpg" alt="Çalık Denim - c 9">
-               <img src="c-%2010.jpg" alt="Çalık Denim - c 10">
-               <img src="c-%2011.jpg" alt="Çalık Denim - c 11">
-               <img src="c-%2012.jpg" alt="Çalık Denim - c 12">
-          </div>
-          <div class="collection-hero composite-grid">
-               <img src="c-%2013.jpg" alt="Çalık Denim - c 13">
-               <img src="c-%2014.jpg" alt="Çalık Denim - c 14">
-               <img src="c-%2015.jpg" alt="Çalık Denim - c 15">
+     <!-- ===== c- GÖRSELLER — looks ile aynı carousel formatı ===== -->
+     <div class="collection-row c-row">
+          <div class="looks-carousel-wrap">
+               <button class="looks-arrow looks-arrow-left" id="cArrowLeft" type="button" aria-label="Previous image">‹</button>
+               <div class="looks-carousel" id="cCarousel">
+                    <div class="looks-slide">
+                         <img src="c-%201.jpg" alt="Çalık Denim - c 1">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="c-%202.jpg" alt="Çalık Denim - c 2">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="c-%203.jpg" alt="Çalık Denim - c 3">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="c-%204.jpg" alt="Çalık Denim - c 4">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="c-%205.jpg" alt="Çalık Denim - c 5">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="c-%206.jpg" alt="Çalık Denim - c 6">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="c-%207.jpg" alt="Çalık Denim - c 7">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="c-%208.jpg" alt="Çalık Denim - c 8">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="c-%209.jpg" alt="Çalık Denim - c 9">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="c-%2010.jpg" alt="Çalık Denim - c 10">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="c-%2011.jpg" alt="Çalık Denim - c 11">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="c-%2012.jpg" alt="Çalık Denim - c 12">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="c-%2013.jpg" alt="Çalık Denim - c 13">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="c-%2014.jpg" alt="Çalık Denim - c 14">
+                    </div>
+                    <div class="looks-slide">
+                         <img src="c-%2015.jpg" alt="Çalık Denim - c 15">
+                    </div>
+               </div>
+               <button class="looks-arrow looks-arrow-right" id="cArrowRight" type="button" aria-label="Next image">›</button>
           </div>
      </div>
      
@@ -1778,7 +1800,7 @@
                     requestAnimationFrame(syncCompositeHeight);
                     setTimeout(syncCompositeHeight, 100);
                     setTimeout(syncCompositeHeight, 400);
-                    setTimeout(updateLooksArrows, 150);
+                    setTimeout(() => { updateLooksArrows(); updateCArrows(); }, 150);
                }
 
                if (!target.dataset.wheelBound) {
@@ -1869,40 +1891,45 @@
           });
      });
 
-     /* ===== LOOKS CAROUSEL ===== */
-     const looksCarousel = document.getElementById('looksCarousel');
-     const looksArrowLeft = document.getElementById('looksArrowLeft');
-     const looksArrowRight = document.getElementById('looksArrowRight');
+     /* ===== CAROUSEL INIT — looks ve c- aynı helper'ı kullanır ===== */
+     function initCarousel(carouselId, leftId, rightId) {
+          const carousel = document.getElementById(carouselId);
+          const arrowLeft = document.getElementById(leftId);
+          const arrowRight = document.getElementById(rightId);
+          if (!carousel || !arrowLeft || !arrowRight) return function() {};
 
-     function updateLooksArrows() {
-          if (!looksCarousel || !looksArrowLeft || !looksArrowRight) return;
-          const sl = looksCarousel.scrollLeft;
-          const max = looksCarousel.scrollWidth - looksCarousel.clientWidth;
-          looksArrowLeft.disabled = sl <= 5;
-          looksArrowRight.disabled = sl >= max - 5;
+          function updateArrows() {
+               const sl = carousel.scrollLeft;
+               const max = carousel.scrollWidth - carousel.clientWidth;
+               arrowLeft.disabled = sl <= 5;
+               arrowRight.disabled = sl >= max - 5;
+          }
+
+          function scrollBy(dir) {
+               const slide = carousel.querySelector('.looks-slide');
+               if (!slide) return;
+               const gap = window.innerWidth <= 600 ? 6 : 8;
+               const step = slide.offsetWidth + gap;
+               carousel.scrollBy({ left: dir * step, behavior: 'smooth' });
+          }
+
+          arrowLeft.addEventListener('click', () => scrollBy(-1));
+          arrowRight.addEventListener('click', () => scrollBy(1));
+          carousel.addEventListener('scroll', updateArrows, { passive: true });
+          window.addEventListener('resize', updateArrows);
+          updateArrows();
+
+          return updateArrows;
      }
 
-     function looksScrollBy(dir) {
-          if (!looksCarousel) return;
-          const slide = looksCarousel.querySelector('.looks-slide');
-          if (!slide) return;
-          const gap = 8;
-          const step = slide.offsetWidth + gap;
-          looksCarousel.scrollBy({ left: dir * step, behavior: 'smooth' });
-     }
-
-     if (looksCarousel && looksArrowLeft && looksArrowRight) {
-          looksArrowLeft.addEventListener('click', () => looksScrollBy(-1));
-          looksArrowRight.addEventListener('click', () => looksScrollBy(1));
-          looksCarousel.addEventListener('scroll', updateLooksArrows, { passive: true });
-          window.addEventListener('resize', updateLooksArrows);
-          updateLooksArrows();
-     }
+     const updateLooksArrows = initCarousel('looksCarousel', 'looksArrowLeft', 'looksArrowRight');
+     const updateCArrows = initCarousel('cCarousel', 'cArrowLeft', 'cArrowRight');
 
      /* ===== COMPOSITE — kardeş hücrelerle aynı yüksekliğe getir ===== */
      function syncCompositeHeight() {
           document.querySelectorAll('.collection-row').forEach(row => {
                if (row.classList.contains('looks-row')) return;
+               if (row.classList.contains('c-row')) return;
                if (row.classList.contains('material-row')) return;
 
                const composites = row.querySelectorAll('.composite-grid, .composite-grid-2, .composite-grid-6');

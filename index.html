@@ -460,6 +460,11 @@
               cursor: pointer;
           }
 
+          /* 1 SÜTUNLU SATIR — tam genişlik tek görsel */
+          .collection-row.single-col {
+              grid-template-columns: 1fr;
+          }
+
           /* 3 SÜTUNLU SATIR */
           .collection-row.three-col {
               grid-template-columns: repeat(3, 1fr);
@@ -1680,26 +1685,38 @@
           <img src="prsn-0.jpg" alt="PERSONNÆ - Cover">
      </div>
      
-     <!-- ===== COLLECTION ===== -->
-     <div class="collection-row">
+     <!-- ===== COLLECTION (TEK TEK) ===== -->
+     <div class="collection-row single-col">
           <div class="collection-hero">
                <img src="prsn-1.jpg" alt="PERSONNÆ - 1">
           </div>
+     </div>
+     
+     <div class="collection-row single-col">
           <div class="collection-hero">
                <img src="prsn-3.jpg" alt="PERSONNÆ - 3">
           </div>
+     </div>
+     
+     <div class="collection-row single-col">
           <div class="collection-hero">
                <img src="prsn-4.jpg" alt="PERSONNÆ - 4">
           </div>
+     </div>
+     
+     <div class="collection-row single-col">
           <div class="collection-hero">
                <img src="prsn-5.jpg" alt="PERSONNÆ - 5">
           </div>
      </div>
      
-     <div class="collection-row">
+     <div class="collection-row single-col">
           <div class="collection-hero">
                <img src="prsn-6.jpg" alt="PERSONNÆ - 6">
           </div>
+     </div>
+     
+     <div class="collection-row single-col">
           <div class="collection-hero">
                <img src="prsn-7.jpg" alt="PERSONNÆ - 7">
           </div>
@@ -2175,6 +2192,7 @@
                if (row.classList.contains('process-row')) return;
                if (row.classList.contains('material-row')) return;
                if (row.classList.contains('cc-row')) return;
+               if (row.classList.contains('single-col')) return;
 
                const composites = row.querySelectorAll('.composite-grid, .composite-grid-2, .composite-grid-6');
                if (!composites.length) return;

@@ -410,7 +410,8 @@
 
           /* ===== PROJECT-6 & PROJECT-1 COLLECTION LAYOUT ===== */
           #project-6,
-          #project-1 {
+          #project-1,
+          #project-2 {
               padding: 0 0 40px 0;
           }
 
@@ -785,7 +786,8 @@
           }
 
           /* ===== PROJECT-1 ÇALIK DATA ===== */
-          #project-1 .calik-data {
+          #project-1 .calik-data,
+          #project-2 .calik-data {
               padding: 0 40px;
               margin: 0;
               width: 100%;
@@ -832,7 +834,8 @@
           }
 
           #project-6 .back-button,
-          #project-1 .back-button {
+          #project-1 .back-button,
+          #project-2 .back-button {
               margin-left: 40px;
               margin-top: 24px;
           }
@@ -1127,7 +1130,8 @@
               .project-section.white-bg .project-subtitle { font-size: 10px; }
 
               #project-6,
-              #project-1 {
+              #project-1,
+              #project-2 {
                   padding: 0 0 30px 0;
               }
               .collection-hero.hero-crop {
@@ -1139,10 +1143,12 @@
                   margin-bottom: 10px;
               }
               #project-6 .back-button,
-              #project-1 .back-button {
+              #project-1 .back-button,
+              #project-2 .back-button {
                   margin-left: 20px;
               }
-              #project-1 .calik-data {
+              #project-1 .calik-data,
+              #project-2 .calik-data {
                   padding: 0 20px;
               }
               .calik-data-title {
@@ -1667,11 +1673,12 @@
 
 <section class="project-section" id="project-2">
      <span class="project-index">02</span>
-     <div class="project-header">
-          <h2 class="project-title">Denim Art Project — Çalık Denim (2018)</h2>
-          <p class="project-subtitle">PERSONNÆ — Celebrating 30 Years with Denim Loves Art</p>
+     
+     <!-- ===== COVER ===== -->
+     <div class="collection-hero hero-crop">
+          <img src="prsn-0.jpg" alt="PERSONNÆ - Cover">
      </div>
-     <div class="project-content"></div>
+     
      <button class="back-button" type="button">↑ Back</button>
 </section>
 
@@ -1966,7 +1973,7 @@
                target.classList.add('active');
                target.scrollTop = 0;
 
-               if (targetId === 'project-6' || targetId === 'project-1') {
+               if (targetId === 'project-6' || targetId === 'project-1' || targetId === 'project-2') {
                     requestAnimationFrame(syncCompositeHeight);
                     setTimeout(syncCompositeHeight, 100);
                     setTimeout(syncCompositeHeight, 400);
